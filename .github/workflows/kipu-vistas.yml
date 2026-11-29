@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - '04-kobalt-store/fuente.js'
+      - '04-kobalt-store/fotos-locales.js'
+      - '04-kobalt-store/prueba-indexeddb.cjs'
       - '04-kobalt-store/agrupacion.js'
       - '04-kobalt-store/vistas-catalogo.js'
       - '04-kobalt-store/catalogo-continuo.html'
@@ -15,7 +18,7 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,3 +26,6 @@ jobs:
           node-version: '22'
       - run: node --check 04-kobalt-store/vistas-catalogo.js
       - run: node 04-kobalt-store/prueba-vistas.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: node 04-kobalt-store/prueba-indexeddb.cjs

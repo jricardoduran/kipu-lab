@@ -32,3 +32,8 @@ Cada trayectoria debe explicar por sí misma cómo utilizar la API real (inicial
 ## Importaciones grandes (Kipu Bulk)
 
 Para ZIP, snapshots y bulk de trayectorias, consultar primero [Kipu Bulk 1.0 — procedimiento verificado](2026-11-28_2334_Kipu_Bulk.md). Preferir ejecución remota GitHub Actions desde una URL de origen autorizada; conservar prefijo, ejecutar API real, validar y publicar un commit coherente. Caso demostrado: 504 registros, 1650 imágenes y 2004 referencias. No confundir esta ruta con un requisito constitutivo del núcleo.
+
+
+## Lectura local obligatoria: IndexedDB antes de presentación
+
+Toda UI de trayectoria debe adquirir el material, persistirlo en IndexedDB, releerlo para reconocerlo con la API real, persistir las proyecciones requeridas y leerlas desde IndexedDB antes de renderizar. Las imágenes/archivos solicitados se verifican por hash y tamaño, se guardan y se releen desde IndexedDB antes de usarlos (Blob URL para fotos); no enlaces remotos directos en img ni fallback silencioso a RAM cuando falla el almacenamiento. Adquisición diferida permitida; no implica precargar todos los archivos. Los candidatos no reconocidos no reemplazan cortes válidos. Validación de escrituras y CAS independiente de la lectura UI. Sin Service Worker por defecto. Comprobar almacenamiento, restauración y lectura sin red de datos con pruebas reales de navegador cuando sea posible. Ejemplo: 04-kobalt-store/fuente.js y fotos-locales.js.
