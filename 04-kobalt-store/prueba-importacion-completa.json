@@ -1,0 +1,20 @@
+{
+  "sourceSha256": "a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56",
+  "head": {
+    "count": 506,
+    "size": 1746722,
+    "cutHash": "e1910b88beab449591b08e1747448e67546476218649f903f920f7b5a3b1dd4a"
+  },
+  "productos": 504,
+  "imagenes": 1650,
+  "referencias": 2004,
+  "variantes": 124,
+  "padres": 14,
+  "fragmentosTexto": 6,
+  "descripcionesExactas": true,
+  "prefijoPreservado": true,
+  "restauracionExacta": true,
+  "reimportacionSinCambios": true,
+  "sha256": "d68bda391707fe9ee968f8c8cd77769219426a5500bb5fe907eff9cbd47d3e29",
+  "entorno": "Node.js 22, WebCrypto nativa, GitHub Actions"
+}
