@@ -74,3 +74,33 @@ jobs:
               assert item['sha']==sha
               print('BLOB_META '+json.dumps({'sha':item['sha'],'size':item['size'],'tree_truncated':t.get('truncated')}))
           PY
+      - name: Reconstruir dos extensiones históricas reales
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,hashlib,json
+          repo='jricardoduran/kipu-lab'
+          raw='https://raw.githubusercontent.com/'+repo+'/'
+          api='https://api.github.com/repos/'+repo+'/git/blobs/'
+          cases=[
+            ('tareas','993deb24c97f9cdcc4f3fbbdb788d860e05b888e','e5d1e2da439849964ddb3d9104b651a7f663a6c1','03-gestor-tareas/trayectoria.k5b',21473,21794,'155d1368b6bc0bebfdcd611d2e12114b6ef968c9217657ea08512ed3aad5174b'),
+            ('catalogo','d562b1a9f962c3f2222b9c4f6574680d5a0772aa','097dd37f58b74dc5f4fdac6dfb3b3eea8bedfea2','04-kobalt-store/trayectoria.k5b',20362,1746722,'d68bda391707fe9ee968f8c8cd77769219426a5500bb5fe907eff9cbd47d3e29')
+          ]
+          def get(url,headers={}):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'KipuRangeLab/1.0','Accept-Encoding':'identity',**headers}),timeout=20) as r:
+                  return r.status,dict(r.headers.items()),r.read()
+          for name,old,new,path,n,m,expected in cases:
+              _,_,prefix=get(raw+old+'/'+path)
+              assert len(prefix)==n
+              _,_,tree=get('https://api.github.com/repos/'+repo+'/git/trees/'+new+'?recursive=1')
+              item=next(x for x in json.loads(tree)['tree'] if x['path']==path)
+              assert item['size']==m
+              h=item['sha']
+              status,headers,delta=get(api+h,{'Accept':'application/vnd.github.raw+json','Range':f'bytes={n}-'})
+              assert status==206 and len(delta)==m-n,(status,len(delta))
+              assert next(v for k,v in headers.items() if k.lower()=='content-range')==f'bytes {n}-{m-1}/{m}'
+              combined=prefix+delta
+              assert hashlib.sha1(('blob '+str(m)+'\0').encode()+combined).hexdigest()==h
+              assert hashlib.sha256(combined).hexdigest()==expected
+              print('SYNC_RESULT '+json.dumps({'case':name,'prefix':n,'download':len(delta),'total':m,'sha':h,'status':status,'sha256_verified':True,'git_oid_verified':True}))
+          PY
