@@ -1,0 +1,462 @@
+{
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  },
+  "aplicacion": {
+    "nombre": "Biblioteca",
+    "version": "1"
+  },
+  "dimensiones": {
+    "Libro": {
+      "titulo": "texto",
+      "autor": "texto",
+      "ejemplares": "natural",
+      "disponibles": {
+        "clase": "natural",
+        "algebra": "contador"
+      }
+    },
+    "Socio": {
+      "nombre": "texto",
+      "activo": "booleano"
+    },
+    "Prestamo": {
+      "libro": {
+        "clase": "referencia",
+        "destino": "Libro"
+      },
+      "socio": {
+        "clase": "referencia",
+        "destino": "Socio"
+      },
+      "devuelto": "booleano"
+    }
+  },
+  "derivados": {
+    "Libro": {
+      "prestados": [
+        "resta",
+        [
+          "dim",
+          "ejemplares"
+        ],
+        [
+          "dim",
+          "disponibles"
+        ]
+      ]
+    },
+    "Socio": {
+      "prestamosActivos": [
+        "contar",
+        "Prestamo",
+        [
+          "y",
+          [
+            "igual",
+            [
+              "dim",
+              "socio"
+            ],
+            [
+              "externo",
+              [
+                "yo"
+              ]
+            ]
+          ],
+          [
+            "no",
+            [
+              "dim",
+              "devuelto"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "restricciones": {
+    "Libro": [
+      {
+        "condicion": [
+          "menorIgual",
+          [
+            "dim",
+            "disponibles"
+          ],
+          [
+            "dim",
+            "ejemplares"
+          ]
+        ],
+        "mensaje": "Disponibles no puede superar ejemplares"
+      }
+    ]
+  },
+  "contratos": {
+    "altaLibro": {
+      "argumentos": {
+        "isbn": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "titulo": "texto",
+        "autor": "texto",
+        "ejemplares": "natural"
+      },
+      "variables": {
+        "nuevo": [
+          "no",
+          [
+            "existeEntidad",
+            "Libro",
+            [
+              "arg",
+              "isbn"
+            ]
+          ]
+        ]
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "o",
+            [
+              "no",
+              [
+                "var",
+                "nuevo"
+              ]
+            ],
+            [
+              "y",
+              [
+                "existe",
+                [
+                  "arg",
+                  "titulo"
+                ]
+              ],
+              [
+                "existe",
+                [
+                  "arg",
+                  "ejemplares"
+                ]
+              ]
+            ]
+          ],
+          "mensaje": "Un libro nuevo requiere título y ejemplares"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Libro",
+          "entidad": [
+            "arg",
+            "isbn"
+          ],
+          "dimension": "titulo",
+          "valor": [
+            "arg",
+            "titulo"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Libro",
+          "entidad": [
+            "arg",
+            "isbn"
+          ],
+          "dimension": "autor",
+          "valor": [
+            "arg",
+            "autor"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Libro",
+          "entidad": [
+            "arg",
+            "isbn"
+          ],
+          "dimension": "ejemplares",
+          "valor": [
+            "arg",
+            "ejemplares"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Libro",
+          "entidad": [
+            "arg",
+            "isbn"
+          ],
+          "dimension": "disponibles",
+          "valor": [
+            "si",
+            [
+              "var",
+              "nuevo"
+            ],
+            [
+              "arg",
+              "ejemplares"
+            ],
+            null
+          ]
+        }
+      ]
+    },
+    "altaSocio": {
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "nombre": {
+          "clase": "texto",
+          "requerido": true
+        }
+      },
+      "variables": {
+        "nuevo": [
+          "no",
+          [
+            "existeEntidad",
+            "Socio",
+            [
+              "arg",
+              "id"
+            ]
+          ]
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Socio",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "nombre",
+          "valor": [
+            "arg",
+            "nombre"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Socio",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "activo",
+          "valor": [
+            "si",
+            [
+              "var",
+              "nuevo"
+            ],
+            true,
+            null
+          ]
+        }
+      ]
+    },
+    "prestar": {
+      "argumentos": {
+        "libro": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "socio": {
+          "clase": "entidad",
+          "requerido": true
+        }
+      },
+      "variables": {
+        "p": [
+          "concat",
+          "P",
+          [
+            "contar",
+            "Prestamo",
+            true
+          ]
+        ]
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existeEntidad",
+            "Libro",
+            [
+              "arg",
+              "libro"
+            ]
+          ],
+          "mensaje": "Libro inexistente"
+        },
+        {
+          "condicion": [
+            "igual",
+            [
+              "celda",
+              "Socio",
+              [
+                "arg",
+                "socio"
+              ],
+              "activo"
+            ],
+            true
+          ],
+          "mensaje": "Socio inexistente o inactivo"
+        },
+        {
+          "condicion": [
+            "menor",
+            0,
+            [
+              "celda",
+              "Libro",
+              [
+                "arg",
+                "libro"
+              ],
+              "disponibles"
+            ]
+          ],
+          "mensaje": "Sin ejemplares disponibles"
+        },
+        {
+          "condicion": [
+            "menor",
+            [
+              "celda",
+              "Socio",
+              [
+                "arg",
+                "socio"
+              ],
+              "prestamosActivos"
+            ],
+            3
+          ],
+          "mensaje": "Máximo 3 préstamos activos"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Prestamo",
+          "entidad": [
+            "var",
+            "p"
+          ],
+          "dimension": "libro",
+          "valor": [
+            "arg",
+            "libro"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Prestamo",
+          "entidad": [
+            "var",
+            "p"
+          ],
+          "dimension": "socio",
+          "valor": [
+            "arg",
+            "socio"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Prestamo",
+          "entidad": [
+            "var",
+            "p"
+          ],
+          "dimension": "devuelto",
+          "valor": false
+        },
+        {
+          "tipo": "sumar",
+          "tabla": "Libro",
+          "entidad": [
+            "arg",
+            "libro"
+          ],
+          "dimension": "disponibles",
+          "valor": -1
+        }
+      ]
+    },
+    "devolver": {
+      "argumentos": {
+        "prestamo": {
+          "clase": "entidad",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "igual",
+            [
+              "celda",
+              "Prestamo",
+              [
+                "arg",
+                "prestamo"
+              ],
+              "devuelto"
+            ],
+            false
+          ],
+          "mensaje": "Préstamo inexistente o ya devuelto"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Prestamo",
+          "entidad": [
+            "arg",
+            "prestamo"
+          ],
+          "dimension": "devuelto",
+          "valor": true
+        },
+        {
+          "tipo": "sumar",
+          "tabla": "Libro",
+          "entidad": [
+            "celda",
+            "Prestamo",
+            [
+              "arg",
+              "prestamo"
+            ],
+            "libro"
+          ],
+          "dimension": "disponibles",
+          "valor": 1
+        }
+      ]
+    }
+  }
+}

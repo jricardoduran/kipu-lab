@@ -1,0 +1,103 @@
+{
+  "funciones": {
+    "aplicarDescuento": {
+      "argumentos": [
+        "base",
+        "porcentaje"
+      ],
+      "expresion": [
+        "div",
+        [
+          "mult",
+          [
+            "arg",
+            "base"
+          ],
+          [
+            "resta",
+            100,
+            [
+              "arg",
+              "porcentaje"
+            ]
+          ]
+        ],
+        100
+      ],
+      "descripcion": "Importe tras reducción porcentual; usa álgebra entera compartida."
+    },
+    "importe": {
+      "argumentos": [
+        "unitario",
+        "cantidad"
+      ],
+      "expresion": [
+        "llamar",
+        "mult",
+        [
+          "arg",
+          "unitario"
+        ],
+        [
+          "arg",
+          "cantidad"
+        ]
+      ]
+    },
+    "margenPositivo": {
+      "argumentos": [
+        "ingreso",
+        "costo"
+      ],
+      "codigo": "(args, consultar, algebra) => args.some(x => x === null) ? null : algebra.max(0, algebra.resta(args[0], args[1]))"
+    }
+  },
+  "derivados": {
+    "Producto": {
+      "margen": [
+        "llamar",
+        "margenPositivo",
+        [
+          "dim",
+          "precio"
+        ],
+        [
+          "dim",
+          "costo"
+        ]
+      ],
+      "valorInventario": [
+        "llamar",
+        "importe",
+        [
+          "dim",
+          "costo"
+        ],
+        [
+          "dim",
+          "stock"
+        ]
+      ],
+      "precioConDiez": [
+        "llamar",
+        "aplicarDescuento",
+        [
+          "dim",
+          "precio"
+        ],
+        10
+      ]
+    }
+  },
+  "componentes": {
+    "descuento": {
+      "descripcion": "Reutiliza la función constituida aplicarDescuento.",
+      "codigo": "(e, consultar, algebra) => { const p = consultar({op:'celda', tabla:'Producto', entidad:e.sku, dimension:'precio', derivados:false}); if(p===null || !Number.isSafeInteger(e.porcentaje) || e.porcentaje<0 || e.porcentaje>100) throw Error('Descuento inválido'); return [{contrato:'registrar',args:{sku:e.sku,rebajado:algebra.llamar('aplicarDescuento',[p,e.porcentaje]),rebajaActiva:true}}]; }"
+    }
+  },
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  }
+}
