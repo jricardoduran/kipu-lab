@@ -30,3 +30,9 @@ Ejemplo solo en memoria, no publicado. Para lectura histórica enviar corte exac
 
 ## Estado inicial
 Piloto W-47380, Rompecabezas de Metal 3D - 1, 2 imágenes WebP originales, 2 anexos, 4889 bytes. 8 comprobaciones del mecanismo real en V8 con adaptaciones de entorno. Pruebas navegador y escritura con token real pendientes. El archivo piloto privado de transferencia se creó en Drive; los archivos originales se publican como WebP, no base64. No confundir piloto con importación de todos los registros. Ver prueba-piloto.json. Ver ../DOCUMENTACION-API.md para seguridad y sesión compartida.
+
+## Segundo lote y adquisición parcial
+
+El segundo lote extendió el piloto a 10 productos (2 variantes autónomas), 12 WebP únicos y 13 referencias; 11 anexos, 20362 bytes. Ver prueba-lote-02.json. Se comprobó que una foto compartida no se duplica físicamente. El resto del snapshot aún no está publicado.
+
+Importador: abrir importador.html, configurar sesión GitHub, seleccionar ZIP original desde Drive, pulsar siguiente lote o importar todo lo pendiente. El lector ZIP STORE usa File.slice, índice central y valida SHA-256 del JSON y de cada archivo. Prueba real en Node 22 sobre archivo original: 504 registros, 1650 imágenes verificadas y 2004 referencias; máxima lectura individual 2117831 B. El archivo ZIP no se sube al repositorio. La importación conserva 504 registros de origen, incluidos 14 padres que se ocultan por defecto. Hasta 10 registros por commit y objetivo de 40 imágenes distintas por lote. Los blobs se verifican con SHA-1 Git y se espacian las escrituras; si hay un error, se suspende. La publicación del lote se realiza mediante árbol/commit/ref y no permite sobrescribir una rama avanzada. El navegador real y la publicación masiva con token de usuario quedan por verificar; la prueba de Node fue del lector parcial, no del transporte real desde navegador.

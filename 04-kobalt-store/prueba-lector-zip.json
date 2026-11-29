@@ -1,0 +1,10 @@
+{
+  "entorno": "Node 22.16.0, WebCrypto nativa, adaptador File.slice de lectura de disco",
+  "products": 504,
+  "images": 1650,
+  "references": 2004,
+  "imagesVerified": 1650,
+  "maxReadBytes": 2117831,
+  "totalRead": 135253688,
+  "scope": "lector ZIP STORE; no navegador ni transporte"
+}
