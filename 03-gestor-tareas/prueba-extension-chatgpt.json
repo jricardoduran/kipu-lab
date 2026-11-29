@@ -1,0 +1,37 @@
+{
+  "anterior": {
+    "count": 76,
+    "size": 21473,
+    "cutHash": "9187a849a45184e88b628cdb7ea029f9e896064b42c06de05712f73da16eec6c"
+  },
+  "nuevo": {
+    "count": 77,
+    "size": 21794,
+    "cutHash": "ec6bc7e5301413c2e5e90d649ef192a267eb9c8dd6ceb280c3af4e742a10af5f"
+  },
+  "sha256Anterior": "32f9cb54283f1ecbd663c26f1d5be92fc674b537385698db8897c76d57d769af",
+  "sha256Nuevo": "155d1368b6bc0bebfdcd611d2e12114b6ef968c9217657ea08512ed3aad5174b",
+  "bytesAgregados": 321,
+  "origen": "chatgpt-ricardo-estuvo-aqui-20261128",
+  "contrato": "crear",
+  "args": {
+    "id": "T-031",
+    "titulo": "Ricardo estuvo aquí",
+    "descripcion": "Última tarea creada desde ChatGPT. Prueba de extensión de la trayectoria original mediante la API de Kipu.",
+    "proyecto": "PR3",
+    "responsable": "P3",
+    "prioridad": "Media",
+    "creado": 20261128,
+    "vence": 20261128,
+    "horas": 1
+  },
+  "tests": [
+    "Exactamente un anexo adicional",
+    "Prefijo íntegro byte a byte",
+    "31 tareas actuales y 30 en corte anterior",
+    "Último registro correcto",
+    "Restauración exacta",
+    "Duplicado rechazado sin efecto"
+  ],
+  "entorno": "V8 con adaptaciones de APIs de entorno; SHA-256 del binario original comprobado contra prueba histórica."
+}
