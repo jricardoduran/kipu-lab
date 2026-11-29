@@ -1,0 +1,652 @@
+{
+  "personas": [
+    {
+      "id": "P1",
+      "nombre": "Ana Torres",
+      "rol": "Diseño",
+      "color": "violet"
+    },
+    {
+      "id": "P2",
+      "nombre": "Mateo Ríos",
+      "rol": "Desarrollo",
+      "color": "blue"
+    },
+    {
+      "id": "P3",
+      "nombre": "Lucía Vega",
+      "rol": "Operaciones",
+      "color": "green"
+    },
+    {
+      "id": "P4",
+      "nombre": "Daniel Cruz",
+      "rol": "Producto",
+      "color": "amber"
+    },
+    {
+      "id": "P5",
+      "nombre": "Sofía León",
+      "rol": "Marketing",
+      "color": "pink"
+    },
+    {
+      "id": "P6",
+      "nombre": "Nicolás Paz",
+      "rol": "Calidad",
+      "color": "cyan"
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "PR1",
+      "nombre": "Portal web",
+      "descripcion": "Renovación del sitio y experiencia digital",
+      "color": "blue"
+    },
+    {
+      "id": "PR2",
+      "nombre": "Lanzamiento",
+      "descripcion": "Preparación comercial y comunicación",
+      "color": "violet"
+    },
+    {
+      "id": "PR3",
+      "nombre": "Operaciones",
+      "descripcion": "Procesos internos y mejora continua",
+      "color": "green"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "T-001",
+      "titulo": "Definir arquitectura de navegación",
+      "descripcion": "Organizar secciones, páginas y enlaces del portal.",
+      "proyecto": "PR1",
+      "responsable": "P1",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-002",
+      "titulo": "Preparar textos de bienvenida",
+      "descripcion": "Redactar mensajes claros para la página inicial.",
+      "proyecto": "PR2",
+      "responsable": "P2",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-003",
+      "titulo": "Revisar flujo de registro",
+      "descripcion": "Comprobar los pasos y mensajes del formulario.",
+      "proyecto": "PR3",
+      "responsable": "P3",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261203,
+      "horas": 6
+    },
+    {
+      "id": "T-004",
+      "titulo": "Diseñar campaña de lanzamiento",
+      "descripcion": "Definir concepto, canales y piezas principales.",
+      "proyecto": "PR1",
+      "responsable": "P4",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261204,
+      "horas": 8
+    },
+    {
+      "id": "T-005",
+      "titulo": "Actualizar manual de atención",
+      "descripcion": "Revisar instrucciones y preguntas frecuentes.",
+      "proyecto": "PR2",
+      "responsable": "P5",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261205,
+      "horas": 10
+    },
+    {
+      "id": "T-006",
+      "titulo": "Inventariar recursos digitales",
+      "descripcion": "Clasificar materiales y eliminar duplicados.",
+      "proyecto": "PR3",
+      "responsable": "P6",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-007",
+      "titulo": "Preparar calendario editorial",
+      "descripcion": "Organizar publicaciones de las próximas semanas.",
+      "proyecto": "PR1",
+      "responsable": "P1",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-008",
+      "titulo": "Revisar accesibilidad móvil",
+      "descripcion": "Comprobar contraste, lectura y navegación táctil.",
+      "proyecto": "PR2",
+      "responsable": "P2",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261201,
+      "horas": 6
+    },
+    {
+      "id": "T-009",
+      "titulo": "Documentar proceso de entregas",
+      "descripcion": "Definir responsables y puntos de control.",
+      "proyecto": "PR3",
+      "responsable": "P3",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261202,
+      "horas": 8
+    },
+    {
+      "id": "T-010",
+      "titulo": "Diseñar encuesta de satisfacción",
+      "descripcion": "Preparar preguntas y criterios de evaluación.",
+      "proyecto": "PR1",
+      "responsable": "P4",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261203,
+      "horas": 10
+    },
+    {
+      "id": "T-011",
+      "titulo": "Optimizar imágenes del portal",
+      "descripcion": "Reducir peso sin perder calidad.",
+      "proyecto": "PR2",
+      "responsable": "P5",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-012",
+      "titulo": "Configurar panel de indicadores",
+      "descripcion": "Organizar las métricas operativas principales.",
+      "proyecto": "PR3",
+      "responsable": "P6",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-013",
+      "titulo": "Redactar guía de producto",
+      "descripcion": "Explicar las funcionalidades y beneficios.",
+      "proyecto": "PR1",
+      "responsable": "P1",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261206,
+      "horas": 6
+    },
+    {
+      "id": "T-014",
+      "titulo": "Integrar formulario de contacto",
+      "descripcion": "Validar campos y mensajes de respuesta.",
+      "proyecto": "PR2",
+      "responsable": "P2",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261207,
+      "horas": 8
+    },
+    {
+      "id": "T-015",
+      "titulo": "Preparar kit de comunicación",
+      "descripcion": "Unificar logotipos, mensajes y plantillas.",
+      "proyecto": "PR3",
+      "responsable": "P3",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261201,
+      "horas": 10
+    },
+    {
+      "id": "T-016",
+      "titulo": "Revisar proveedores activos",
+      "descripcion": "Confirmar información y condiciones.",
+      "proyecto": "PR1",
+      "responsable": "P4",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-017",
+      "titulo": "Crear plantilla de informes",
+      "descripcion": "Normalizar la presentación de avances.",
+      "proyecto": "PR2",
+      "responsable": "P5",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-018",
+      "titulo": "Probar búsquedas del sitio",
+      "descripcion": "Revisar resultados y filtros relevantes.",
+      "proyecto": "PR3",
+      "responsable": "P6",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261204,
+      "horas": 6
+    },
+    {
+      "id": "T-019",
+      "titulo": "Validar prototipo de portada",
+      "descripcion": "Revisar diseño, contenido y comportamiento.",
+      "proyecto": "PR1",
+      "responsable": "P1",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261205,
+      "horas": 8
+    },
+    {
+      "id": "T-020",
+      "titulo": "Revisar presupuesto de campaña",
+      "descripcion": "Contrastar partidas y costos previstos.",
+      "proyecto": "PR2",
+      "responsable": "P2",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261206,
+      "horas": 10
+    },
+    {
+      "id": "T-021",
+      "titulo": "Evaluar flujo de aprobación",
+      "descripcion": "Comprobar responsabilidades y tiempos.",
+      "proyecto": "PR3",
+      "responsable": "P3",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-022",
+      "titulo": "Verificar catálogo de servicios",
+      "descripcion": "Confirmar nombres, descripciones y alcance.",
+      "proyecto": "PR1",
+      "responsable": "P4",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-023",
+      "titulo": "Definir objetivos del trimestre",
+      "descripcion": "Acordar resultados y criterios de éxito.",
+      "proyecto": "PR2",
+      "responsable": "P5",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261202,
+      "horas": 6
+    },
+    {
+      "id": "T-024",
+      "titulo": "Crear mapa de navegación",
+      "descripcion": "Representar las secciones del sitio.",
+      "proyecto": "PR3",
+      "responsable": "P6",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261203,
+      "horas": 8
+    },
+    {
+      "id": "T-025",
+      "titulo": "Organizar carpeta de materiales",
+      "descripcion": "Establecer una estructura de almacenamiento.",
+      "proyecto": "PR1",
+      "responsable": "P1",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261204,
+      "horas": 10
+    },
+    {
+      "id": "T-026",
+      "titulo": "Publicar guía de identidad",
+      "descripcion": "Compartir colores, tipografía y usos.",
+      "proyecto": "PR2",
+      "responsable": "P2",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261126,
+      "horas": 2
+    },
+    {
+      "id": "T-027",
+      "titulo": "Configurar entorno de pruebas",
+      "descripcion": "Preparar las herramientas de verificación.",
+      "proyecto": "PR3",
+      "responsable": "P3",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261128,
+      "horas": 4
+    },
+    {
+      "id": "T-028",
+      "titulo": "Actualizar lista de contactos",
+      "descripcion": "Depurar y organizar contactos ficticios.",
+      "proyecto": "PR1",
+      "responsable": "P4",
+      "prioridad": "Baja",
+      "creado": 20261120,
+      "vence": 20261207,
+      "horas": 6
+    },
+    {
+      "id": "T-029",
+      "titulo": "Realizar reunión de arranque",
+      "descripcion": "Acordar alcance, responsabilidades y fechas.",
+      "proyecto": "PR2",
+      "responsable": "P5",
+      "prioridad": "Media",
+      "creado": 20261120,
+      "vence": 20261201,
+      "horas": 8
+    },
+    {
+      "id": "T-030",
+      "titulo": "Revisar indicadores iniciales",
+      "descripcion": "Establecer la línea base de seguimiento.",
+      "proyecto": "PR3",
+      "responsable": "P6",
+      "prioridad": "Alta",
+      "creado": 20261120,
+      "vence": 20261202,
+      "horas": 10
+    }
+  ],
+  "cambios": [
+    {
+      "id": "T-011",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-012",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-013",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-014",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-015",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-016",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-017",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-018",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-019",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-020",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-021",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-022",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-023",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-024",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-025",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-026",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-027",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-028",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-029",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-030",
+      "estado": "En progreso",
+      "fecha": 20261122,
+      "nota": "Inicio de trabajo"
+    },
+    {
+      "id": "T-011",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-019",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-020",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-021",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-022",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-023",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-024",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-025",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-026",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-027",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-028",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-029",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-030",
+      "estado": "En revisión",
+      "fecha": 20261124,
+      "nota": "Entrega para revisión"
+    },
+    {
+      "id": "T-011",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-023",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-024",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-025",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-026",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-027",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-028",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-029",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-030",
+      "estado": "Completada",
+      "fecha": 20261126,
+      "nota": "Trabajo aprobado"
+    },
+    {
+      "id": "T-011",
+      "estado": "En progreso",
+      "fecha": 20261127,
+      "nota": "Reapertura por ajuste de calidad"
+    }
+  ]
+}

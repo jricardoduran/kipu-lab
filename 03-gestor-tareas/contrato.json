@@ -1,0 +1,697 @@
+{
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  },
+  "aplicacion": {
+    "nombre": "Flujo · Gestor de tareas",
+    "version": "1"
+  },
+  "dimensiones": {
+    "Persona": {
+      "nombre": "texto",
+      "rol": "texto",
+      "color": "texto"
+    },
+    "Proyecto": {
+      "nombre": "texto",
+      "descripcion": "texto",
+      "color": "texto"
+    },
+    "Tarea": {
+      "titulo": "texto",
+      "descripcion": "texto",
+      "proyecto": {
+        "clase": "referencia",
+        "destino": "Proyecto"
+      },
+      "responsable": {
+        "clase": "referencia",
+        "destino": "Persona"
+      },
+      "prioridad": "texto",
+      "creado": "natural",
+      "vence": "natural",
+      "horas": "natural",
+      "estado": "texto",
+      "actualizado": "natural"
+    },
+    "Cambio": {
+      "tarea": {
+        "clase": "referencia",
+        "destino": "Tarea"
+      },
+      "anterior": "texto",
+      "nuevo": "texto",
+      "fecha": "natural",
+      "nota": "texto"
+    }
+  },
+  "derivados": {
+    "Tarea": {
+      "completada": [
+        "igual",
+        [
+          "dim",
+          "estado"
+        ],
+        "Completada"
+      ],
+      "cambios": [
+        "contar",
+        "Cambio",
+        [
+          "igual",
+          [
+            "dim",
+            "tarea"
+          ],
+          [
+            "externo",
+            [
+              "yo"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "restricciones": {
+    "Tarea": [
+      {
+        "nombre": "estado-valido",
+        "condicion": [
+          "o",
+          [
+            "o",
+            [
+              "o",
+              [
+                "igual",
+                [
+                  "dim",
+                  "estado"
+                ],
+                "Pendiente"
+              ],
+              [
+                "igual",
+                [
+                  "dim",
+                  "estado"
+                ],
+                "En progreso"
+              ]
+            ],
+            [
+              "igual",
+              [
+                "dim",
+                "estado"
+              ],
+              "En revisión"
+            ]
+          ],
+          [
+            "igual",
+            [
+              "dim",
+              "estado"
+            ],
+            "Completada"
+          ]
+        ],
+        "mensaje": "Estado inválido"
+      },
+      {
+        "nombre": "prioridad-valida",
+        "condicion": [
+          "o",
+          [
+            "o",
+            [
+              "igual",
+              [
+                "dim",
+                "prioridad"
+              ],
+              "Alta"
+            ],
+            [
+              "igual",
+              [
+                "dim",
+                "prioridad"
+              ],
+              "Media"
+            ]
+          ],
+          [
+            "igual",
+            [
+              "dim",
+              "prioridad"
+            ],
+            "Baja"
+          ]
+        ],
+        "mensaje": "Prioridad inválida"
+      },
+      {
+        "nombre": "orden-fechas",
+        "condicion": [
+          "menorIgual",
+          [
+            "dim",
+            "creado"
+          ],
+          [
+            "dim",
+            "vence"
+          ]
+        ],
+        "mensaje": "Vencimiento anterior a creación"
+      }
+    ]
+  },
+  "contratos": {
+    "crear": {
+      "descripcion": "Constituir una tarea pendiente con referencias existentes",
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "titulo": {
+          "clase": "texto",
+          "requerido": true
+        },
+        "descripcion": {
+          "clase": "texto",
+          "requerido": true
+        },
+        "proyecto": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "responsable": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "prioridad": {
+          "clase": "texto",
+          "requerido": true
+        },
+        "creado": {
+          "clase": "natural",
+          "requerido": true
+        },
+        "vence": {
+          "clase": "natural",
+          "requerido": true
+        },
+        "horas": {
+          "clase": "natural",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "no",
+            [
+              "existeEntidad",
+              "Tarea",
+              [
+                "arg",
+                "id"
+              ]
+            ]
+          ],
+          "mensaje": "Tarea ya existente"
+        },
+        {
+          "condicion": [
+            "existeEntidad",
+            "Proyecto",
+            [
+              "arg",
+              "proyecto"
+            ]
+          ],
+          "mensaje": "Proyecto inexistente"
+        },
+        {
+          "condicion": [
+            "existeEntidad",
+            "Persona",
+            [
+              "arg",
+              "responsable"
+            ]
+          ],
+          "mensaje": "Responsable inexistente"
+        },
+        {
+          "condicion": [
+            "menor",
+            0,
+            [
+              "arg",
+              "horas"
+            ]
+          ],
+          "mensaje": "Estimación positiva"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "titulo",
+          "valor": [
+            "arg",
+            "titulo"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "descripcion",
+          "valor": [
+            "arg",
+            "descripcion"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "proyecto",
+          "valor": [
+            "arg",
+            "proyecto"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "responsable",
+          "valor": [
+            "arg",
+            "responsable"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "prioridad",
+          "valor": [
+            "arg",
+            "prioridad"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "creado",
+          "valor": [
+            "arg",
+            "creado"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "vence",
+          "valor": [
+            "arg",
+            "vence"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "horas",
+          "valor": [
+            "arg",
+            "horas"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "estado",
+          "valor": "Pendiente"
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "actualizado",
+          "valor": [
+            "arg",
+            "creado"
+          ]
+        }
+      ]
+    },
+    "mover": {
+      "descripcion": "Cambiar estado y registrar transición en la misma admisión",
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "estado": {
+          "clase": "texto",
+          "requerido": true
+        },
+        "fecha": {
+          "clase": "natural",
+          "requerido": true
+        },
+        "nota": {
+          "clase": "texto",
+          "requerido": true
+        }
+      },
+      "variables": {
+        "anterior": [
+          "celda",
+          "Tarea",
+          [
+            "arg",
+            "id"
+          ],
+          "estado"
+        ],
+        "evento": [
+          "concat",
+          "C",
+          [
+            "contar",
+            "Cambio",
+            true
+          ]
+        ]
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existeEntidad",
+            "Tarea",
+            [
+              "arg",
+              "id"
+            ]
+          ],
+          "mensaje": "Tarea inexistente"
+        },
+        {
+          "condicion": [
+            "o",
+            [
+              "o",
+              [
+                "o",
+                [
+                  "o",
+                  [
+                    "o",
+                    [
+                      "y",
+                      [
+                        "igual",
+                        [
+                          "var",
+                          "anterior"
+                        ],
+                        "Pendiente"
+                      ],
+                      [
+                        "igual",
+                        [
+                          "arg",
+                          "estado"
+                        ],
+                        "En progreso"
+                      ]
+                    ],
+                    [
+                      "y",
+                      [
+                        "igual",
+                        [
+                          "var",
+                          "anterior"
+                        ],
+                        "En progreso"
+                      ],
+                      [
+                        "igual",
+                        [
+                          "arg",
+                          "estado"
+                        ],
+                        "En revisión"
+                      ]
+                    ]
+                  ],
+                  [
+                    "y",
+                    [
+                      "igual",
+                      [
+                        "var",
+                        "anterior"
+                      ],
+                      "En revisión"
+                    ],
+                    [
+                      "igual",
+                      [
+                        "arg",
+                        "estado"
+                      ],
+                      "Completada"
+                    ]
+                  ]
+                ],
+                [
+                  "y",
+                  [
+                    "igual",
+                    [
+                      "var",
+                      "anterior"
+                    ],
+                    "En revisión"
+                  ],
+                  [
+                    "igual",
+                    [
+                      "arg",
+                      "estado"
+                    ],
+                    "En progreso"
+                  ]
+                ]
+              ],
+              [
+                "y",
+                [
+                  "igual",
+                  [
+                    "var",
+                    "anterior"
+                  ],
+                  "Completada"
+                ],
+                [
+                  "igual",
+                  [
+                    "arg",
+                    "estado"
+                  ],
+                  "En progreso"
+                ]
+              ]
+            ],
+            [
+              "y",
+              [
+                "igual",
+                [
+                  "var",
+                  "anterior"
+                ],
+                "En progreso"
+              ],
+              [
+                "igual",
+                [
+                  "arg",
+                  "estado"
+                ],
+                "Pendiente"
+              ]
+            ]
+          ],
+          "mensaje": "Transición no permitida"
+        },
+        {
+          "condicion": [
+            "menorIgual",
+            [
+              "celda",
+              "Tarea",
+              [
+                "arg",
+                "id"
+              ],
+              "actualizado"
+            ],
+            [
+              "arg",
+              "fecha"
+            ]
+          ],
+          "mensaje": "Fecha de cambio anterior al último estado"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "estado",
+          "valor": [
+            "arg",
+            "estado"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Tarea",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "actualizado",
+          "valor": [
+            "arg",
+            "fecha"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Cambio",
+          "entidad": [
+            "var",
+            "evento"
+          ],
+          "dimension": "tarea",
+          "valor": [
+            "arg",
+            "id"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Cambio",
+          "entidad": [
+            "var",
+            "evento"
+          ],
+          "dimension": "anterior",
+          "valor": [
+            "var",
+            "anterior"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Cambio",
+          "entidad": [
+            "var",
+            "evento"
+          ],
+          "dimension": "nuevo",
+          "valor": [
+            "arg",
+            "estado"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Cambio",
+          "entidad": [
+            "var",
+            "evento"
+          ],
+          "dimension": "fecha",
+          "valor": [
+            "arg",
+            "fecha"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Cambio",
+          "entidad": [
+            "var",
+            "evento"
+          ],
+          "dimension": "nota",
+          "valor": [
+            "arg",
+            "nota"
+          ]
+        }
+      ]
+    }
+  }
+}

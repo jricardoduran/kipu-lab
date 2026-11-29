@@ -1,0 +1,38 @@
+{
+  "head": {
+    "count": 76,
+    "size": 21473,
+    "cutHash": "9187a849a45184e88b628cdb7ea029f9e896064b42c06de05712f73da16eec6c"
+  },
+  "tests": [
+    "30 tareas, 6 personas, 3 proyectos",
+    "Distribución de estados esperada",
+    "43 cambios reconocidos",
+    "Derivados coherentes con historia",
+    "Referencias resueltas",
+    "Corte histórico anterior conserva 30 pendientes",
+    "Prefijo original íntegro",
+    "Restauración byte a byte",
+    "Salto pendiente a completada rechazado sin efecto",
+    "Cambio retroactivo rechazado sin efecto",
+    "Tarea duplicada rechazado sin efecto",
+    "Responsable inexistente rechazado sin efecto"
+  ],
+  "counts": {
+    "Pendiente": 10,
+    "En progreso": 8,
+    "En revisión": 4,
+    "Completada": 8
+  },
+  "changes": 43,
+  "tasks": 30,
+  "persons": 6,
+  "projects": 3,
+  "inicial": {
+    "count": 33,
+    "size": 13708,
+    "cutHash": "8f49d0e08c104ce9e6df462e5ec2fb119e2aba271e2d002dd6c10fbbf6e693bd"
+  },
+  "sha256": "32f9cb54283f1ecbd663c26f1d5be92fc674b537385698db8897c76d57d769af",
+  "entorno": "Módulos originales ejecutados en V8 con adaptaciones de Web Crypto SHA-256 (dos vectores conocidos), UTF-8 y structuredClone. Generador Node 22 conservado; ejecución Node y navegador no verificadas en esta sesión."
+}
