@@ -1,0 +1,18 @@
+{
+  "alcance": "Transporte simulado y sessionStorage simulado, ejecutado sobre github-escritura.js publicado; no se utilizó token real ni navegador.",
+  "pruebas": [
+    "Sesión reutilizable en instancias con mismo sessionStorage",
+    "CAS y relectura del commit",
+    "Prefijo divergente bloquea PUT",
+    "Salida no append-only rechazada",
+    "Conflicto sin reintento automático",
+    "Credencial solo en cabecera de API prevista",
+    "Cerrar sesión elimina credencial"
+  ],
+  "superadas": 7,
+  "pendiente": [
+    "PUT real desde navegador con token del usuario",
+    "Persistencia de sesión en navegador real",
+    "Verificación visual del formulario"
+  ]
+}
