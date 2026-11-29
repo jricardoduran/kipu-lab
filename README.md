@@ -28,3 +28,7 @@ Toda nueva investigación debe seguir [PROTOCOLO.md](PROTOCOLO.md): separación 
 ## Importaciones grandes (Kipu Bulk)
 
 Para ZIP, snapshots y bulk de trayectorias, consultar primero [Kipu Bulk 1.0 — procedimiento verificado](2026-11-28_2334_Kipu_Bulk.md). Preferir ejecución remota GitHub Actions desde una URL de origen autorizada; conservar prefijo, ejecutar API real, validar y publicar un commit coherente. Caso demostrado: 504 registros, 1650 imágenes y 2004 referencias. No confundir esta ruta con un requisito constitutivo del núcleo.
+
+## Sincronización por blob y continuidad local (29 nov 2026)
+
+Consultar [Kipu Sync GitHub 1.0](2026-11-29_Kipu_Sincronizacion_GitHub_1.0.md) antes de diseñar sincronización o autoridad de escritura. Dos trayectorias lógicas, lectura IndexedDB primero, metadatos Git OID y size sin manifiesto propio, HTTP Range por OID, reconocimiento local y publicación canónica serializada. Transporte público y reconstrucción verificados; integración y escritura por rangos pendientes. Las sesiones GitHub directas de laboratorios anteriores se conservan como experimentos, no como arquitectura preferente de producción.
