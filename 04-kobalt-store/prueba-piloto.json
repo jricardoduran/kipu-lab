@@ -1,0 +1,37 @@
+{
+  "origen": "Kobalt_Store_snapshot_2026-11-19.zip",
+  "sha256Origen": "a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56",
+  "corteAntes": {
+    "count": 1,
+    "size": 3159,
+    "cutHash": "506fa897641a559fb4638eb62909cdc25ea244c9400700b25f75d5162cfffdd5"
+  },
+  "corte": {
+    "count": 2,
+    "size": 4889,
+    "cutHash": "dedcf2d9a2471bd6f1cf2981f5ad2070c9f309418b13ee100b4bdb81658c810d"
+  },
+  "sha256": "c56c2ca5c1b08f696436c0801521f1ceba05154d2d7f581b1c6f2fcfa3bf30fe",
+  "producto": "W-47380",
+  "imagenes": [
+    {
+      "hash": "e94e0cb61ce934d75ec461046f10c893c2825d71488622022041ae1868c3a6c8",
+      "bytes": 15560
+    },
+    {
+      "hash": "74b58640318690cacc4bec30ce9a91d8ee8e2b6a3ce7faddd70474570215da86",
+      "bytes": 25882
+    }
+  ],
+  "pruebas": [
+    "SHA256 imágenes originales",
+    "Variante autónoma sin requerir padre",
+    "Precio desconocido diferenciado de cero",
+    "Referencias imagen y orden",
+    "Prefijo íntegro",
+    "Reimportación idempotente",
+    "Restauración exacta",
+    "Precio y categoría en copia aislada"
+  ],
+  "entorno": "V8, módulos originales; SHA256 adaptado y comprobado con vector abc y hashes de imágenes originales. No se publicaron los cambios de prueba."
+}

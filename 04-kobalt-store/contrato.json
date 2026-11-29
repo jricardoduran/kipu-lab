@@ -1,0 +1,194 @@
+{
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  },
+  "aplicacion": {
+    "nombre": "Kobalt Store · Comercio histórico",
+    "version": "1"
+  },
+  "dimensiones": {
+    "Producto": {
+      "wooId": "natural",
+      "nombre": "texto",
+      "descripcion": "texto",
+      "descripcionCorta": "texto",
+      "sku": "texto",
+      "tipoOrigen": "texto",
+      "padreOrigen": "natural",
+      "atributos": "texto",
+      "stockHistorico": "natural",
+      "stockOrigen": "texto",
+      "precio": "natural",
+      "precioAsignado": "booleano",
+      "categoria": "texto"
+    },
+    "Imagen": {
+      "hash": "texto",
+      "ruta": "texto",
+      "mime": "texto",
+      "bytes": "natural"
+    },
+    "ProductoImagen": {
+      "producto": {
+        "clase": "referencia",
+        "destino": "Producto"
+      },
+      "imagen": {
+        "clase": "referencia",
+        "destino": "Imagen"
+      },
+      "orden": "natural"
+    },
+    "Categoria": {
+      "nombre": "texto"
+    }
+  },
+  "contratos": {
+    "precio": {
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "valor": {
+          "clase": "natural",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existeEntidad",
+            "Producto",
+            [
+              "arg",
+              "id"
+            ]
+          ],
+          "mensaje": "Producto inexistente"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "precio",
+          "valor": [
+            "arg",
+            "valor"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "precioAsignado",
+          "valor": true
+        }
+      ]
+    },
+    "categoria": {
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "categoria": {
+          "clase": "entidad",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existeEntidad",
+            "Producto",
+            [
+              "arg",
+              "id"
+            ]
+          ],
+          "mensaje": "Producto inexistente"
+        },
+        {
+          "condicion": [
+            "existeEntidad",
+            "Categoria",
+            [
+              "arg",
+              "categoria"
+            ]
+          ],
+          "mensaje": "Categoría inexistente"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "categoria",
+          "valor": [
+            "arg",
+            "categoria"
+          ]
+        }
+      ]
+    },
+    "crearCategoria": {
+      "argumentos": {
+        "id": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "nombre": {
+          "clase": "texto",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "no",
+            [
+              "existeEntidad",
+              "Categoria",
+              [
+                "arg",
+                "id"
+              ]
+            ]
+          ],
+          "mensaje": "Categoría duplicada"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Categoria",
+          "entidad": [
+            "arg",
+            "id"
+          ],
+          "dimension": "nombre",
+          "valor": [
+            "arg",
+            "nombre"
+          ]
+        }
+      ]
+    }
+  }
+}

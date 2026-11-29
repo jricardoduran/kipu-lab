@@ -1,0 +1,33 @@
+{
+  "product": {
+    "woo_id": 47380,
+    "product_type": "variation",
+    "parent_id": 47102,
+    "name": "Rompecabezas de Metal 3D - 1",
+    "description": "VARIACIONES:\r\n<ul>\r\n \t<li>Serie de Batman</li>\r\n \t<li>Serie de Violin</li>\r\n \t<li>Serie de avión</li>\r\n \t<li>seria de torre eiffel</li>\r\n</ul>\r\nRompecabezas de Metal de insectos 3D Batmobile DIY hecho a mano coches modelo para adultos juguetes educativos para padres e hijos rompecabezas\r\n\r\nMaterial: aleación\r\n\r\nTamaño de la imagen de referencia\r\n\r\nEl paquete incluye: rompecabezas de metal * 1",
+    "short_desc": "Rompecabezas de Metal de insectos 3D Batmobile DIY hecho a mano SERIE DE Batman coches modelo para adultos juguetes educativos para padres e hijos rompecabezas\r\n\r\nMaterial: aleación\r\n\r\nTamaño de la imagen de referencia\r\n\r\nEl paquete incluye: rompecabezas de metal * 1",
+    "sku": "",
+    "attributes": {
+      "pa_modelo": "1"
+    },
+    "stock": {
+      "manage_stock": true,
+      "stock_status": "instock",
+      "stock_quantity": 1,
+      "backorders": "no",
+      "in_stock": true
+    }
+  },
+  "images": [
+    {
+      "name": "kobalt_e94e0cb61ce934d75ec461046f10c893c2825d71488622022041ae1868c3a6c8.webp",
+      "hash": "e94e0cb61ce934d75ec461046f10c893c2825d71488622022041ae1868c3a6c8",
+      "bytes": 15560
+    },
+    {
+      "name": "kobalt_74b58640318690cacc4bec30ce9a91d8ee8e2b6a3ce7faddd70474570215da86.webp",
+      "hash": "74b58640318690cacc4bec30ce9a91d8ee8e2b6a3ce7faddd70474570215da86",
+      "bytes": 25882
+    }
+  ]
+}
