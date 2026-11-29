@@ -1,0 +1,22 @@
+{
+  "corte": {
+    "count": 11,
+    "size": 20362,
+    "cutHash": "306c4249486bc938ddaa4f49bdb85b9064569f86225339d42b734437f111e3e5"
+  },
+  "sha256": "fab7ee0f4f322961235090994fc13fb19ec4e4f5e142cac9d39f8734a3d6dfc4",
+  "productos": 10,
+  "imagenesUnicas": 12,
+  "referencias": 13,
+  "variantes": 2,
+  "pruebas": [
+    "9 productos añadidos en 9 anexos",
+    "10 imágenes nuevas verificadas",
+    "Imagen compartida sin duplicar archivo",
+    "13 referencias ordenadas",
+    "Prefijo del piloto intacto",
+    "Reimportación sin cambios",
+    "SHA-1 Git de 10 blobs coincide con cálculo local"
+  ],
+  "origen": "mismo snapshot verificado"
+}
