@@ -129,7 +129,8 @@ jobs:
             const st=N.memoria();await N.restaurar(st,new Uint8Array(next),A.usar(N));
             const r=R.conectar(N,A,st),head=await r.head();
             const q=tabla=>r.api.preguntar({op:'filas',tabla});
-            const p=await q('Producto'),i=await q('Imagen'),l=await q('ProductoImagen');
+            const p=await q('Producto'),i=await q('Imagen'),l=await q('ProductoImagen'),textos=await q('TextoProducto');
+            assert.equal(textos.length,6);
             assert.equal(p.length,504);assert.equal(i.length,1650);assert.equal(l.length,2004);
             assert.equal(p.filter(x=>x.tipoOrigen==='variation').length,124);
             assert.equal(p.filter(x=>x.tipoOrigen==='variable_parent').length,14);
@@ -137,12 +138,12 @@ jobs:
             const source=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/productos-kipu.json','utf8'));
             const ids=new Set(p.map(x=>x.entidad)),imgs=new Map(i.map(x=>[x.entidad,x]));
             const byProduct=new Map();for(const x of l){assert(ids.has(x.producto)&&imgs.has(x.imagen));if(!byProduct.has(x.producto))byProduct.set(x.producto,[]);byProduct.get(x.producto).push(x);}
-            for(const a of source){const id='W-'+a.product.woo_id;assert(ids.has(id));const row=p.find(x=>x.entidad===id);assert.equal(row.nombre,a.product.name);const refs=(byProduct.get(id)||[]).sort((x,y)=>x.orden-y.orden);assert.equal(refs.length,a.images.length);for(let j=0;j<refs.length;j++){assert.equal(refs[j].orden,j);assert.equal(refs[j].imagen,a.images[j].hash);}}
+            for(const a of source){const id='W-'+a.product.woo_id;assert(ids.has(id));const row=p.find(x=>x.entidad===id);assert.equal(row.nombre,a.product.name);for(const [campo,src] of [['descripcion','description'],['descripcionCorta','short_desc']]){const parts=textos.filter(t=>t.producto===id&&t.campo===campo).sort((x,y)=>x.orden-y.orden);const val=parts.length?parts.map(t=>t.texto).join(''):(row[campo]||'');assert.equal(val,a.product[src]||'','Texto exacto '+id+' '+campo);}assert.equal(row.sku||'',a.product.sku||'');assert.equal(row.stockHistorico,a.product.stock.stock_quantity);const refs=(byProduct.get(id)||[]).sort((x,y)=>x.orden-y.orden);assert.equal(refs.length,a.images.length);for(let j=0;j<refs.length;j++){assert.equal(refs[j].orden,j);assert.equal(refs[j].imagen,a.images[j].hash);}}
             for(const im of i){assert.equal(im.ruta,'imagenes/kobalt_'+im.hash+'.webp');const b=fs.readFileSync(im.ruta);assert.equal(b.length,im.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),im.hash);}
             assert(Buffer.from(await r.exportar()).equals(next));
             for(const a of source)await I.importar(r,a.product,a.images);
             assert.equal((await r.head()).cutHash,head.cutHash);
-            const report={sourceSha256:'a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56',head,productos:p.length,imagenes:i.length,referencias:l.length,variantes:124,padres:14,prefijoPreservado:true,restauracionExacta:true,reimportacionSinCambios:true,sha256:crypto.createHash('sha256').update(next).digest('hex'),entorno:'Node.js 22, WebCrypto nativa, GitHub Actions'};
+            const report={sourceSha256:'a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56',head,productos:p.length,imagenes:i.length,referencias:l.length,variantes:124,padres:14,fragmentosTexto:textos.length,descripcionesExactas:true,prefijoPreservado:true,restauracionExacta:true,reimportacionSinCambios:true,sha256:crypto.createHash('sha256').update(next).digest('hex'),entorno:'Node.js 22, WebCrypto nativa, GitHub Actions'};
             fs.writeFileSync('trayectoria.k5b',next);fs.writeFileSync('prueba-importacion-completa.json',JSON.stringify(report,null,2)+'\n');
             console.log(report);
           })().catch(e=>{console.error(e.message);process.exitCode=1});

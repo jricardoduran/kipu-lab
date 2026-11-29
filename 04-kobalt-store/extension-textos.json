@@ -1,0 +1,13 @@
+{
+  "dimensiones": {
+    "TextoProducto": {
+      "producto": {
+        "clase": "referencia",
+        "destino": "Producto"
+      },
+      "campo": "texto",
+      "orden": "natural",
+      "texto": "texto"
+    }
+  }
+}
