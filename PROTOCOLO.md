@@ -41,3 +41,7 @@ Toda UI de trayectoria debe adquirir el material, persistirlo en IndexedDB, rele
 ## Sincronización por blob y continuidad local (29 nov 2026)
 
 Consultar [Kipu Sync GitHub 1.0](2026-11-29_Kipu_Sincronizacion_GitHub_1.0.md) antes de diseñar sincronización o autoridad de escritura. Dos trayectorias lógicas, lectura IndexedDB primero, metadatos Git OID y size sin manifiesto propio, HTTP Range por OID, reconocimiento local y publicación canónica serializada. Transporte público y reconstrucción verificados; integración y escritura por rangos pendientes. Las sesiones GitHub directas de laboratorios anteriores se conservan como experimentos, no como arquitectura preferente de producción.
+
+## Webstrap y entorno local (ruta de acción)
+
+Para la nueva etapa de servidor de entrada independiente de GitHub Pages, consultar [Kipu Webstrap — ruta de acción](2026-11-29_Kipu_Webstrap_Ruta_Accion.md). Reutilizar TOP32/FOLLOW y EMIT para releases aprobados, API real de Síntesis, IndexedDB obligatorio, sincronización por OID y rango, y autoridad de escritura separada. No modificar el núcleo ni desplegar servidor antes de verificar el piloto. La integración de estos mecanismos todavía es una propuesta.
