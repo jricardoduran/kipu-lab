@@ -1,0 +1,26 @@
+# Protocolo permanente de experimentación — Kipu Lab 1.0
+
+Fecha: 28 de noviembre de 2026 (Colombia).
+
+Este protocolo es la referencia de trabajo para nuevas solicitudes de experimentos en Kipu Lab. Leerlo antes de constituir o modificar un proyecto. Una instrucción específica posterior puede modificar el protocolo, dejando explícita la excepción.
+
+## 1. Unidad de investigación
+Una carpeta de primer nivel por trayectoria independiente, con nombre estable. Una trayectoria puede servir a múltiples interfaces. No crear una trayectoria nueva solo para una vista adicional. El explorador debe descubrir proyectos y HTML automáticamente, sin registro manual.
+
+## 2. Separación de responsabilidades
+- Plan: pregunta de investigación, estructuras, contratos, invariantes y datos de prueba.
+- Generador: código reproducible separado de las UI, que utiliza la API real de Kipu; registrar la versión de Síntesis utilizada. Conservar declaración y semilla cuando proceda.
+- Trayectoria: binario K5B efectivamente producido por la API. No sustituirlo por JSON, mocks o datos hardcodeados en la interfaz.
+- Fuente: adquirir la trayectoria identificando el corte remoto, reconocerla con el mecanismo real, preservar copia local en IndexedDB y distinguir red, caché y errores. No presentar el commit Git como corte Kipu.
+- Síntesis: consultar el ambiente compatible; las reglas de dominio pertenecen al mecanismo constituido. La UI puede calcular agregados de presentación, identificándolos como tales.
+- UI: HTML, CSS y JavaScript, preferentemente sin dependencias de construcción. Debe formular preguntas y presentar resultados de forma útil, visual, organizada, responsiva y agradable, tanto en móvil como escritorio. No mostrar JSON crudo como vista principal. Los detalles técnicos deben quedar en una sección opcional. Usar tarjetas, tablas, formularios, gráficos y estados según el dominio. CSS local por defecto; CDN opcional, con decisión explícita.
+- Persistencia/publicación: GitHub y GitHub Pages. No exigir que el usuario descargue archivos ni edite el explorador para incorporar un proyecto nuevo.
+
+## 3. Escrituras y continuidad
+La lectura no regenera ni escribe la trayectoria. Una UI de escritura debe formular operaciones o solicitudes mediante la API/contrato; nunca alterar bytes arbitrariamente. Distinguir una intención, su admisión y su efecto. Si se extiende una trayectoria existente, comprobar el prefijo reconocido y concurrencia sobre el corte esperado. Regeneración incompatible significa nuevo experimento o reemplazo explícitamente autorizado, no extensión. No publicar tokens ni secretos; usar datos ficticios o expresamente publicables.
+
+## 4. Rigor de comprobación
+Antes de publicar, según corresponda: ejecutar el generador, consultar resultados mediante la API real, comprobar invariantes cuantitativos, restaurar y comparar bytes, ensayar rechazos sin efecto y continuidad. Conservar resultados y procedimiento reproducible. Verificar publicación y descubrimiento; comprobar despliegue Pages y navegador cuando sea posible. Distinguir pruebas del mecanismo, sintaxis, pruebas de navegador, IndexedDB y verificación visual. No declarar una prueba ejecutada si solo se inspeccionó el código. Explicitar adaptaciones del entorno, limitaciones, decisiones y errores corregidos. No sustituir el mecanismo real por una simulación cuando no se pueda ejecutar.
+
+## 5. Entrega
+Publicar generador, trayectoria, módulos necesarios, UI, documentación y resultados de pruebas. Dar enlaces directos de uso (Pages) y código (GitHub); indicar si despliegue o pruebas siguen pendientes. Mantener experimentos anteriores intactos salvo solicitud explícita. Priorizar claridad conceptual y matemática, simplicidad y exploración de alternativas mediante pruebas.
