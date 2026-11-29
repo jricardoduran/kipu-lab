@@ -1,0 +1,18 @@
+# Kipu Lab
+
+Laboratorio público de trayectorias Kipu, iniciado el 28 de noviembre de 2026.
+
+## Organización
+
+- Una carpeta de primer nivel por trayectoria experimental.
+- Cada carpeta puede contener una trayectoria, su contrato, código generativo reproducible y múltiples HTML independientes.
+- El generador constituye la trayectoria mediante la API de Kipu; las interfaces la adquieren y sintetizan o solicitan transformaciones. No se regeneran datos al abrir una UI.
+- El explorador descubre carpetas y archivos HTML consultando GitHub, sin mantener una lista manual.
+- Las extensiones reconocidas conservan el prefijo; una regeneración incompatible es un experimento distinto. GitHub persiste archivos, no sustituye el contrato de admisión.
+- Datos exclusivamente ficticios o expresamente publicables. Nunca publicar credenciales.
+
+## Inicio
+
+El explorador `index.html` está destinado a un alojamiento estático HTTPS o servidor local. GitHub Pages es opcional y requiere activación. Los enlaces de GitHub al código no ejecutan HTML.
+
+Los experimentos que aún no hayan sido construidos o verificados con la API real de Síntesis deben identificarse explícitamente como pendientes, no como realizaciones de Kipu.
