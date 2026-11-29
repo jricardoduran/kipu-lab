@@ -24,3 +24,7 @@ Antes de publicar, según corresponda: ejecutar el generador, consultar resultad
 
 ## 5. Entrega
 Publicar generador, trayectoria, módulos necesarios, UI, documentación y resultados de pruebas. Dar enlaces directos de uso (Pages) y código (GitHub); indicar si despliegue o pruebas siguen pendientes. Mantener experimentos anteriores intactos salvo solicitud explícita. Priorizar claridad conceptual y matemática, simplicidad y exploración de alternativas mediante pruebas.
+
+## 6. Documentación autónoma y sesión común
+
+Cada trayectoria debe explicar por sí misma cómo utilizar la API real (inicialización, restauración, consultas, contratos, ejemplos, extensión, publicación y pruebas), incluso repitiendo conceptos generales. Ver [DOCUMENTACION-API.md](DOCUMENTACION-API.md). Las UI de escritura reutilizan el adaptador común por repositorio y una sesión de pestaña; no solicitan token por carpeta. No almacenar credenciales duraderas sin un diseño de seguridad explícito. Las vistas de lectura no necesitan token.

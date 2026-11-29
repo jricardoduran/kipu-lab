@@ -20,3 +20,7 @@ Los experimentos que aún no hayan sido construidos o verificados con la API rea
 ## Protocolo permanente
 
 Toda nueva investigación debe seguir [PROTOCOLO.md](PROTOCOLO.md): separación generador/trayectoria/UI, API real, presentación visual sin JSON crudo, persistencia local, pruebas reproducibles y publicación verificable.
+
+## Escritura experimental
+
+[Acceso común](acceso.html) y [documentación API](DOCUMENTACION-API.md). El token fine-grained se reutiliza en la misma pestaña; la primera UI de registro es `03-gestor-tareas/registrar.html`.

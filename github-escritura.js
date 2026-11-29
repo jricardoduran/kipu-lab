@@ -1,0 +1,18 @@
+'use strict';
+/* Adaptador común de sesión y persistencia. No conoce contratos de dominio. */
+const LabGitHub=(()=>{
+const repo='jricardoduran/kipu-lab',branch='main',base='https://api.github.com/repos/'+repo,key='kipu-lab:session:'+repo;
+const token=()=>sessionStorage.getItem(key)||'';
+const clear=()=>sessionStorage.removeItem(key);
+function save(value){const t=value.trim();if(!t||/\s/.test(t))throw Error('Token inválido');sessionStorage.setItem(key,t);}
+function path(p){if(typeof p!=='string'||!/^[-a-zA-Z0-9_]+\/(?:[-a-zA-Z0-9_]+\/)*[-a-zA-Z0-9_.]+\.k5b$/.test(p)||p.includes('..'))throw Error('Ruta de trayectoria no permitida');return p.split('/').map(encodeURIComponent).join('/');}
+async function request(suffix,options={},credential=token()){if(!credential)throw Error('Configura primero el acceso GitHub en esta pestaña.');const r=await fetch(base+suffix,{cache:'no-store',redirect:'error',...options,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+credential,...(options.body?{'Content-Type':'application/json'}:{})}});if(!r.ok){if(r.status===409||r.status===422)throw Error('GitHub rechazó la actualización ('+r.status+'). Recarga y comprueba si tu tarea ya existe antes de reintentar.');throw Error('GitHub HTTP '+r.status+' — verifica token, permisos o conexión.');}return r.json();}
+async function validate(t){const x=await request('',{},t);if(x.full_name?.toLowerCase()!==repo.toLowerCase())throw Error('Repositorio inesperado');return x;}
+function encode(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
+function decode(s){return Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));}
+const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const prefix=(a,b)=>a.length<=b.length&&a.every((v,i)=>v===b[i]);
+async function read(p,ref=branch){const x=await request('/contents/'+path(p)+'?ref='+encodeURIComponent(ref));if(x.type!=='file'||x.encoding!=='base64'||!x.content||!/^([a-f0-9]{40})$/.test(x.sha))throw Error('Respuesta de archivo no compatible; límite de Contents API.');return {sha:x.sha,bytes:decode(x.content)};}
+async function append({file,knownBytes,operation,message}){const current=await read(file);if(knownBytes&&!prefix(new Uint8Array(knownBytes),current.bytes))throw Error('El remoto no extiende el corte local reconocido. Escritura suspendida.');const next=await operation(current.bytes.slice());if(!(next instanceof Uint8Array)||next.length<=current.bytes.length||!prefix(current.bytes,next))throw Error('La operación no produjo una extensión válida.');let saved;try{saved=await request('/contents/'+path(file),{method:'PUT',body:JSON.stringify({message,content:encode(next),sha:current.sha,branch})});}catch(e){throw Error('Publicación no confirmada. '+e.message+' No reintentes a ciegas.');}const commit=saved.commit?.sha;if(!/^[0-9a-f]{40}$/.test(commit||''))throw Error('GitHub no devolvió un commit verificable. Consulta antes de reintentar.');let check;try{check=await read(file,commit);if(!equal(check.bytes,next))throw Error('Bytes no coinciden');}catch(e){throw Error('Commit devuelto '+commit.slice(0,12)+' pero verificación incompleta. Consulta antes de reintentar.');}return {commit,bytes:next.length,added:next.length-current.bytes.length,oldBlob:current.sha,newBlob:check.sha};}
+return {repo,hasToken:()=>!!token(),save,clear,validate,append};
+})();
