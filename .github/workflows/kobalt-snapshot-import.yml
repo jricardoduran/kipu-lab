@@ -1,0 +1,159 @@
+name: Importar snapshot Kobalt (prueba única)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kobalt-snapshot-import.yml'
+permissions:
+  contents: write
+concurrency:
+  group: kobalt-snapshot-import
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Adquirir y comprobar fuente sin credenciales
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,hashlib,urllib.request,concurrent.futures
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'snapshot-kobalt.zip'
+          expected='a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56'
+          def download(url,dest,limit):
+              req=urllib.request.Request(url,headers={'User-Agent':'KipuLab/1.0'})
+              h=hashlib.sha256()
+              total=0
+              with urllib.request.urlopen(req,timeout=30) as response,open(dest,'wb') as f:
+                  while True:
+                      b=response.read(1024*1024)
+                      if not b: break
+                      total+=len(b)
+                      if total>limit: raise ValueError('Tamaño excedido')
+                      h.update(b);f.write(b)
+              return total,h.hexdigest()
+          sources=[
+              'https://drive.usercontent.google.com/download?id=1bRwS09FfASve_ISNk0Nl8jd1wfjRNXDR&export=download&confirm=t',
+              'https://kobalt.store/snapshot.zip',
+              'https://kobalt.app/2026/snapshots/kobalt-store/Kobalt_Store_snapshot_2026-11-19.zip',
+          ]
+          ok=False
+          for n,url in enumerate(sources,1):
+              try:
+                  size,h=download(url,p,135230797)
+                  if size!=135230797 or h!=expected: raise ValueError('Tamaño/hash divergente')
+                  print('Fuente directa verificada',n);ok=True;break
+              except Exception as e: print('Fuente directa',n,'no confirmada:',type(e).__name__)
+          if not ok:
+              chunks=[
+                  (26214400,'7215d687e58ccdfebf91408b9b6d208f98e3e8e738364591f8b16f21d380f6ee'),
+                  (26214400,'338f4488e41c70ac20fbc06d66fc3f707e5924d36cc223e0a12565c162a080be'),
+                  (26214400,'15398eb82f73130fa66ef62b8f19ae6fb92949feb1eb03e38b6f1ae2280af54d'),
+                  (26214400,'db31c4e61f915f2f96fae878c5b1018c0e19274b751aced0d062ace7de26fbd7'),
+                  (26214400,'59c4922f76fbb9a1eb46839231a67bdbd870abe74d060967cd1458c458388c18'),
+                  (4158797,'c4430245560c1a9e61adb64223f08891c81be3462119852ef415f745c1ffd64d')]
+              def part(pair):
+                  i,(size,h)=pair
+                  file=p.with_suffix('.part'+str(i))
+                  for root in ['https://kobalt-prueba.pages.dev/data/','https://kobalt.app/2026/noviembre/19/kobalt_preparador_chatgpt_v2/data/']:
+                      try:
+                          if download(root+f'part-{i:06d}.bin',file,size)==(size,h): return file
+                      except Exception: pass
+                  raise ValueError('Fragmento no verificable '+str(i))
+              with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+                  parts=list(ex.map(part,enumerate(chunks,1)))
+              with open(p,'wb') as out:
+                  for file in parts:
+                      with open(file,'rb') as inp:
+                          while b:=inp.read(1024*1024):out.write(b)
+              with open(p,'rb') as f:
+                  if hashlib.file_digest(f,'sha256').hexdigest()!=expected or p.stat().st_size!=135230797: raise ValueError('ZIP reconstruido divergente')
+              print('Seis fragmentos verificados y reconstruidos')
+          PY
+      - name: Preparar imágenes y entradas sin publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,zipfile,json,hashlib,re
+          from pathlib import Path
+          root=Path('04-kobalt-store')
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          z=zipfile.ZipFile(tmp/'snapshot-kobalt.zip')
+          assert len(z.infolist())==1653 and z.testzip() is None
+          b=z.read('productos.json')
+          assert hashlib.sha256(b).hexdigest()=='1c1609ab64801161cc5de1d07467a0d7678c9c474273da794d2771084fb15aa9'
+          rows=json.loads(b)['items']; assert len(rows)==504 and len({p['woo_id'] for p in rows})==504
+          images={}; out=[]; refs=0
+          for p in rows:
+              links=[]
+              for i in p['images']:
+                  h=i['sha_kobalt']; name='kobalt_'+h+'.webp'
+                  assert re.fullmatch('[a-f0-9]{64}',h) and i['nombre_kobalt']==name
+                  if h not in images:
+                      blob=z.read('imagenes/'+name)
+                      assert hashlib.sha256(blob).hexdigest()==h
+                      dest=root/'imagenes'/name
+                      if dest.exists(): assert dest.read_bytes()==blob
+                      else: dest.write_bytes(blob)
+                      images[h]=len(blob)
+                  links.append({'name':name,'hash':h,'bytes':images[h]});refs+=1
+              out.append({'product':{k:v for k,v in p.items() if k!='images'},'images':links})
+          assert len(images)==1650 and refs==2004
+          assert len(list((root/'imagenes').glob('*.webp')))==1650
+          (tmp/'productos-kipu.json').write_text(json.dumps(out,ensure_ascii=False))
+          print('Preparación comprobada:',len(out),len(images),refs)
+          PY
+      - name: Extender con la API real y verificar
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 04-kobalt-store
+          node generador.cjs "$RUNNER_TEMP/productos-kipu.json" trayectoria.k5b "$RUNNER_TEMP/extendida.k5b"
+          node - <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const ctx=vm.createContext({crypto:crypto.webcrypto,TextEncoder,TextDecoder,structuredClone,console});ctx.window=ctx;
+          for(const f of ['original/k2p.js','original/k4b.js','original/k5b.js','almacen.js','nucleo.js','ambiente.js','recursivo.js','adaptador.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+          const {N,A,R,I}=vm.runInContext('({N:Nucleo,A:Ambiente,R:Recursivo,I:ComercioImportador})',ctx);
+          (async()=>{
+            const old=fs.readFileSync('trayectoria.k5b'),next=fs.readFileSync(process.env.RUNNER_TEMP+'/extendida.k5b');
+            assert(next.length>=old.length&&next.subarray(0,old.length).equals(old));
+            const st=N.memoria();await N.restaurar(st,new Uint8Array(next),A.usar(N));
+            const r=R.conectar(N,A,st),head=await r.head();
+            const q=tabla=>r.api.preguntar({op:'filas',tabla});
+            const p=await q('Producto'),i=await q('Imagen'),l=await q('ProductoImagen');
+            assert.equal(p.length,504);assert.equal(i.length,1650);assert.equal(l.length,2004);
+            assert.equal(p.filter(x=>x.tipoOrigen==='variation').length,124);
+            assert.equal(p.filter(x=>x.tipoOrigen==='variable_parent').length,14);
+            assert.equal(p.filter(x=>x.tipoOrigen==='simple').length,366);
+            const source=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/productos-kipu.json','utf8'));
+            const ids=new Set(p.map(x=>x.entidad)),imgs=new Map(i.map(x=>[x.entidad,x]));
+            const byProduct=new Map();for(const x of l){assert(ids.has(x.producto)&&imgs.has(x.imagen));if(!byProduct.has(x.producto))byProduct.set(x.producto,[]);byProduct.get(x.producto).push(x);}
+            for(const a of source){const id='W-'+a.product.woo_id;assert(ids.has(id));const row=p.find(x=>x.entidad===id);assert.equal(row.nombre,a.product.name);const refs=(byProduct.get(id)||[]).sort((x,y)=>x.orden-y.orden);assert.equal(refs.length,a.images.length);for(let j=0;j<refs.length;j++){assert.equal(refs[j].orden,j);assert.equal(refs[j].imagen,a.images[j].hash);}}
+            for(const im of i){assert.equal(im.ruta,'imagenes/kobalt_'+im.hash+'.webp');const b=fs.readFileSync(im.ruta);assert.equal(b.length,im.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),im.hash);}
+            assert(Buffer.from(await r.exportar()).equals(next));
+            for(const a of source)await I.importar(r,a.product,a.images);
+            assert.equal((await r.head()).cutHash,head.cutHash);
+            const report={sourceSha256:'a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56',head,productos:p.length,imagenes:i.length,referencias:l.length,variantes:124,padres:14,prefijoPreservado:true,restauracionExacta:true,reimportacionSinCambios:true,sha256:crypto.createHash('sha256').update(next).digest('hex'),entorno:'Node.js 22, WebCrypto nativa, GitHub Actions'};
+            fs.writeFileSync('trayectoria.k5b',next);fs.writeFileSync('prueba-importacion-completa.json',JSON.stringify(report,null,2)+'\n');
+            console.log(report);
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+      - name: Publicar solo el resultado verificado
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Kipu Lab"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 04-kobalt-store/trayectoria.k5b 04-kobalt-store/imagenes 04-kobalt-store/prueba-importacion-completa.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Kobalt Store: importación completa verificada mediante Kipu"
+          git push origin HEAD:main
