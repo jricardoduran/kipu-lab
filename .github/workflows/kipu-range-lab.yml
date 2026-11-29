@@ -1,0 +1,76 @@
+name: Laboratorio HTTP Range Kipu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kipu-range-lab.yml'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar rangos sobre blob real e inmutable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,urllib.error,hashlib,json,concurrent.futures,subprocess
+          repo='jricardoduran/kipu-lab'
+          commit='097dd37f58b74dc5f4fdac6dfb3b3eea8bedfea2'
+          path='04-kobalt-store/trayectoria.k5b'
+          sha='ebe19fdebdabe40dbac2095f0caf03b64b0bc564'
+          data=subprocess.check_output(['git','cat-file','blob',sha]) if subprocess.run(['git','cat-file','-e',sha],capture_output=True).returncode==0 else open(path,'rb').read()
+          assert len(data)==1746722
+          assert hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()==sha
+          api='https://api.github.com/repos/'+repo
+          raw='https://raw.githubusercontent.com/'+repo
+          endpoints=[
+            ('raw-commit',raw+'/'+commit+'/'+path,{},False),
+            ('raw-main',raw+'/main/'+path,{},False),
+            ('pages','https://jricardoduran.github.io/kipu-lab/'+path,{},False),
+            ('github-raw','https://github.com/'+repo+'/raw/'+commit+'/'+path,{},False),
+            ('blob-public',api+'/git/blobs/'+sha,{'Accept':'application/vnd.github.raw+json'},False),
+            ('blob-auth',api+'/git/blobs/'+sha,{'Accept':'application/vnd.github.raw+json'},True),
+            ('contents-public',api+'/contents/'+path+'?ref='+commit,{'Accept':'application/vnd.github.raw+json'},False),
+            ('contents-auth',api+'/contents/'+path+'?ref='+commit,{'Accept':'application/vnd.github.raw+json'},True),
+            ('jsdelivr','https://cdn.jsdelivr.net/gh/'+repo+'@'+commit+'/'+path,{},False),
+            ('raw-origin',raw+'/'+commit+'/'+path,{'Origin':'https://jricardoduran.github.io'},False),
+          ]
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  n=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if n and urllib.parse.urlparse(newurl).netloc!=urllib.parse.urlparse(req.full_url).netloc:n.remove_header('Authorization')
+                  return n
+          import urllib.parse
+          def probe(e,rng,start,end):
+              name,url,headers,auth=e
+              h={'User-Agent':'KipuRangeLab/1.0','Accept-Encoding':'identity','Range':rng,**headers}
+              if auth:h['Authorization']='Bearer '+os.environ['GH_TOKEN']
+              out={'endpoint':name,'range':rng,'auth':auth}
+              try:
+                  with urllib.request.build_opener(SafeRedirect()).open(urllib.request.Request(url,headers=h),timeout=15) as r:
+                      b=r.read(len(data)+1)
+                      out.update(status=r.status,bytes=len(b),content_range=r.headers.get('Content-Range'),accept_ranges=r.headers.get('Accept-Ranges'),encoding=r.headers.get('Content-Encoding'),cors=r.headers.get('Access-Control-Allow-Origin'),expose=r.headers.get('Access-Control-Expose-Headers'),exact=b==data[start:end],full=b==data)
+              except urllib.error.HTTPError as e:out.update(status=e.code,content_range=e.headers.get('Content-Range'))
+              except Exception as e:out.update(error=type(e).__name__)
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+              results=list(ex.map(lambda e:probe(e,'bytes=1024-1151',1024,1152),endpoints))
+          for x in results:print('RANGE_RESULT '+json.dumps(x))
+          winners=[e for e,r in zip(endpoints,results) if r.get('status')==206 and r.get('exact')]
+          for e in winners:
+              for rng,a,b in [('bytes=1746594-',len(data)-128,len(data)),('bytes=-128',len(data)-128,len(data)),('bytes=1746722-',len(data),len(data))]:
+                  print('RANGE_EXTRA '+json.dumps(probe(e,rng,a,b)))
+          # Metadata-only tree: no contents downloaded in this request.
+          req=urllib.request.Request(api+'/git/trees/'+commit+'?recursive=1',headers={'User-Agent':'KipuRangeLab/1.0','Authorization':'Bearer '+os.environ['GH_TOKEN']})
+          with urllib.request.urlopen(req,timeout=15) as r:
+              t=json.load(r)
+              item=next(x for x in t['tree'] if x['path']==path)
+              assert item['sha']==sha
+              print('BLOB_META '+json.dumps({'sha':item['sha'],'size':item['size'],'tree_truncated':t.get('truncated')}))
+          PY
