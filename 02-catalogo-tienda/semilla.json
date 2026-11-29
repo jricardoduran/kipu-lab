@@ -1,0 +1,130 @@
+{
+  "productos": [
+    {
+      "sku": "HOG-001",
+      "nombre": "Lámpara de mesa",
+      "categoria": "Hogar",
+      "precio": 89000,
+      "rebajado": 69000,
+      "costo": 42000,
+      "stock": 12,
+      "habilitado": true,
+      "rebajaActiva": true,
+      "icono": "lamp"
+    },
+    {
+      "sku": "HOG-002",
+      "nombre": "Vela aromática",
+      "categoria": "Hogar",
+      "precio": 32900,
+      "rebajado": 32900,
+      "costo": 15000,
+      "stock": 24,
+      "habilitado": true,
+      "rebajaActiva": false,
+      "icono": "candle"
+    },
+    {
+      "sku": "HOG-003",
+      "nombre": "Jarrón de cerámica",
+      "categoria": "Hogar",
+      "precio": 54900,
+      "rebajado": 44900,
+      "costo": 24000,
+      "stock": 4,
+      "habilitado": true,
+      "rebajaActiva": true,
+      "icono": "vase"
+    },
+    {
+      "sku": "TEC-001",
+      "nombre": "Audífonos inalámbricos",
+      "categoria": "Tecnología",
+      "precio": 129900,
+      "rebajado": 99900,
+      "costo": 65000,
+      "stock": 8,
+      "habilitado": true,
+      "rebajaActiva": true,
+      "icono": "headphones"
+    },
+    {
+      "sku": "TEC-002",
+      "nombre": "Batería portátil",
+      "categoria": "Tecnología",
+      "precio": 79900,
+      "rebajado": 79900,
+      "costo": 39000,
+      "stock": 0,
+      "habilitado": true,
+      "rebajaActiva": false,
+      "icono": "battery"
+    },
+    {
+      "sku": "TEC-003",
+      "nombre": "Teclado compacto",
+      "categoria": "Tecnología",
+      "precio": 149900,
+      "rebajado": 129900,
+      "costo": 82000,
+      "stock": 6,
+      "habilitado": true,
+      "rebajaActiva": true,
+      "icono": "keyboard"
+    },
+    {
+      "sku": "EST-001",
+      "nombre": "Mochila urbana",
+      "categoria": "Estilo",
+      "precio": 119900,
+      "rebajado": 99900,
+      "costo": 55000,
+      "stock": 15,
+      "habilitado": true,
+      "rebajaActiva": true,
+      "icono": "bag"
+    },
+    {
+      "sku": "EST-002",
+      "nombre": "Botella térmica",
+      "categoria": "Estilo",
+      "precio": 59900,
+      "rebajado": 59900,
+      "costo": 27000,
+      "stock": 3,
+      "habilitado": true,
+      "rebajaActiva": false,
+      "icono": "bottle"
+    },
+    {
+      "sku": "EST-003",
+      "nombre": "Gafas de sol",
+      "categoria": "Estilo",
+      "precio": 45900,
+      "rebajado": 45900,
+      "costo": 18000,
+      "stock": 17,
+      "habilitado": true,
+      "rebajaActiva": false,
+      "icono": "glasses"
+    }
+  ],
+  "ventas": [
+    {
+      "sku": "HOG-001",
+      "cantidad": 2
+    },
+    {
+      "sku": "TEC-001",
+      "cantidad": 3
+    },
+    {
+      "sku": "EST-001",
+      "cantidad": 1
+    },
+    {
+      "sku": "EST-002",
+      "cantidad": 1
+    }
+  ]
+}

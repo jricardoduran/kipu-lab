@@ -1,0 +1,504 @@
+{
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  },
+  "aplicacion": {
+    "nombre": "Tienda Aurora",
+    "version": "1"
+  },
+  "dimensiones": {
+    "Producto": {
+      "nombre": "texto",
+      "categoria": "texto",
+      "precio": "natural",
+      "rebajado": "natural",
+      "rebajaActiva": "booleano",
+      "costo": "natural",
+      "habilitado": "booleano",
+      "stock": {
+        "clase": "natural",
+        "algebra": "contador"
+      },
+      "icono": "texto"
+    },
+    "Venta": {
+      "producto": {
+        "clase": "referencia",
+        "destino": "Producto"
+      },
+      "cantidad": "natural",
+      "precio": "natural",
+      "total": "natural"
+    }
+  },
+  "derivados": {
+    "Producto": {
+      "precioEfectivo": [
+        "si",
+        [
+          "dim",
+          "rebajaActiva"
+        ],
+        [
+          "dim",
+          "rebajado"
+        ],
+        [
+          "dim",
+          "precio"
+        ]
+      ],
+      "disponible": [
+        "menor",
+        0,
+        [
+          "dim",
+          "stock"
+        ]
+      ],
+      "valorInventario": [
+        "mult",
+        [
+          "dim",
+          "costo"
+        ],
+        [
+          "dim",
+          "stock"
+        ]
+      ],
+      "unidadesVendidas": [
+        "sumaDe",
+        "Venta",
+        [
+          "dim",
+          "cantidad"
+        ],
+        [
+          "igual",
+          [
+            "dim",
+            "producto"
+          ],
+          [
+            "externo",
+            [
+              "yo"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "restricciones": {
+    "Producto": [
+      {
+        "nombre": "rebaja-coherente",
+        "condicion": [
+          "o",
+          [
+            "no",
+            [
+              "dim",
+              "rebajaActiva"
+            ]
+          ],
+          [
+            "menorIgual",
+            [
+              "dim",
+              "rebajado"
+            ],
+            [
+              "dim",
+              "precio"
+            ]
+          ]
+        ],
+        "mensaje": "Rebaja activa requiere precio rebajado menor o igual al precio"
+      }
+    ]
+  },
+  "contratos": {
+    "registrar": {
+      "descripcion": "Constituir un producto o asignar sus parámetros",
+      "argumentos": {
+        "sku": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "nombre": "texto",
+        "categoria": "texto",
+        "precio": "natural",
+        "rebajado": "natural",
+        "rebajaActiva": "booleano",
+        "costo": "natural",
+        "stock": "natural",
+        "habilitado": "booleano"
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "o",
+            [
+              "existeEntidad",
+              "Producto",
+              [
+                "arg",
+                "sku"
+              ]
+            ],
+            [
+              "existe",
+              [
+                "arg",
+                "nombre"
+              ]
+            ]
+          ],
+          "mensaje": "La primera aparición de un producto requiere nombre"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "nombre",
+          "valor": [
+            "arg",
+            "nombre"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "categoria",
+          "valor": [
+            "arg",
+            "categoria"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "precio",
+          "valor": [
+            "arg",
+            "precio"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "rebajado",
+          "valor": [
+            "arg",
+            "rebajado"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "rebajaActiva",
+          "valor": [
+            "arg",
+            "rebajaActiva"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "costo",
+          "valor": [
+            "arg",
+            "costo"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "stock",
+          "valor": [
+            "arg",
+            "stock"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "habilitado",
+          "valor": [
+            "arg",
+            "habilitado"
+          ]
+        }
+      ]
+    },
+    "mover": {
+      "descripcion": "Entrada o salida diferencial de stock",
+      "argumentos": {
+        "sku": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "delta": {
+          "clase": "entero",
+          "requerido": true
+        }
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existe",
+            [
+              "celda",
+              "Producto",
+              [
+                "arg",
+                "sku"
+              ],
+              "stock"
+            ]
+          ],
+          "mensaje": "Producto sin stock conocido"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "sumar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "stock",
+          "valor": [
+            "arg",
+            "delta"
+          ]
+        }
+      ]
+    },
+    "vender": {
+      "descripcion": "Venta de una línea al precio efectivo vigente",
+      "argumentos": {
+        "sku": {
+          "clase": "entidad",
+          "requerido": true
+        },
+        "cantidad": {
+          "clase": "natural",
+          "requerido": true
+        }
+      },
+      "variables": {
+        "venta": [
+          "concat",
+          "V",
+          [
+            "contar",
+            "Venta",
+            true
+          ]
+        ],
+        "precio": [
+          "celda",
+          "Producto",
+          [
+            "arg",
+            "sku"
+          ],
+          "precioEfectivo"
+        ]
+      },
+      "guardas": [
+        {
+          "condicion": [
+            "existeEntidad",
+            "Producto",
+            [
+              "arg",
+              "sku"
+            ]
+          ],
+          "mensaje": "Producto inexistente"
+        },
+        {
+          "condicion": [
+            "no",
+            [
+              "igual",
+              [
+                "celda",
+                "Producto",
+                [
+                  "arg",
+                  "sku"
+                ],
+                "habilitado"
+              ],
+              false
+            ]
+          ],
+          "mensaje": "Producto inhabilitado"
+        },
+        {
+          "condicion": [
+            "menor",
+            0,
+            [
+              "arg",
+              "cantidad"
+            ]
+          ],
+          "mensaje": "Cantidad positiva"
+        },
+        {
+          "condicion": [
+            "existe",
+            [
+              "var",
+              "precio"
+            ]
+          ],
+          "mensaje": "Producto sin precio"
+        },
+        {
+          "condicion": [
+            "menorIgual",
+            [
+              "arg",
+              "cantidad"
+            ],
+            [
+              "coalesce",
+              [
+                "celda",
+                "Producto",
+                [
+                  "arg",
+                  "sku"
+                ],
+                "stock"
+              ],
+              0
+            ]
+          ],
+          "mensaje": "Stock insuficiente"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "asignar",
+          "tabla": "Venta",
+          "entidad": [
+            "var",
+            "venta"
+          ],
+          "dimension": "producto",
+          "valor": [
+            "arg",
+            "sku"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Venta",
+          "entidad": [
+            "var",
+            "venta"
+          ],
+          "dimension": "cantidad",
+          "valor": [
+            "arg",
+            "cantidad"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Venta",
+          "entidad": [
+            "var",
+            "venta"
+          ],
+          "dimension": "precio",
+          "valor": [
+            "var",
+            "precio"
+          ]
+        },
+        {
+          "tipo": "asignar",
+          "tabla": "Venta",
+          "entidad": [
+            "var",
+            "venta"
+          ],
+          "dimension": "total",
+          "valor": [
+            "mult",
+            [
+              "arg",
+              "cantidad"
+            ],
+            [
+              "var",
+              "precio"
+            ]
+          ]
+        },
+        {
+          "tipo": "sumar",
+          "tabla": "Producto",
+          "entidad": [
+            "arg",
+            "sku"
+          ],
+          "dimension": "stock",
+          "valor": [
+            "resta",
+            0,
+            [
+              "arg",
+              "cantidad"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

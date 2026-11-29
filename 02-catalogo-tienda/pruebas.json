@@ -1,0 +1,14 @@
+{
+  "head": {
+    "count": 23,
+    "size": 8053,
+    "cutHash": "add7a5e2196f405327e5684f9c2ea1ee8da086ff841293f2a82fba463bf4a3cb"
+  },
+  "sha256": "f1fe5e18250a28ed04d58a91fd5301fc98c3b63712c9caab3975abd204d2f20a",
+  "productos": 9,
+  "ventas": 4,
+  "unidades": 82,
+  "totalVentas": 597500,
+  "restauracionIdentica": true,
+  "rechazoSinEfecto": true
+}
