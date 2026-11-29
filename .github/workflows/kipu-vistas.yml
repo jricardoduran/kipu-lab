@@ -1,0 +1,25 @@
+name: Verificar vistas lógicas Kipu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '04-kobalt-store/agrupacion.js'
+      - '04-kobalt-store/vistas-catalogo.js'
+      - '04-kobalt-store/catalogo-continuo.html'
+      - '04-kobalt-store/catalogo-agrupado.html'
+      - '04-kobalt-store/prueba-vistas.cjs'
+      - '.github/workflows/kipu-vistas.yml'
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check 04-kobalt-store/vistas-catalogo.js
+      - run: node 04-kobalt-store/prueba-vistas.cjs
