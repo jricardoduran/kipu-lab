@@ -16,3 +16,7 @@ Laboratorio público de trayectorias Kipu, iniciado el 28 de noviembre de 2026.
 El explorador `index.html` está destinado a un alojamiento estático HTTPS o servidor local. GitHub Pages es opcional y requiere activación. Los enlaces de GitHub al código no ejecutan HTML.
 
 Los experimentos que aún no hayan sido construidos o verificados con la API real de Síntesis deben identificarse explícitamente como pendientes, no como realizaciones de Kipu.
+
+## Protocolo permanente
+
+Toda nueva investigación debe seguir [PROTOCOLO.md](PROTOCOLO.md): separación generador/trayectoria/UI, API real, presentación visual sin JSON crudo, persistencia local, pruebas reproducibles y publicación verificable.
