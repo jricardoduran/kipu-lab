@@ -28,3 +28,7 @@ Publicar generador, trayectoria, módulos necesarios, UI, documentación y resul
 ## 6. Documentación autónoma y sesión común
 
 Cada trayectoria debe explicar por sí misma cómo utilizar la API real (inicialización, restauración, consultas, contratos, ejemplos, extensión, publicación y pruebas), incluso repitiendo conceptos generales. Ver [DOCUMENTACION-API.md](DOCUMENTACION-API.md). Las UI de escritura reutilizan el adaptador común por repositorio y una sesión de pestaña; no solicitan token por carpeta. No almacenar credenciales duraderas sin un diseño de seguridad explícito. Las vistas de lectura no necesitan token.
+
+## Importaciones grandes (Kipu Bulk)
+
+Para ZIP, snapshots y bulk de trayectorias, consultar primero [Kipu Bulk 1.0 — procedimiento verificado](2026-11-28_2334_Kipu_Bulk.md). Preferir ejecución remota GitHub Actions desde una URL de origen autorizada; conservar prefijo, ejecutar API real, validar y publicar un commit coherente. Caso demostrado: 504 registros, 1650 imágenes y 2004 referencias. No confundir esta ruta con un requisito constitutivo del núcleo.
