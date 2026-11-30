@@ -1,0 +1,61 @@
+{
+  "source": {
+    "keys": {
+      "woo_id": 504,
+      "product_type": 504,
+      "parent_id": 504,
+      "name": 504,
+      "description": 504,
+      "short_desc": 504,
+      "sku": 504,
+      "stock": 504,
+      "images": 504,
+      "attributes": 124
+    },
+    "stockKeys": {
+      "manage_stock": 504,
+      "stock_status": 504,
+      "stock_quantity": 504,
+      "backorders": 504,
+      "in_stock": 504
+    },
+    "attributeTypes": {
+      "NoneType": 380,
+      "dict": 124
+    },
+    "sourceBytes": 135230797,
+    "sourceSha256": "a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56",
+    "imageBytes": 132664180
+  },
+  "head": {
+    "count": 505,
+    "size": 972369,
+    "cutHash": "256b8f93a0b3c8771eed00b6c159c7cc87f36f78ad3f1276d067b946ad830740"
+  },
+  "sha256": "0e4d4df6cef0d86c9f598c445f133a0f2c8475d5888fea32585c4132b4dc7646",
+  "productos": 504,
+  "comerciales": 490,
+  "sinPrecio": 490,
+  "sinSku": 335,
+  "imagenes": 1650,
+  "referencias": 2004,
+  "bytesAnterior": 1746722,
+  "sha256Anterior": "d68bda391707fe9ee968f8c8cd77769219426a5500bb5fe907eff9cbd47d3e29",
+  "bytesNuevo": 972369,
+  "bytesAhorrados": 774353,
+  "comprobaciones": [
+    "fuente original y 1650 WebP verificados",
+    "504 posiciones fuente",
+    "dominios precio y categoría vacíos",
+    "sin bandera ni defaults artificiales",
+    "descripciones exactas, atributos y stock histórico",
+    "orden de 2004 relaciones por posición",
+    "restauración exacta",
+    "reimportación idéntica",
+    "fuente divergente rechazada",
+    "precio cero real distinto de ausencia y corte previo",
+    "prefijo de prueba intacto",
+    "trayectoria anterior intacta"
+  ],
+  "nota": "Precio de prueba no publicado. Nueva génesis independiente. No migración de UI/autoridad."
+}
