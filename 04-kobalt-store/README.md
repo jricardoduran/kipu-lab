@@ -64,3 +64,7 @@ Portada comercial responsiva sobre la misma trayectoria y IndexedDB `kipu-kobalt
 ## Editor local de parámetros
 
 [editor-local.html](editor-local.html): SKU/precio, vectores reales, fotos locales, intenciones K5B append-only en IndexedDB, envío exclusivamente a autoridad configurable, pendiente hasta decisión canónica. [Protocolo propuesto y límites](EDITOR-LOCAL.md). No se modifica C ni se implementa escritura directa GitHub.
+
+## Ausencia constitutiva y residuo mínimo · 30 nov 2026
+
+[Corrección doctrinal](2026-11-30_Kipu_Ausencia_y_Residuo_Minimo.html): la existencia de un valor emerge del dominio del vector reconocido. No introducir banderas de asignación ni valores ficticios. `precioAsignado` pertenece al perfil legado del catálogo y requiere transición semántica compatible; no se ha cambiado el binario ni los lectores actuales. Distinguir geometrías comerciales parciales y vectores topológicos densos.
