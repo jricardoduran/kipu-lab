@@ -1,0 +1,97 @@
+name: Kobalt Store — nueva génesis mínima
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kobalt-minimo.yml'
+      - '05-kobalt-store-minimo/adaptador.js'
+      - '05-kobalt-store-minimo/contrato.json'
+      - '05-kobalt-store-minimo/constituir.cjs'
+      - '05-kobalt-store-minimo/preparar.py'
+permissions:
+  contents: write
+concurrency:
+  group: kobalt-minimo
+  cancel-in-progress: false
+jobs:
+  constituir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Adquirir y comprobar fuente sin credenciales
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,hashlib,urllib.request,concurrent.futures
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'snapshot-kobalt.zip'
+          expected='a331e11e52281724af743e90feb99732c7a38e5d5a8cf2d8d5446811ea304e56'
+          def download(url,dest,limit):
+              req=urllib.request.Request(url,headers={'User-Agent':'KipuLab/1.0'})
+              h=hashlib.sha256()
+              total=0
+              with urllib.request.urlopen(req,timeout=30) as response,open(dest,'wb') as f:
+                  while True:
+                      b=response.read(1024*1024)
+                      if not b: break
+                      total+=len(b)
+                      if total>limit: raise ValueError('Tamaño excedido')
+                      h.update(b);f.write(b)
+              return total,h.hexdigest()
+          sources=[
+              'https://drive.usercontent.google.com/download?id=1bRwS09FfASve_ISNk0Nl8jd1wfjRNXDR&export=download&confirm=t',
+              'https://kobalt.store/snapshot.zip',
+              'https://kobalt.app/2026/snapshots/kobalt-store/Kobalt_Store_snapshot_2026-11-19.zip',
+          ]
+          ok=False
+          for n,url in enumerate(sources,1):
+              try:
+                  size,h=download(url,p,135230797)
+                  if size!=135230797 or h!=expected: raise ValueError('Tamaño/hash divergente')
+                  print('Fuente directa verificada',n);ok=True;break
+              except Exception as e: print('Fuente directa',n,'no confirmada:',type(e).__name__)
+          if not ok:
+              chunks=[
+                  (26214400,'7215d687e58ccdfebf91408b9b6d208f98e3e8e738364591f8b16f21d380f6ee'),
+                  (26214400,'338f4488e41c70ac20fbc06d66fc3f707e5924d36cc223e0a12565c162a080be'),
+                  (26214400,'15398eb82f73130fa66ef62b8f19ae6fb92949feb1eb03e38b6f1ae2280af54d'),
+                  (26214400,'db31c4e61f915f2f96fae878c5b1018c0e19274b751aced0d062ace7de26fbd7'),
+                  (26214400,'59c4922f76fbb9a1eb46839231a67bdbd870abe74d060967cd1458c458388c18'),
+                  (4158797,'c4430245560c1a9e61adb64223f08891c81be3462119852ef415f745c1ffd64d')]
+              def part(pair):
+                  i,(size,h)=pair
+                  file=p.with_suffix('.part'+str(i))
+                  for root in ['https://kobalt-prueba.pages.dev/data/','https://kobalt.app/2026/noviembre/19/kobalt_preparador_chatgpt_v2/data/']:
+                      try:
+                          if download(root+f'part-{i:06d}.bin',file,size)==(size,h): return file
+                      except Exception: pass
+                  raise ValueError('Fragmento no verificable '+str(i))
+              with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+                  parts=list(ex.map(part,enumerate(chunks,1)))
+              with open(p,'wb') as out:
+                  for file in parts:
+                      with open(file,'rb') as inp:
+                          while b:=inp.read(1024*1024):out.write(b)
+              with open(p,'rb') as f:
+                  if hashlib.file_digest(f,'sha256').hexdigest()!=expected or p.stat().st_size!=135230797: raise ValueError('ZIP reconstruido divergente')
+              print('Seis fragmentos verificados y reconstruidos')
+          PY
+      - name: Preparar y auditar fuente original
+        run: python3 05-kobalt-store-minimo/preparar.py
+      - name: Constituir y verificar nueva historia
+        run: node 05-kobalt-store-minimo/constituir.cjs "$RUNNER_TEMP/productos-kipu.json" "$RUNNER_TEMP/audit.json"
+      - name: Publicar solo resultados verificados
+        run: |
+          git config user.name "Kipu Lab"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 05-kobalt-store-minimo/trayectoria.k5b 05-kobalt-store-minimo/RESULTADOS.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Kobalt Store: génesis mínima verificada desde ZIP original"
+            git push origin HEAD:main
+          fi

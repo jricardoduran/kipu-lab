@@ -1,0 +1,41 @@
+{
+  "ambiente": {
+    "perfil": "kipu-js-2",
+    "lenguaje": "ECMAScript",
+    "abi": "consultar-v1"
+  },
+  "aplicacion": {
+    "nombre": "Kobalt Store · Comercio mínimo",
+    "version": "1"
+  },
+  "dimensiones": {
+    "Producto": {
+      "nombre": "texto",
+      "descripcion": "arbol",
+      "descripcionCorta": "arbol",
+      "sku": "texto",
+      "tipoOrigen": "texto",
+      "padreOrigen": "natural",
+      "atributos": "arbol",
+      "stockHistorico": "natural",
+      "precio": "natural",
+      "categoria": "texto"
+    },
+    "Imagen": {
+      "bytes": "natural"
+    },
+    "ProductoImagen": {
+      "producto": {
+        "clase": "referencia",
+        "destino": "Producto"
+      },
+      "imagen": {
+        "clase": "referencia",
+        "destino": "Imagen"
+      }
+    },
+    "Categoria": {
+      "nombre": "texto"
+    }
+  }
+}
