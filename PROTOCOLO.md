@@ -45,3 +45,7 @@ Consultar [Kipu Sync GitHub 1.0](2026-11-29_Kipu_Sincronizacion_GitHub_1.0.md) a
 ## Webstrap y entorno local (ruta de acción)
 
 Para la nueva etapa de servidor de entrada independiente de GitHub Pages, consultar [Kipu Webstrap — ruta de acción](2026-11-29_Kipu_Webstrap_Ruta_Accion.md). Reutilizar TOP32/FOLLOW y EMIT para releases aprobados, API real de Síntesis, IndexedDB obligatorio, sincronización por OID y rango, y autoridad de escritura separada. No modificar el núcleo ni desplegar servidor antes de verificar el piloto. La integración de estos mecanismos todavía es una propuesta.
+
+## Ausencia constitutiva y residuo mínimo · 30 nov 2026
+
+[Corrección doctrinal](04-kobalt-store/2026-11-30_Kipu_Ausencia_y_Residuo_Minimo.html): la existencia de un valor emerge del dominio del vector reconocido. No introducir banderas de asignación ni valores ficticios. `precioAsignado` pertenece al perfil legado del catálogo y requiere transición semántica compatible; no se ha cambiado el binario ni los lectores actuales. Distinguir geometrías comerciales parciales y vectores topológicos densos.
