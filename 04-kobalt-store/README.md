@@ -60,3 +60,7 @@ El catálogo agrupado ofrece Ver N productos: abre cuadrícula de todos los inte
 ## Tienda moderna (tienda.html)
 
 Portada comercial responsiva sobre la misma trayectoria y IndexedDB `kipu-kobalt-store`. Primero presenta la proyección local reconocida (KipuSource.local), luego intenta actualizar mediante KipuSource.load y solo vuelve a materializar si cambia el corte. Reutiliza KipuFotos para fotos verificadas, persistidas y releídas como Blob; CSP impide imágenes de red directas. No añade filas, modifica contratos ni requiere token. Hero y selecciones extraídos de productos reales; categorías si existen y colecciones temáticas calculadas por búsqueda de nombre, no categorías canónicas. Agrupación 80% existente, individual, búsqueda, orden, 40 tarjetas iniciales ampliables, detalle con selección de cada producto y galería. Precios desconocidos no inventados; stock histórico no se presenta como disponibilidad actual; no hay checkout ni venta real. El HTML y scripts se sirven por Pages; sin Service Worker no se promete arranque offline frío. Prueba Chromium independiente mediante workflow kipu-tienda.
+
+## Editor local de parámetros
+
+[editor-local.html](editor-local.html): SKU/precio, vectores reales, fotos locales, intenciones K5B append-only en IndexedDB, envío exclusivamente a autoridad configurable, pendiente hasta decisión canónica. [Protocolo propuesto y límites](EDITOR-LOCAL.md). No se modifica C ni se implementa escritura directa GitHub.
