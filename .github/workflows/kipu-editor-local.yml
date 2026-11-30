@@ -1,0 +1,31 @@
+name: Verificar editor local Kipu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '04-kobalt-store/editor-local.*'
+      - '04-kobalt-store/intenciones-locales.js'
+      - '04-kobalt-store/prueba-editor-local.cjs'
+      - '.github/workflows/kipu-editor-local.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check 04-kobalt-store/editor-local.js && node --check 04-kobalt-store/intenciones-locales.js
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: node 04-kobalt-store/prueba-editor-local.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor-local
+          path: editor-local-mobile.png
+          if-no-files-found: ignore
