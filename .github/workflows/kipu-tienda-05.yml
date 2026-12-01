@@ -1,0 +1,29 @@
+name: Verificar tienda 05
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kipu-tienda-05.yml'
+      - '05-kobalt-store-minimo/tienda*'
+      - '05-kobalt-store-minimo/fuente-05.js'
+      - '05-kobalt-store-minimo/prueba-tienda-05.cjs'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node 05-kobalt-store-minimo/prueba-tienda-05.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tienda-05-capturas
+          path: '05-*.png'
+          if-no-files-found: ignore
