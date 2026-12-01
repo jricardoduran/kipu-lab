@@ -1,0 +1,22 @@
+name: Probar importador precios y categorías
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '05-kobalt-store-minimo/precios-categorias.js'
+      - '05-kobalt-store-minimo/importar-precios.cjs'
+      - '05-kobalt-store-minimo/prueba-precios-categorias.cjs'
+      - '.github/workflows/kipu-precios-categorias.yml'
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node 05-kobalt-store-minimo/prueba-precios-categorias.cjs
