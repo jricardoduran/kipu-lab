@@ -1,0 +1,118 @@
+{
+  "fechaFuente": "2026-12-01 08:04:23",
+  "fuente": {
+    "sha256": "d5693d41742d714f1c034a8b1036f288bb9db66ec24bac5b3c1831455980e3a7",
+    "bytes": 15062278,
+    "registros": 2540,
+    "coincidencias": 485,
+    "externosNoImportados": 2055,
+    "sha256Proyeccion": "0383f71a36e557829e18d0e7561bac86d3a7f94790751886bf537cb1e4d30af9",
+    "filasProyeccion": 485
+  },
+  "productos": 504,
+  "comerciales": 490,
+  "coincidentesComerciales": 471,
+  "preciosNormales": 470,
+  "rebajas": 189,
+  "preciosCero": 0,
+  "sinPrecioComerciales": 20,
+  "categorias": [
+    {
+      "posicion": 0,
+      "entidad": "W-516",
+      "nombre": "Mascotas"
+    },
+    {
+      "posicion": 1,
+      "entidad": "W-634",
+      "nombre": "Remates"
+    },
+    {
+      "posicion": 2,
+      "entidad": "W-514",
+      "nombre": "Hogar"
+    },
+    {
+      "posicion": 3,
+      "entidad": "W-569",
+      "nombre": "Tecnología"
+    },
+    {
+      "posicion": 4,
+      "entidad": "W-501",
+      "nombre": "Belleza"
+    },
+    {
+      "posicion": 5,
+      "entidad": "W-673",
+      "nombre": "Infantil"
+    },
+    {
+      "posicion": 6,
+      "entidad": "W-520",
+      "nombre": "Niños"
+    },
+    {
+      "posicion": 7,
+      "entidad": "W-612",
+      "nombre": "Hombre"
+    },
+    {
+      "posicion": 8,
+      "entidad": "W-568",
+      "nombre": "Mujer"
+    },
+    {
+      "posicion": 9,
+      "entidad": "W-510",
+      "nombre": "Salud"
+    },
+    {
+      "posicion": 10,
+      "entidad": "W-567",
+      "nombre": "Sin categorizar"
+    }
+  ],
+  "relacionesCategorias": 715,
+  "plan": {
+    "source": 485,
+    "matched": 471,
+    "unknown": 0,
+    "parents": 14,
+    "localMissing": 19,
+    "newCategories": 11,
+    "changedProducts": 471,
+    "priceChanges": 659,
+    "categoryChanges": 471
+  },
+  "asignaciones": 1141,
+  "base": {
+    "count": 505,
+    "size": 972369,
+    "cutHash": "256b8f93a0b3c8771eed00b6c159c7cc87f36f78ad3f1276d067b946ad830740",
+    "sha256": "0e4d4df6cef0d86c9f598c445f133a0f2c8475d5888fea32585c4132b4dc7646"
+  },
+  "nuevo": {
+    "count": 507,
+    "size": 983065,
+    "cutHash": "a1879445a45cc095d0515a4e5fd57690ebfc9dcfd1bcda638ac50f96a3704f2c",
+    "sha256": "7de89375bb88cf3be8f9a6152937241d0b85f2d3a752a80cb0a26268ea70dc2d"
+  },
+  "bytesAnadidos": 10696,
+  "sha256Legado": "d68bda391707fe9ee968f8c8cd77769219426a5500bb5fe907eff9cbd47d3e29",
+  "checks": [
+    "SHA256 de entrada mínima",
+    "perfil y corte base exactos",
+    "plan sin inconsistencias",
+    "504 identidades/posiciones preservadas",
+    "cada precio y rebaja coincide con fuente",
+    "cada categoría y relación coincide con fuente",
+    "ausencia preservada",
+    "sin modificación de otros parámetros",
+    "1650 imágenes y 2004 referencias intactas",
+    "prefijo exacto",
+    "corte histórico exacto",
+    "restauración e idempotencia",
+    "legado intacto"
+  ]
+}
