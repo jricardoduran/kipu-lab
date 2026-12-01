@@ -13,3 +13,7 @@ Se constituye desde el ZIP original verificado, no desde la proyección anterior
 
 ### Reproducción
 Workflow .github/workflows/kobalt-minimo.yml adquiere ZIP con hash fijado, comprueba todas las fotos ya publicadas, ejecuta API real con Node 22, restaura y verifica datos contra fuente, prueba ausencia y cero, reimportación y prefijo. Publica únicamente nueva trayectoria y RESULTADOS.json si todo pasa. No modifica la historia anterior. UI y autoridad del 04 siguen asociadas al legado; requieren adaptación independiente antes de seleccionar el nuevo perfil.
+
+### Importador incremental de precios y categorías
+
+[Interfaz local](importar-precios.html) · [Protocolo y CLI](IMPORTAR-PRECIOS-CATEGORIAS.md). Reconoce coincidencias, valida precios y jerarquía, planifica y constituye candidata local con prefijo intacto. No publica sin autoridad. La fuente y candidata se persisten en IndexedDB separada; sin Service Worker no garantiza arranque frío offline. 
