@@ -16,4 +16,8 @@ Workflow .github/workflows/kobalt-minimo.yml adquiere ZIP con hash fijado, compr
 
 ### Importador incremental de precios y categorías
 
-[Interfaz local](importar-precios.html) · [Protocolo y CLI](IMPORTAR-PRECIOS-CATEGORIAS.md). Reconoce coincidencias, valida precios y jerarquía, planifica y constituye candidata local con prefijo intacto. No publica sin autoridad. La fuente y candidata se persisten en IndexedDB separada; sin Service Worker no garantiza arranque frío offline. 
+[Interfaz local](importar-precios.html) · [Protocolo y CLI](IMPORTAR-PRECIOS-CATEGORIAS.md). Reconoce coincidencias, valida precios y jerarquía, planifica y constituye candidata local con prefijo intacto. No publica sin autoridad. La fuente y candidata se persisten en IndexedDB separada; sin Service Worker no garantiza arranque frío offline.
+
+### Catálogo comercial 05
+
+[Abrir tienda con precios y ofertas](tienda.html). Lee exclusivamente la trayectoria 05 desde IndexedDB, reconoce el corte con el runtime real y reutiliza por hash el almacén de fotos del 04. Precio efectivo, descuentos, rangos, filtros y agrupación son proyecciones de lectura. No hay escritura comercial. Sin Service Worker, offline requiere que el HTML y scripts estén disponibles; las fotos no adquiridas no se inventan.
