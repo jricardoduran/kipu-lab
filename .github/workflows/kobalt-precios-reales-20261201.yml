@@ -1,0 +1,35 @@
+name: Importar precios reales 1 dic 2026
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kobalt-precios-reales-20261201.yml'
+permissions:
+  contents: write
+concurrency:
+  group: kobalt-precios-reales-20261201
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recuperar proyección mínima de coincidencias
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/03d140851ac937bf5441de3a4aa23235915b3695" --jq .content | base64 -d > "$RUNNER_TEMP/precios.json"
+          echo "0383f71a36e557829e18d0e7561bac86d3a7f94790751886bf537cb1e4d30af9  $RUNNER_TEMP/precios.json" | sha256sum -c -
+      - name: Reconocer, constituir y verificar
+        run: node 05-kobalt-store-minimo/importacion-real-20261201.cjs "$RUNNER_TEMP/precios.json"
+      - name: Publicar extensión normal sin force
+        run: |
+          git config user.name "Kipu Lab"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 05-kobalt-store-minimo/trayectoria.k5b 05-kobalt-store-minimo/RESULTADOS-PRECIOS-2026-12-01.json
+          git commit -m "Kobalt Store: precios y categorias reales de exportacion 2026-12-01"
+          git push origin HEAD:main

@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{abrir,I}=require('./importar-precios.cjs');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),plain=x=>JSON.parse(JSON.stringify(x)),eq=(a,b,m)=>assert.deepEqual(plain(a),plain(b),m);
+(async()=>{
+const file=path.join(__dirname,'trayectoria.k5b'),raw=fs.readFileSync(file),old=fs.readFileSync(path.join(__dirname,'../04-kobalt-store/trayectoria.k5b')),srcBytes=fs.readFileSync(process.argv[2]),source=JSON.parse(srcBytes);
+assert.equal(sha(srcBytes),'0383f71a36e557829e18d0e7561bac86d3a7f94790751886bf537cb1e4d30af9');
+assert.equal(sha(raw),'0e4d4df6cef0d86c9f598c445f133a0f2c8475d5888fea32585c4132b4dc7646');assert.equal(sha(old),'d68bda391707fe9ee968f8c8cd77769219426a5500bb5fe907eff9cbd47d3e29');
+const r=await abrir(raw),head=await r.head(),before=await r.api.preguntar({op:'filas',tabla:'Producto'}),plan=await I.plan(r,source);
+eq(plan.issues,[]);assert.equal(before.length,504);assert.equal(plan.stats.matched,471);assert.equal(plan.stats.parents,14);assert.equal(plan.stats.localMissing,19);assert.equal(plan.stats.newCategories,11);assert.equal(plan.stats.unknown,0);assert.equal(plan.stats.changedProducts,471);assert.equal(plan.stats.priceChanges,659);assert.equal(plan.stats.categoryChanges,471);
+assert.equal((await r.api.preguntar({op:'vector',tabla:'Producto',dimension:'precio'})).length,0);eq(await r.head(),head);
+await I.apply(r,plan);const candidate=Buffer.from(await r.exportar());assert(candidate.subarray(0,raw.length).equals(raw));
+const rr=await abrir(candidate),after=await rr.api.preguntar({op:'filas',tabla:'Producto'}),cats=await rr.api.preguntar({op:'filas',tabla:'Categoria'}),smap=new Map(source.items.map(x=>[x.woo_id,x])),catmap=new Map(cats.map(x=>[Number(x.entidad.slice(2)),x])),hist=await rr.api.preguntar({op:'filas',tabla:'Producto',corte:head});eq(hist,before);
+assert.equal(cats.length,11);assert.equal(after.length,504);let n=0,s=0,c=0,relations=0,zero=0;
+for(const [i,row] of after.entries()){const prev=before[i],x=smap.get(Number(row.entidad.slice(2))),{precio,precioRebajado,categorias,...unchanged}=row;eq(unchanged,prev,'Cambio no autorizado en producto '+i);if(!x||prev.tipoOrigen==='variable_parent'){assert(precio===undefined&&precioRebajado===undefined&&categorias===undefined);continue;}
+const p=x.prices;if(p.regular_price!==null){assert.equal(precio,p.regular_price);n++;if(precio===0)zero++;}else assert(precio===undefined);
+if(p.is_on_sale){eq(precioRebajado,[p.sale_price]);s++;}else assert(precioRebajado===undefined);
+const positions=[...new Set(x.categories.map(k=>{const local=catmap.get(k.id);assert(local);assert.equal(local.nombre,k.name);if(k.parent_id)eq(local.padre,[catmap.get(k.parent_id).posicion]);else assert(local.padre===undefined);return local.posicion;}))].sort((a,b)=>a-b);eq(categorias,positions);c++;relations+=positions.length;
+assert.equal(I.project([row])[0].efectivo,p.price??undefined);
+}
+assert.equal(n,470);assert.equal(s,189);assert.equal(c,471);assert.equal((await rr.api.preguntar({op:'filas',tabla:'Imagen'})).length,1650);assert.equal((await rr.api.preguntar({op:'filas',tabla:'ProductoImagen'})).length,2004);
+for(const t of ['Imagen','ProductoImagen'])eq(await rr.api.preguntar({op:'filas',tabla:t}),await rr.api.preguntar({op:'filas',tabla:t,corte:head}));
+const again=await I.plan(rr,source);eq(again.issues,[]);eq(again.effects,[]);await I.apply(rr,again);assert(Buffer.from(await rr.exportar()).equals(candidate));assert(fs.readFileSync(file).equals(raw));assert.equal(sha(fs.readFileSync(path.join(__dirname,'../04-kobalt-store/trayectoria.k5b'))),sha(old));
+const report={fechaFuente:source.generated_at,fuente:{sha256:'d5693d41742d714f1c034a8b1036f288bb9db66ec24bac5b3c1831455980e3a7',bytes:15062278,registros:2540,coincidencias:485,externosNoImportados:2055,sha256Proyeccion:'0383f71a36e557829e18d0e7561bac86d3a7f94790751886bf537cb1e4d30af9',filasProyeccion:485},productos:504,comerciales:490,coincidentesComerciales:c,preciosNormales:n,rebajas:s,preciosCero:zero,sinPrecioComerciales:490-n,categorias:cats.map(x=>({posicion:x.posicion,entidad:x.entidad,nombre:x.nombre,padre:x.padre})),relacionesCategorias:relations,plan:plan.stats,asignaciones:plan.effects.length,base:{...head,sha256:sha(raw)},nuevo:{...await rr.head(),sha256:sha(candidate)},bytesAnadidos:candidate.length-raw.length,sha256Legado:sha(old),checks:['SHA256 de entrada mínima','perfil y corte base exactos','plan sin inconsistencias','504 identidades/posiciones preservadas','cada precio y rebaja coincide con fuente','cada categoría y relación coincide con fuente','ausencia preservada','sin modificación de otros parámetros','1650 imágenes y 2004 referencias intactas','prefijo exacto','corte histórico exacto','restauración e idempotencia','legado intacto']};
+fs.writeFileSync(file,candidate);fs.writeFileSync(path.join(__dirname,'RESULTADOS-PRECIOS-2026-12-01.json'),JSON.stringify(report,null,2)+'\n');console.log('IMPORTACION REAL OK '+JSON.stringify(report));
+})().catch(e=>{console.error(e);process.exitCode=1});
