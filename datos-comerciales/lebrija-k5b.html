@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kipu · Lebrija · Trayectoria vectorial</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f8;--paper:#fff;--ink:#16252f;--muted:#61717b;--line:#dae2e6;--accent:#087b70;--soft:#e7f5f1;--err:#9c342c}*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}main{max-width:1600px;margin:auto;padding:25px clamp(12px,3vw,34px) 42px}header{margin-bottom:20px}a{color:var(--accent)}.eyebrow{font-weight:750;font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:14px 0 3px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:0 0 5px;line-height:1.15}h2{font-size:16px;margin:0 0 12px}p{margin:5px 0;color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.status{font-size:13px;border-radius:8px;background:var(--soft);color:#075c52;padding:10px 12px;margin-top:12px;overflow-wrap:anywhere}.status.error{background:#fff1ed;color:var(--err)}.status.wait{background:#f1f4f7;color:var(--muted)}button,select,input{font:inherit;border:1px solid #cbd6da;background:white;border-radius:7px;color:var(--ink);padding:8px 12px}button{cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #89c9bf;outline-offset:2px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-bottom:14px}.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:13px}.metric strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric span{font-size:12px;color:var(--muted)}.filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(130px,1fr));gap:10px}.filters label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;font-weight:600}.filters input,.filters select{width:100%;min-width:0}.scroll{overflow:auto;max-height:66vh;min-height:160px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:left}th{position:sticky;top:0;background:#eef2f4;font-weight:750;z-index:2;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:125px}td{max-width:260px;overflow-wrap:anywhere}td:first-child,th:first-child{min-width:65px;width:65px;position:sticky;left:0;background:#f9fafb;z-index:1}th:first-child{z-index:3;background:#eef2f4}td:nth-child(2),th:nth-child(2){min-width:200px}tr:hover td{background:#f4faf8}td .empty{color:#a0acb3}td div+div{margin-top:4px}.foot{margin-top:10px;font-size:12px;color:var(--muted)}.pagination{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{display:inline-block;padding:4px 8px;border-radius:5px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:650}.small{font-size:12px}details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}code{overflow-wrap:anywhere;font-size:11px}dialog{max-width:min(700px,95vw);width:650px;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 15px 40px #0002}dialog::backdrop{background:#18263188}dl{display:grid;grid-template-columns:145px 1fr;gap:8px 12px}dt{color:var(--muted);font-weight:650}dd{margin:0;overflow-wrap:anywhere}dd div+div{margin-top:4px}.nameBtn{border:0;color:var(--accent);background:transparent;text-align:left;padding:0;font-weight:700;overflow-wrap:anywhere}.emptyrow{text-align:center;padding:36px;color:var(--muted)}@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.card{padding:12px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:8px}.scroll{max-height:65vh}}@media(prefers-color-scheme:dark){:root{color-scheme:light}}
+</style></head><body><main>
+<header><a href="./">← Datos comerciales</a><div class="eyebrow">Kipu Lab / Kobalt · Experimento vectorial</div><h1>Lebrija · Trayectoria empresarial</h1><p>Una sola unidad física K5B, 475 entidades lógicas y 11 dimensiones dispersas. El navegador adquiere, verifica, conserva y consulta localmente.</p></header>
+<section class="card" aria-label="Almacenamiento local"><div class="flex between"><div><span class="tag">K5B · 1 anexo</span><h2 style="margin:8px 0 3px">Trayectoria Overture · Lebrija</h2><p>Publicación de origen: 18 nov 2026 · 86.391 bytes · municipio implícito</p></div><div class="flex"><button class="primary" id="acquire" disabled>Descargar y guardar</button><button id="reload" disabled>Leer copia local</button><button id="save" disabled>Guardar .k5b</button><label class="small">O importar archivo <input id="import" type="file" accept=".k5b,.bin,application/octet-stream" disabled style="max-width:205px"></label></div></div>
+<div id="status" class="status wait" role="status" aria-live="polite">Abriendo almacenamiento de Kipu…</div><details><summary>Integridad y representación</summary><p>SHA-256 esperado: <code>14a8be25f5dda4f61215811cb72ac3a39b44b0a7b9750d3b92d690d80cbb2a99</code></p><p>El núcleo original restaura el anexo, verifica su hash y lo incorpora a IndexedDB mediante su almacén append-only. La tabla se genera exclusivamente por consulta de la copia local confirmada.</p><p id="head">Cabeza local: —</p><p>La fecha es el día más reciente informado por las fuentes conservadas en la proyección; no implica una visita ni una fecha de apertura. Las coordenadas se almacenan como enteros escalados por 10⁷. Las ausencias no se constituyen.</p></details></section>
+<div class="stats" id="stats" aria-live="polite"></div>
+<section class="card"><h2>Buscar y filtrar localmente</h2><div class="filters"><label>Buscar en todos los campos<input id="search" type="search" placeholder="Nombre, actividad, dirección, contacto…" disabled></label><label>Categoría<select id="category" disabled><option value="">Todas</option></select></label><label>Disponibilidad<select id="contact" disabled><option value="">Todos</option><option value="telefonos">Con teléfono</option><option value="correos">Con correo</option><option value="webs">Con enlace web</option><option value="redes">Con red social</option><option value="direcciones">Con dirección</option><option value="estado">Con estado informado</option><option value="no-web">Sin enlace web registrado</option><option value="whatsapp">WhatsApp explícito</option></select></label><label>Orden<select id="sort" disabled><option value="position">Posición original</option><option value="name">Nombre A–Z</option><option value="date">Fecha más reciente</option></select></label></div><div class="flex between" style="margin-top:12px"><p id="result">Sin datos locales cargados</p><button id="reset" disabled>Limpiar filtros</button></div></section>
+<section class="card"><div class="flex between"><div><h2 style="margin-bottom:3px">Todos los campos constituidos</h2><p class="small">Desplaza horizontalmente para ver las 11 dimensiones. Selecciona el nombre para abrir su ficha completa.</p></div><div class="flex"><button id="json" disabled>Exportar JSON filtrado</button><button id="csv" disabled>Exportar CSV filtrado</button></div></div><div class="scroll" tabindex="0" aria-label="Tabla desplazable"><table><thead id="thead"></thead><tbody id="tbody"><tr><td class="emptyrow">Descarga o importa la trayectoria para empezar.</td></tr></tbody></table></div><div class="flex between" style="margin-top:12px"><span class="small" id="range">—</span><div class="pagination"><label class="small">Por página <select id="pageSize" disabled><option>25</option><option>50</option><option>100</option><option value="475">Todos</option></select></label><button id="prev" disabled>Anterior</button><button id="next" disabled>Siguiente</button></div></div><p class="foot">— indica una dimensión no constituida. Los enlaces y contactos son observaciones de fuentes abiertas, no validaciones de vigencia ni autorización comercial.</p></section>
+<section class="card"><h2>Densidad de los vectores</h2><div id="density">Sin trayectoria cargada.</div></section>
+</main><dialog id="detail"><div class="flex between"><h2 id="detailTitle" style="margin:0">Establecimiento</h2><button id="close">Cerrar</button></div><dl id="detailFields"></dl></dialog>
+<script>
+/* Núcleo original: 04-kobalt-store/original/k2p.js · 6953f83546f5ee39b0083a5d834ac194f4c1b731 */
+/* Qipu K2P: natural canónico, MSB primero. Independiente de entidades. */
+'use strict';
+window.Qipu = window.Qipu || {};
+Qipu.K2P = (() => {
+  const need = (ok,msg='K2P inválido') => {if(!ok) throw Error(msg);};
+  function encode(n,w=4){need(Number.isSafeInteger(n)&&n>=0,'Natural fuera de dominio');need(Number.isInteger(w)&&w>=1&&w<=8,'Perfil W inválido');const b=n.toString(2),k=b.length;need(k<=2**w,'Natural fuera del perfil');return (k-1).toString(2).padStart(w,'0')+b;}
+  class Writer {
+    constructor(){this.parts=[];}
+    n(n,w=4){this.parts.push(encode(n,w));return this;}
+    text(s){need(typeof s==='string','Texto requerido');const b=new TextEncoder().encode(s);need(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b)===s,'Unicode no válido');this.n(b.length,6);for(const x of b)this.parts.push(x.toString(2).padStart(8,'0'));return this;}
+    bytes(){let s=this.parts.join('');s=s.padEnd(Math.ceil(s.length/8)*8,'0');return Uint8Array.from(s.match(/.{8}/g)||[],x=>parseInt(x,2));}
+  }
+  class Reader {
+    constructor(bytes){this.b=bytes;this.p=0;}
+    take(k){need(this.p+k<=this.b.length*8,'Campo truncado');let n=0n;for(let j=0;j<k;j++,this.p++)n=(n<<1n)|BigInt((this.b[this.p>>3]>>(7-(this.p&7)))&1);return n;}
+    n(w=4){const k=Number(this.take(w))+1;need(k<=53,'Natural fuera del dominio seguro');const n=Number(this.take(k));need(n.toString(2).length===k,'Natural no canónico');return n;}
+    text(){const k=this.n(6);need(k<=Math.floor((this.b.length*8-this.p)/8),'Texto truncado');const b=new Uint8Array(k);for(let j=0;j<k;j++)b[j]=Number(this.take(8));return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b);}
+    finish(){const k=this.b.length*8-this.p;need(k<8&&this.take(k)===0n,'Padding no canónico');}
+  }
+  return {encode,Writer,Reader,need};
+})();
+
+</script>
+<script>
+/* Núcleo original: 04-kobalt-store/original/k4b.js · 0685492ec4e412a891d17ee08f152e8ec119ffd6 */
+/* K4B: W8 | L (k bytes) | B | H256. H compromete dominio + encabezado + B. */
+'use strict';
+Qipu.K4B = (()=>{
+ const {need}=Qipu.K2P, MAX=1048576;
+ const cat=(...parts)=>{const b=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let i=0;for(const p of parts){b.set(p,i);i+=p.length;}return b;};
+ const domain=s=>new TextEncoder().encode(s+'\0');
+ const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ const hash=async b=>{need(globalThis.crypto?.subtle,'Web Crypto no disponible: abra en localhost o HTTPS');return new Uint8Array(await crypto.subtle.digest('SHA-256',b));};
+ function lengthBytes(n){need(Number.isInteger(n)&&n>=0&&n<=MAX,'Longitud fuera de límite');let k=n<=255?1:n<=65535?2:3;const a=new Uint8Array(k+1);a[0]=k-1;for(let j=k;j>0;j--){a[j]=n&255;n=Math.floor(n/256);}return a;}
+ async function seal(body,prefix=new Uint8Array(),d='QIPU-K4B-1'){need(body instanceof Uint8Array,'Cuerpo binario requerido');const p=cat(prefix,lengthBytes(body.length),body);return cat(p,await hash(cat(domain(d),p)));}
+ async function read(bytes,offset=0,prefixSize=0,d='QIPU-K4B-1'){
+  need(Number.isSafeInteger(offset)&&offset>=0&&offset<=bytes.length,'Offset inválido');const start=offset;let p=offset+prefixSize;need(p<bytes.length,'Encabezado truncado');const k=bytes[p++]+1;need(k<=4&&p+k<=bytes.length,'Ancho inválido o truncado');let n=0;for(let j=0;j<k;j++)n=n*256+bytes[p++];need(n<=MAX&&lengthBytes(n)[0]===k-1,'Longitud no canónica');const end=p+n,stop=end+32;need(stop<=bytes.length,'Registro truncado');const h=await hash(cat(domain(d),bytes.subarray(start,end)));need(equal(h,bytes.subarray(end,stop)),'Hash no coincide');return {prefix:bytes.slice(start,start+prefixSize),body:bytes.slice(p,end),end:stop,hash:h};
+ }
+ return {seal,read,cat,equal,MAX};
+})();
+
+</script>
+<script>
+/* Núcleo original: 04-kobalt-store/original/k5b.js · f9dc94608df7006477ee1dd9d7ef8bb9bdf7a55c */
+/* K5B: composición de reconocimiento T16 con K4B; dominio separado. */
+'use strict';
+Qipu.K5B=(()=>{const {need}=Qipu.K2P;return {
+ async seal(t,b){need(Number.isInteger(t)&&t>=0&&t<=65535,'Tratamiento inválido');return Qipu.K4B.seal(b,Uint8Array.of(t>>8,t&255),'QIPU-K5B-1');},
+ async read(b,p=0){const r=await Qipu.K4B.read(b,p,2,'QIPU-K5B-1');return {...r,t:r.prefix[0]*256+r.prefix[1]};}
+};})();
+
+</script>
+<script>
+/* Núcleo original: 04-kobalt-store/almacen.js · 1615b1ed45e2d10162695bd32abaef347c72bf4b */
+'use strict';
+// Almacén físico independiente. No conoce Qipu, codecs, productos ni vectores.
+// En v3: head y chunks son una sola transacción. Solo se escribe en [count,next.count).
+const AlmacenTrayectoria=(()=>{
+ const need=(ok,message)=>{if(!ok)throw Error(message);};
+ const hash=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b)); // solo migración v2
+ const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+ // PERSISTENCIA. Contrato interno append-only: readAfter(head), commit(head, anexos, next).
+ // La cabeza es una materialización reconstruible del corte, NO una nueva autoridad.
+ const emptyHead=()=>({count:0,size:0,cutHash:'0'.repeat(64)});
+ const sameHead=(a,b)=>a.count===b.count&&a.size===b.size&&a.cutHash===b.cutHash;
+ function checkHead(h){need(h&&Number.isSafeInteger(h.count)&&h.count>=0&&Number.isSafeInteger(h.size)&&h.size>=0&&/^[0-9a-f]{64}$/.test(h.cutHash),'Cabeza inválida');if(!h.count)need(sameHead(h,emptyHead()),'Cabeza vacía incoherente');return h;}
+ function checkSuffix(from,head,annexes){checkHead(from);checkHead(head);need(Array.isArray(annexes),'Anexos inválidos');need(head.count>=from.count&&head.size>=from.size,'Historia retrocedió');need(annexes.length===head.count-from.count&&annexes.every(a=>a instanceof Uint8Array&&a.length>0)&&annexes.reduce((n,a)=>n+a.length,0)===head.size-from.size,'Sufijo físico incoherente');if(!annexes.length)need(sameHead(from,head),'Cabeza divergente');}
+ function checkAppend(from,annexes,next){need(annexes.length>0,'Anexo vacío');checkSuffix(from,next,annexes);}
+ function concatAnnexes(annexes){const b=new Uint8Array(annexes.reduce((n,a)=>n+a.length,0));let p=0;for(const a of annexes){b.set(a,p);p+=a.length;}return b;}
+ // El almacén v3 no interpreta comercio ni vuelve a calcular hashes. Solo el motor validado
+ // construye next. put() en posiciones no constituidas y actualización de cabeza pertenecen a la misma transacción.
+ function memory(){let head=emptyHead(),chunks=[],metrics={reads:0,readAnnexes:0,readBytes:0,commits:0};
+  const readAfter=async(from=emptyHead())=>{const h={...head};need(from.count<=h.count,'Historia retrocedió');const annexes=chunks.slice(from.count).map(x=>x.slice());checkSuffix(from,h,annexes);metrics.reads++;metrics.readAnnexes+=annexes.length;metrics.readBytes+=h.size-from.size;return {head:h,annexes};};
+  return {readAfter,load:async()=>concatAnnexes((await readAfter()).annexes),commit:async(from,annexes,next)=>{checkAppend(from,annexes,next);if(!sameHead(head,from))return false;const copies=annexes.map(x=>x.slice());for(const a of copies)chunks.push(a);head={...next};metrics.commits++;return true;},metrics:()=>({...metrics})};}
+ function validName(name){need(typeof name==='string'&&name.trim()&&name.length<=100,'Nombre de trayectoria inválido');}
+ function dbOpen(dbName,upgrade){return new Promise((res,rej)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>upgrade(r.result);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(Error('Apertura IndexedDB bloqueada'));});}
+ // Lectores de migración, deliberadamente sin escritura.
+ async function openLegacy(name){validName(name);const db=await dbOpen('kipu-arquitecto-trayectorias-lab-v1',d=>d.createObjectStore('trayectorias'));return {load:()=>new Promise((res,rej)=>{const tx=db.transaction('trayectorias'),r=tx.objectStore('trayectorias').get(name);tx.oncomplete=()=>res(r.result??new Uint8Array());tx.onabort=()=>rej(tx.error??Error('Lectura abortada'));}),close:()=>db.close()};}
+ async function openV2(name){validName(name);const db=await dbOpen('kipu-vectorial-append-v2',d=>{d.createObjectStore('heads');d.createObjectStore('chunks');});return {load:async()=>{const {h,chunks}=await new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks']),h=tx.objectStore('heads').get(name),r=tx.objectStore('chunks').getAll(IDBKeyRange.bound([name,0],[name,Number.MAX_SAFE_INTEGER]));tx.oncomplete=()=>res({h:h.result,chunks:r.result});tx.onabort=()=>rej(tx.error??Error('Lectura abortada'));});const raw=concatAnnexes(chunks);need((h?.size??0)===raw.length&&(h?.count??0)===chunks.length,'Índice v2 incoherente');if(h)need(h.hash===hex(await hash(raw)),'Hash v2 incoherente');return raw;},close:()=>db.close()};}
+ async function open(name){validName(name);const db=await dbOpen('kipu-vectorial-append-v3',d=>{d.createObjectStore('heads');d.createObjectStore('chunks');});const metrics={reads:0,readAnnexes:0,readBytes:0,commits:0};
+  function readAfter(from=emptyHead()){checkHead(from);return new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks']),hr=tx.objectStore('heads').get(name);let head,annexes=[],failure;hr.onsuccess=()=>{try{head=checkHead(hr.result??emptyHead());need(from.count<=head.count,'Historia retrocedió');if(from.count<head.count){const r=tx.objectStore('chunks').openCursor(IDBKeyRange.bound([name,from.count],[name,head.count-1]));r.onsuccess=()=>{try{const c=r.result;if(c){need(c.key[1]===from.count+annexes.length,'Frontera física discontinua');annexes.push(c.value);c.continue();}}catch(e){failure=e;tx.abort();}};}}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>{try{checkSuffix(from,head,annexes);metrics.reads++;metrics.readAnnexes+=annexes.length;metrics.readBytes+=head.size-from.size;res({head,annexes});}catch(e){rej(e);}};tx.onabort=()=>rej(failure??tx.error??Error('Lectura abortada'));});}
+  function commit(from,annexes,next){checkAppend(from,annexes,next);return new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks'],'readwrite'),heads=tx.objectStore('heads'),r=heads.get(name);let won=false,failure;r.onsuccess=()=>{try{const current=checkHead(r.result??emptyHead());if(!sameHead(current,from))return;const os=tx.objectStore('chunks');annexes.forEach((a,i)=>os.put(a.slice(),[name,from.count+i]));heads.put({...next},name);won=true;}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>{if(won)metrics.commits++;res(won);};tx.onabort=()=>rej(failure??tx.error??Error('Escritura abortada'));});}
+  return {readAfter,commit,load:async()=>concatAnnexes((await readAfter()).annexes),metrics:()=>({...metrics}),close:()=>db.close()};}
+ return {emptyHead,sameHead,checkHead,checkSuffix,concatAnnexes,memory,open,openLegacy,openV2};
+})();
+
+</script>
+<script>
+/* Núcleo original: 04-kobalt-store/nucleo.js · 36a14148492b283880975a57fa58f2bfa0d03eb0 */
+'use strict';
+// Kipu · Núcleo constitutivo 1.0.0
+// CONSERVA y CONSTITUYE. No ejecuta nada de ninguna aplicación: no evalúa expresiones, no ejecuta código,
+// no conoce contratos. Sabe: tablas, entidades y vectores tipados; dos efectos (asignar, sumar); árboles
+// genéricos con símbolos internados por primera aparición; anexos sellados, cortes derivados, CAS por cabeza.
+// Su único vocabulario reflexivo es §Dimension (qué clase y álgebra tendrá un vector cuando aparezca).
+// Interpretar y ejecutar pertenece al AMBIENTE que la trayectoria declara (ver ambiente.js).
+const Nucleo = (() => {
+  const { Writer, Reader, need } = Qipu.K2P, { cat } = Qipu.K4B, ALM = AlmacenTrayectoria;
+  const TIPO = 65101, RECURSIVO = 65102, DIM = '§Dimension';
+  const CLASES = ['texto', 'natural', 'entero', 'booleano', 'referencia', 'arbol', 'codigo'];
+  const [TXT, NAT, INT, BOO, REF, ARB, COD] = [0, 1, 2, 3, 4, 5, 6];
+  const ENC = new TextEncoder(), DEC = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  const unhex = h => Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16)));
+  const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+  const stable = x => Array.isArray(x) ? x.map(stable) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, stable(x[k])])) : x;
+  const safe = x => (need(Number.isSafeInteger(x), 'Entero fuera de dominio seguro'), x);
+
+  // ───────── Geometría ─────────
+  const cero = () => ({ tables: [], tix: new Map(), sym: [], six: new Map(), count: 0, batches: 0, size: 0, hijos: new Map(), geos: new Map(), receipts: new Map(), cuts: ['0'.repeat(64)], escritas: [] });
+  const copiarGeometria = s => ({tables:s.tables.map(t=>({...t,ents:t.ents.slice(),eix:new Map(t.eix),vecs:t.vecs.map(v=>({...v,values:new Map(v.values)})),vix:new Map(t.vix)})),tix:new Map(s.tix),sym:s.sym.slice(),six:new Map(s.six)});
+  // Una extensión exclusivamente interior comparte la geometría inalterada del padre.
+  const clonar = (s, geometria=true) => ({...s,...(geometria?copiarGeometria(s):{}),hijos:new Map(s.hijos),geos:new Map(s.geos),receipts:new Map(s.receipts),cuts:s.cuts.slice(),escritas:s.escritas.slice()});
+  const tabla = (g, n) => { const i = g.tix.get(n); return i === undefined ? null : g.tables[i]; };
+  const vector = (t, n) => { const i = t?.vix.get(n); return i === undefined ? null : t.vecs[i]; };
+  function posicion(g, tn, e) { const t = tabla(g, tn); if (!t || e === null || e === undefined) return -1;
+    if (typeof e === 'number') return Number.isSafeInteger(e) && e >= 0 && e < t.ents.length ? e : -1; return t.eix.get(e) ?? -1; }
+  const almacenado = (g, tn, i, d) => { const v = vector(tabla(g, tn), d); return v && v.values.has(i) ? v.values.get(i) : null; };
+  function fila(g, tn, i) { const t = tabla(g, tn), o = Object.create(null); for (const v of t.vecs) if (v.values.has(i)) o[v.name] = v.values.get(i); return o; }
+  const filas = (g, tn) => { const t = tabla(g, tn); return t ? t.ents.map((e, i) => ({ e, i, v: fila(g, tn, i) })) : []; };
+  function declaradas(g) { const m = new Map();
+    for (const { v } of filas(g, DIM)) if (v.tabla && v.nombre && CLASES.includes(v.clase))
+      m.set(v.tabla + '\0' + v.nombre, { clase: CLASES.indexOf(v.clase), algebra: v.algebra === 'contador' ? 1 : 0, destino: v.destino ?? null });
+    return m; }
+
+  // ───────── Árboles genéricos: listas, símbolos (internados), naturales, enteros, booleanos, nulo ─────────
+  // El núcleo sabe qué es un árbol; no qué significa. El ambiente le da significado.
+  const internar = (g, s) => { if (!g.six.has(s)) { need(ENC.encode(s).length <= 4096, 'Símbolo demasiado largo'); g.six.set(s, g.sym.length); g.sym.push(s); } };
+  function validarArbol(x, depth = 0, cnt = { n: 0 }) { need(depth < 256 && ++cnt.n < 100000, 'Árbol demasiado grande');
+    if (Array.isArray(x)) x.forEach(y => validarArbol(y, depth + 1, cnt));
+    else need(x === null || typeof x === 'string' || typeof x === 'boolean' || Number.isSafeInteger(x), 'Nodo de árbol inválido'); }
+  const bit = (w, x) => w.parts.push(x ? '1' : '0');
+  function escribirArbol(w, g, x) {
+    if (Array.isArray(x)) { w.n(0); w.n(x.length, 6); for (const y of x) escribirArbol(w, g, y); }
+    else if (typeof x === 'string') { w.n(1); const i = g.six.get(x); if (i !== undefined) { bit(w, 1); w.n(i, 6); } else { bit(w, 0); w.text(x); internar(g, x); } }
+    else if (typeof x === 'number') { if (x >= 0) { w.n(2); w.n(x, 6); } else { w.n(3); w.n(-x, 6); } }
+    else if (typeof x === 'boolean') { w.n(4); w.n(+x); } else w.n(5);
+  }
+  function leerArbol(r, g, depth = 0) { need(depth < 256, 'Árbol demasiado profundo'); const k = r.n();
+    if (k === 0) { const n = r.n(6); need(n <= 100000, 'Lista demasiado larga'); const out = []; for (let j = 0; j < n; j++) out.push(leerArbol(r, g, depth + 1)); return out; }
+    if (k === 1) { if (r.take(1) === 1n) { const i = r.n(6); need(i < g.sym.length, 'Símbolo inexistente'); return g.sym[i]; }
+      const s = r.text(); need(!g.six.has(s), 'Símbolo redundante'); internar(g, s); return s; }
+    if (k === 2) return r.n(6); if (k === 3) return -r.n(6); if (k === 4) { const b = r.n(); need(b <= 1, 'Booleano inválido'); return !!b; }
+    need(k === 5, 'Nodo desconocido'); return null; }
+  const internarArbol = (g, x) => { if (Array.isArray(x)) x.forEach(y => internarArbol(g, y)); else if (typeof x === 'string') internar(g, x); };
+
+  function validarValor(clase, x, g, destino) {
+    if (clase === TXT) need(typeof x === 'string' && x.length > 0 && ENC.encode(x).length <= 4096, 'Texto inválido');
+    else if (clase === NAT) need(Number.isSafeInteger(x) && x >= 0, 'Natural inválido');
+    else if (clase === INT) need(Number.isSafeInteger(x), 'Entero inválido');
+    else if (clase === BOO) need(typeof x === 'boolean', 'Booleano inválido');
+    else if (clase === REF) need(posicion(g, destino, x) === x, 'Referencia inexistente a ' + destino);
+    else if (clase === ARB) validarArbol(x);
+    else if (clase === COD) need(typeof x === 'string' && x.length > 0, 'Código inválido');
+    else throw Error('Clase desconocida'); }
+  const compatibleAlgebra = (clase, algebra) => need((algebra === 0 || algebra === 1) && (algebra !== 1 || clase === NAT || clase === INT), 'Álgebra incompatible con clase');
+  const claseDe = x => typeof x === 'string' ? TXT : typeof x === 'boolean' ? BOO : Number.isSafeInteger(x) ? (x >= 0 ? NAT : INT) : Array.isArray(x) ? ARB : need(false, 'Valor sin clase');
+
+  // Un efecto. Lo usan igual la planificación, la codificación y el recorrido.
+  function aplicar(g, rec, marcas) {
+    if (rec.op === 'asignar') {
+      let ti = g.tix.get(rec.t); if (ti === undefined) { ti = g.tables.length; need(ti < 65536 && typeof rec.t==='string' && rec.t && !rec.t.includes('\0') && ENC.encode(rec.t).length <= 200, 'Tabla inválida');
+        g.tables.push({ name: rec.t, ents: [], eix: new Map(), vecs: [], vix: new Map() }); g.tix.set(rec.t, ti); }
+      const t = g.tables[ti]; let i = typeof rec.e === 'number' ? rec.e : t.eix.get(rec.e);
+      if (i === undefined) { need(typeof rec.e === 'string' && rec.e && !rec.e.includes('\0') && ENC.encode(rec.e).length <= 200, 'Identidad inválida'); i = t.ents.length; t.ents.push(rec.e); t.eix.set(rec.e, i); }
+      need(i >= 0 && i < t.ents.length, 'Entidad inexistente');
+      let v = vector(t, rec.d);
+      if (!v) { need(rec.meta && typeof rec.d==='string' && rec.d && !rec.d.includes('\0') && ENC.encode(rec.d).length <= 200, 'Vector nuevo sin clase'); const decl = declaradas(g).get(rec.t + '\0' + rec.d);
+        if (decl) need(decl.clase === rec.meta.clase && decl.algebra === rec.meta.algebra && decl.destino === (rec.meta.destino ?? null), 'Vector contradice su declaración: ' + rec.d);
+        compatibleAlgebra(rec.meta.clase, rec.meta.algebra);
+        v = { name: rec.d, clase: rec.meta.clase, algebra: rec.meta.algebra, destino: rec.meta.destino ?? null, values: new Map() }; t.vix.set(rec.d, t.vecs.length); t.vecs.push(v); }
+      validarValor(v.clase, rec.v, g, v.destino); if (v.clase === ARB) internarArbol(g, rec.v);
+      v.values.set(i, rec.v); marcar(marcas, rec.t, i, rec.d);
+    } else if (rec.op === 'sumar') {
+      const t = tabla(g, rec.t), v = vector(t, rec.d), i = posicion(g, rec.t, rec.e);
+      need(t && v && i >= 0, 'Coordenada inexistente'); need(v.algebra === 1, 'Solo un contador admite sumar: ' + rec.d); need(v.values.has(i), 'Contador sin valor');
+      compatibleAlgebra(v.clase, v.algebra); const n = safe(v.values.get(i) + rec.v); if (v.clase === NAT) need(n >= 0, 'Contador negativo: ' + rec.d); validarValor(v.clase, n, g, v.destino); v.values.set(i, n); marcar(marcas, rec.t, i, rec.d);
+    } else throw Error('Efecto desconocido');
+    g.count++;
+  }
+  function marcar(m, t, i, d) { if (!m) return; if (!m.filas.has(t)) m.filas.set(t, new Set()); m.filas.get(t).add(i); m.celdas.add(t + '\0' + i + '\0' + d); }
+
+  // ───────── Codificación (referencias mixtas: índice si existe, nombre en la primera aparición) ─────────
+  function refEscribir(w, ix, len, name) { if (typeof name === 'number') { need(name < len, 'Índice inexistente'); bit(w, 1); w.n(name, 6); return; }
+    const i = ix.get(name); if (i !== undefined) { bit(w, 1); w.n(i, 6); } else { bit(w, 0); w.text(name); } }
+  function refLeer(r, list, ix) { if (r.take(1) === 1n) { const i = r.n(6); need(i < list.length, 'Referencia inexistente'); return i; }
+    const name = r.text(); need(!ix.has(name), 'Nombre redundante'); return name; }
+  function escribirValor(w, g, clase, x) { if (clase === TXT || clase === COD) w.text(x); else if (clase === NAT || clase === REF) w.n(x, 6);
+    else if (clase === INT) { w.n(x < 0 ? 1 : 0); w.n(Math.abs(x), 6); } else if (clase === BOO) w.n(+x); else escribirArbol(w, g, x); }
+  function leerValor(r, g, clase) { if (clase === TXT || clase === COD) return r.text(); if (clase === NAT || clase === REF) return r.n(6);
+    if (clase === INT) { const s = r.n(), m = r.n(6); return s ? -m : m; } if (clase === BOO) { const x = r.n(); need(x <= 1, 'Booleano inválido'); return !!x; } return leerArbol(r, g); }
+  function codificar(g0, recs, compacto = false) { const g = clonar(g0), w = new Writer(); w.n(recs.length, 6);
+    for (let j=0;j<recs.length;j++) { const rec=recs[j];
+      const t0=tabla(g,rec.t), v0=vector(t0,rec.d), i0=posicion(g,rec.t,rec.e);
+      if(compacto && rec.op==='asignar' && v0 && v0.clase!==ARB && i0>=0){
+        let k=j+1, last=i0; while(k<recs.length){const a=recs[k], i=posicion(g,a.t,a.e);if(a.op!=='asignar'||a.t!==rec.t||a.d!==rec.d||i<=last)break;last=i;k++;}
+        if(k-j>=3){w.n(2);w.n(g.tix.get(rec.t),6);w.n(t0.vix.get(rec.d),6);w.n(k-j,6);last=-1;
+          for(let l=j;l<k;l++){const a=recs[l],i=posicion(g,a.t,a.e);w.n(i-last-1,6);escribirValor(w,g,v0.clase,a.v);aplicar(g,a,null);last=i;}j=k-1;continue;}
+      }
+      if (rec.op === 'asignar') { w.n(0); refEscribir(w, g.tix, g.tables.length, rec.t); const t = tabla(g, rec.t);
+        refEscribir(w, t?.eix ?? new Map(), t?.ents.length ?? 0, rec.e); const v = vector(t, rec.d); refEscribir(w, t?.vix ?? new Map(), t?.vecs.length ?? 0, rec.d);
+        let clase = v?.clase; if (!v) { clase = rec.meta.clase; w.n(clase); bit(w, rec.meta.algebra); if (clase === REF) w.text(rec.meta.destino); }
+        escribirValor(w, g, clase, rec.v);
+      } else { const t = tabla(g, rec.t); w.n(1); w.n(g.tix.get(rec.t), 6); w.n(posicion(g, rec.t, rec.e), 6); w.n(t.vix.get(rec.d), 6); w.n(rec.v < 0 ? 1 : 0); w.n(Math.abs(rec.v), 6); }
+      aplicar(g, rec, null); }
+    return w.bytes(); }
+  function decodificar(g, bytes, marcas, compacto = false) { const r = new Reader(bytes), n = r.n(6);
+    for (let j = 0; j < n; j++) { const tag = r.n(); let rec;
+      if (tag === 0) { const ti = refLeer(r, g.tables, g.tix), tname = typeof ti === 'number' ? g.tables[ti].name : ti, t = tabla(g, tname);
+        const ei = refLeer(r, t?.ents ?? [], t?.eix ?? new Map()), di = refLeer(r, t?.vecs ?? [], t?.vix ?? new Map());
+        let meta = null, clase; if (typeof di === 'number') clase = t.vecs[di].clase;
+        else { clase = r.n(); need(clase < CLASES.length, 'Clase inválida'); meta = { clase, algebra: Number(r.take(1)), destino: clase === REF ? r.text() : null }; }
+        rec = { op: 'asignar', t: tname, e: ei, d: typeof di === 'number' ? t.vecs[di].name : di, meta, v: leerValor(r, g, clase) };
+      } else if (tag === 1) { const t = g.tables[r.n(6)]; need(t, 'Tabla inexistente'); const e = r.n(6), di = r.n(6); need(t.vecs[di], 'Vector inexistente');
+        const s = r.n(), m = r.n(6); rec = { op: 'sumar', t: t.name, e, d: t.vecs[di].name, v: s ? -m : m };
+      } else if(tag===2&&compacto){const t=g.tables[r.n(6)];need(t,'Tabla inexistente');const v=t.vecs[r.n(6)], cantidad=r.n(6);need(v&&v.clase!==ARB&&cantidad>=3&&cantidad<=n-j,'Columna inválida');let i=-1;for(let l=0;l<cantidad;l++){i+=r.n(6)+1;need(i<t.ents.length,'Posición de columna inválida');aplicar(g,{op:'asignar',t:t.name,e:i,d:v.name,v:leerValor(r,g,v.clase)},marcas);}j+=cantidad-1;continue;
+      } else throw Error('Efecto desconocido');
+      aplicar(g, rec, marcas); }
+    r.finish(); }
+
+  // T65102: envolvente estructural. TLV explícito; 0 local compacto, 1 montar, 2 extender hijo.
+  // El nombre local se conserva al montar; en extensión se utiliza su posición estable.
+  const u32=n=>{need(Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff,'Longitud inválida');const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n);return b;};
+  const blob=b=>cat(u32(b.length),b);
+  const headDe=s=>({count:s.batches,size:s.size,cutHash:s.cuts.at(-1)});
+  const nombreHijo=n=>need(typeof n==='string'&&n.length>0&&!n.includes('\0')&&ENC.encode(n).length<=200&&DEC.decode(ENC.encode(n))===n,'Nombre interior inválido');
+  function hijo(g,n){return g.hijos.get(n);}
+  // Geometría interior: coordenadas locales, sin historia/cabeza propia. Se copia solo la ruta intervenida.
+  function geo(g,ruta){for(const n of ruta){g=g.geos.get(n)?.s;need(g,'Geometría interior inexistente');}return g;}
+  function modificarGeo(g,ruta,fn){if(!ruta.length){fn(g);return;}const [n,...resto]=ruta,h=g.geos.get(n);need(h,'Geometría interior inexistente');const s=clonar(h.s);modificarGeo(s,resto,fn);g.geos.set(n,{...h,s});}
+  function abrirGeo(g,ruta,n){nombreHijo(n);modificarGeo(g,ruta,x=>{need(!x.geos.has(n),'Geometría ya constituida');x.geos.set(n,{nombre:n,posicion:x.geos.size,s:cero()});});}
+  function posicionesGeo(g,ruta){need(Array.isArray(ruta)&&ruta.length<=64,'Ruta geométrica inválida');return cat(u32(ruta.length),...ruta.map(n=>{const h=g.geos.get(n);need(h,'Geometría interior inexistente');g=h.s;return u32(h.posicion);}));}
+  function nombresGeo(g,num){const n=num();need(n<=64,'Ruta geométrica demasiado profunda');const ruta=[];for(let i=0;i<n;i++){const h=[...g.geos.values()][num()];need(h,'Posición geométrica inexistente');ruta.push(h.nombre);g=h.s;}return ruta;}
+
+  function montar(g,n){nombreHijo(n);need(!g.hijos.has(n),'Interior ya constituido');g.hijos.set(n,{nombre:n,posicion:g.hijos.size,s:cero(),anexos:[]});}
+  async function extenderHijo(g,n,a,validar,depth){const h=hijo(g,n);need(h,'Interior inexistente');const s=await extender(h.s,a,validar,depth+1);g.hijos.set(n,{...h,s,anexos:[...h.anexos,a.slice()]});}
+  async function leerMixto(g,bytes,marcas,validar,depth){let p=0,local=false;const take=n=>{need(n<=bytes.length-p,'Envolvente truncada');const b=bytes.subarray(p,p+n);p+=n;return b;};const num=()=>new DataView(take(4).slice().buffer).getUint32(0);const data=()=>take(num());const n=num();need(n>0&&n<=bytes.length-p,'Operaciones interiores inválidas');
+    for(let i=0;i<n;i++){const tag=take(1)[0];if(tag===0){if(!local){Object.assign(g,copiarGeometria(g));local=true;}decodificar(g,data(),marcas,true);}else if(tag===1)montar(g,DEC.decode(data()));else if(tag===2){const name=[...g.hijos.keys()][num()];need(name!==undefined,'Posición interior inexistente');await extenderHijo(g,name,data(),validar,depth);}else if(tag===3){const ruta=nombresGeo(g,num),n=DEC.decode(data());need(ruta.length<64,'Profundidad geométrica excedida');abrirGeo(g,ruta,n);marcas.celdas.add('§GeometriaInterior\0'+ruta.join('/')+'\0*');}else if(tag===4){const ruta=nombresGeo(g,num),b=data();need(ruta.length>0,'Ruta interior requerida');const key=JSON.stringify(ruta),m=marcas.geos.get(key)?.m??{filas:new Map(),celdas:new Set()};modificarGeo(g,ruta,x=>decodificar(x,b,m,true));marcas.geos.set(key,{ruta,m});marcas.celdas.add('§GeometriaInterior\0'+ruta.join('/')+'\0*');}else throw Error('Operación interior desconocida');}need(p===bytes.length,'Residuo de envolvente');}
+  async function escribirMixto(s,ops,validar){const g=clonar(s,false), partes=[];let local=false;for(const o of ops){if(o.op==='local'){if(!local){Object.assign(g,copiarGeometria(g));local=true;}const recs=await o.plan(g);const b=codificar(g,recs,true);partes.push(Uint8Array.of(0),blob(b));decodificar(g,b,null,true);}else if(o.op==='montar'){montar(g,o.nombre);partes.push(Uint8Array.of(1),blob(ENC.encode(o.nombre)));}else if(o.op==='anexar'){const h=hijo(g,o.nombre);need(h,'Interior inexistente');need(o.expected&&o.next,'Se requieren ambas cabezas interiores');if(!ALM.sameHead(headDe(h.s),o.expected)){const e=Error('Corte interior cambió');e.code='CHILD_CONFLICT';throw e;}need(Array.isArray(o.anexos)&&o.anexos.length,'Sufijo interior vacío');for(const raw of o.anexos){const a=new Uint8Array(raw);await extenderHijo(g,o.nombre,a,validar,0);partes.push(Uint8Array.of(2),u32(h.posicion),blob(a));}need(ALM.sameHead(headDe(hijo(g,o.nombre).s),o.next),'Cabeza interior candidata inválida');}else if(o.op==='abrirGeo'){const ruta=o.ruta??[];need(ruta.length<64,'Profundidad geométrica excedida');const r=posicionesGeo(g,ruta);abrirGeo(g,ruta,o.nombre);partes.push(Uint8Array.of(3),r,blob(ENC.encode(o.nombre)));}else if(o.op==='geo'){need(o.ruta?.length>0,'Ruta interior requerida');const r=posicionesGeo(g,o.ruta),x=geo(g,o.ruta),b=codificar(x,await o.plan(x),true);modificarGeo(g,o.ruta,y=>decodificar(y,b,null,true));partes.push(Uint8Array.of(4),r,blob(b));}else throw Error('Operación mixta desconocida');}
+    // Cada operación de extensión puede incluir varios anexos. El contador describe los TLV, no las intenciones.
+    const n=ops.reduce((k,o)=>k+(o.op==='anexar'?o.anexos.length:1),0);need(n>0,'Transacción vacía');return cat(u32(n),...partes);}
+
+  function validarDimensiones(g){for (const {v} of filas(g,DIM)) { need(typeof v.tabla==='string'&&v.tabla&&typeof v.nombre==='string'&&v.nombre&&CLASES.includes(v.clase),'Declaración de dimensión inválida'); need(v.algebra===undefined||v.algebra==='asignacion'||v.algebra==='contador','Álgebra desconocida'); const clase=CLASES.indexOf(v.clase), algebra=v.algebra==='contador'?1:0; compatibleAlgebra(clase,algebra); if(clase===REF)need(typeof v.destino==='string'&&v.destino,'Referencia sin destino'); const real=vector(tabla(g,v.tabla),v.nombre); if(real)need(real.clase===clase&&real.algebra===algebra&&real.destino===(v.destino??null),'Declaración contradice vector constituido'); }}
+  // ───────── Recorrido: el ambiente puede aportar un validador (nivel total y determinista) ─────────
+  async function extender(s, anexo, validar, depth=0) {
+    need(depth<=64,'Profundidad física interior excedida');const f = await Qipu.K5B.read(anexo, 0); need((f.t === TIPO || f.t===RECURSIVO) && f.end === anexo.length, 'Anexo de otra gramática');
+    const b = f.body, n = b[0]; need(n > 0 && b.length >= 33 + n, 'Origen truncado');
+    const origin = DEC.decode(b.slice(1, 1 + n)); need(/^[A-Za-z0-9_.:-]{1,100}$/.test(origin),'Origen inválido'); need(!s.receipts.has(origin), 'Origen duplicado en historia');
+    const g = clonar(s,f.t===TIPO), marcas = { filas: new Map(), celdas: new Set(), geos:new Map() };
+    if(f.t===TIPO)decodificar(g,b.subarray(33+n),marcas);else await leerMixto(g,b.subarray(33+n),marcas,validar,depth);
+    validarDimensiones(g);for(const {ruta,m} of marcas.geos.values()){const x=geo(g,ruta);validarDimensiones(x);if(validar){let old=null;try{old=geo(s,ruta);}catch{}await validar(x,m.filas,old);}}
+    if (validar) await validar(g, marcas.filas, s);
+    const cut = hex(await sha(cat(unhex(s.cuts.at(-1)), anexo)));
+    g.receipts.set(origin, { origin, huella: hex(b.slice(1 + n, 33 + n)), posicion: s.batches, efectos: g.count - s.count, bytes: anexo.length, antes: s.cuts.at(-1), despues: cut });
+    g.batches = s.batches + 1; g.size=s.size+anexo.length; g.cuts.push(cut); g.escritas.push(marcas.celdas); return g; }
+  async function recorrer(raw, validar) { raw = new Uint8Array(raw); let s = cero(), p = 0;
+    while (p < raw.length) { const f = await Qipu.K5B.read(raw, p); s = await extender(s, raw.slice(p, f.end), validar); p = f.end; } return s; }
+  // Celdas escritas entre dos cortes de la MISMA historia (para conjuntos de lectura).
+  function escritasDesde(base, s) { need(s.cuts[base.batches] === base.cuts.at(-1), 'Historia sustituida');
+    const out = new Set(); for (let k = base.batches; k < s.batches; k++) for (const c of s.escritas[k]) out.add(c); return out; }
+
+  // ───────── Primitiva de asignación (ausencia no es asignación; sin novedad, sin efecto) ─────────
+  function planAsignar(g, emit, tn, e, dn, valor, forzada) {
+    if (valor === null || valor === undefined) return;
+    const v0 = vector(tabla(g, tn), dn), m = v0 ?? declaradas(g).get(tn + '\0' + dn) ?? { clase: forzada ?? claseDe(valor), algebra: 0, destino: null };
+    if (m.clase === REF && typeof valor === 'string') { const p = posicion(g, m.destino, valor); need(p >= 0, `«${valor}» no existe en ${m.destino}`); valor = p; }
+    const i = posicion(g, tn, e); if (i >= 0 && v0 && v0.values.has(i) && JSON.stringify(v0.values.get(i)) === JSON.stringify(valor)) return;
+    emit({ op: 'asignar', t: tn, e: i >= 0 ? i : e, d: dn, meta: v0 ? null : { clase: m.clase, algebra: m.algebra, destino: m.destino ?? null }, v: valor }); }
+  function emisor(s) { const g = clonar(s), recs = []; return { g, recs, emit: rec => { aplicar(g, rec, null); recs.push(rec); } }; }
+  const asignaciones = lista => s => { const E = emisor(s); for (const a of lista) planAsignar(E.g, E.emit, a.tabla, a.entidad, a.dimension, a.valor, a.clase === undefined ? undefined : CLASES.indexOf(a.clase)); return E.recs; };
+
+  // ───────── Preguntas que no requieren interpretación ─────────
+  function mostrar(g, tn, i) { const t = tabla(g, tn), o = Object.assign(Object.create(null),{ entidad: t.ents[i], posicion: i });
+    for (const v of t.vecs) if (v.values.has(i)) o[v.name] = v.clase === REF ? tabla(g, v.destino).ents[v.values.get(i)] : v.values.get(i); return o; }
+  function preguntarBase(g, q) {
+    switch (q.op) {
+      case 'tablas': return g.tables.map(t => ({ tabla: t.name, reflexiva: t.name.startsWith('§'), filas: t.ents.length,
+        dimensiones: t.vecs.map(v => ({ nombre: v.name, clase: CLASES[v.clase], algebra: v.algebra ? 'contador' : 'asignacion', destino: v.destino ?? undefined })) }));
+      case 'filas': { const t = tabla(g, q.tabla); return t ? t.ents.map((_, i) => mostrar(g, q.tabla, i)) : []; }
+      case 'fila': { const i = posicion(g, q.tabla, q.entidad); return i < 0 ? null : mostrar(g, q.tabla, i); }
+      case 'vector': { const v = vector(tabla(g, q.tabla), q.dimension); return v ? [...v.values].sort((a, b) => a[0] - b[0]) : []; }
+      case 'cabeza': return { anexos: g.batches, efectos: g.count, corte: g.cuts.at(-1) };
+      case 'cortes': return g.cuts.slice();
+      case 'geometrias': return [...g.geos.values()].map(h=>({nombre:h.nombre,posicion:h.posicion}));
+      case 'interiores': return [...g.hijos.values()].map(h=>({nombre:h.nombre,posicion:h.posicion,head:headDe(h.s)}));
+      case 'recibos': return [...g.receipts.values()];
+    }
+    return undefined; }
+
+  // ───────── API constitutiva ─────────
+  // escribir(planificar, origen, intencion): planificar(estado) → efectos; se reintenta sobre la cabeza nueva si el CAS pierde.
+  function api(store, { validar } = {}) {
+    let cache = null, cola = Promise.resolve(), bloqueada=null;
+    const enCola = fn => { const p = cola.then(fn); cola = p.catch(() => {}); return p; };
+    function suspender(e){bloqueada=e.message;const x=Error('RECOVERY_REQUIRED: '+bloqueada,{cause:e});x.code='RECOVERY_REQUIRED';return x;}
+    function guard(){if(bloqueada){const e=Error('RECOVERY_REQUIRED: '+bloqueada);e.code='RECOVERY_REQUIRED';throw e;}}
+    async function adquirir(base=null,seleccion=-1){const from=base?.head??ALM.emptyHead(),{head,annexes}=await store.readAfter(from);ALM.checkSuffix(from,head,annexes);let s=base?.s??cero(),elegido=s.batches===seleccion?s:null;for(const a of annexes){s=await extender(s,a,validar);if(s.batches===seleccion)elegido=s;}need(ALM.sameHead(headDe(s),head),'Corte derivado no coincide con la cabeza');return {head,s,annexes,elegido};}
+    async function estado(){guard();try{const x=await adquirir(cache);cache={head:x.head,s:x.s};return cache;}catch(e){throw suspender(e);}}
+    async function recuperar(){try{const anterior=cache?.head??null,x=await adquirir();const relacion=!anterior?'inicial':ALM.sameHead(anterior,x.head)?'igual':x.s.cuts[anterior.count]===anterior.cutHash?'extension':'sustitucion';cache={head:x.head,s:x.s};bloqueada=null;return {anterior,head:{...x.head},relacion};}catch(e){throw suspender(e);}}
+    async function completo(seleccion=-1){guard();try{const x=await adquirir(null,seleccion);if(cache)need(x.s.cuts[cache.head.count]===cache.head.cutHash,'Historia sustituida');return x;}catch(e){throw suspender(e);}}
+    async function historico(corte){guard();need(corte&&Number.isSafeInteger(corte.count)&&corte.count>=0&&/^[0-9a-f]{64}$/.test(corte.cutHash),'Corte histórico inválido');const x=await completo(corte.count);need(x.s.cuts[corte.count]===corte.cutHash,'Corte histórico no reconocido');const s=x.elegido;if(corte.size!==undefined)need(corte.size===s.size,'Tamaño histórico inválido');return {head:headDe(s),s,anexos:x.annexes.slice(0,corte.count)};}
+    async function escribir(planificar, origen, intencion, mixto=false) {
+      need(typeof origen === 'string' && /^[A-Za-z0-9_.:-]{1,100}$/.test(origen), 'Origen inválido');
+      const huella = await sha(ENC.encode(JSON.stringify(stable(intencion))));
+      for (let k = 0; k < 20; k++) { const { head, s } = await estado(), viejo = s.receipts.get(origen);
+        if (viejo) { need(viejo.huella === hex(huella), 'Mismo origen con otra intención'); return { ...viejo, repetido: true }; }
+        const recs = await planificar(s, k), o = ENC.encode(origen);let tipo=TIPO,b;
+        if(mixto){tipo=RECURSIVO;b=await escribirMixto(s,recs,validar);}else{b=codificar(s,recs);if(recs.some((r,i)=>i>=2&&r.op==='asignar'&&recs.slice(i-2,i).every(x=>x.op==='asignar'&&x.t===r.t&&x.d===r.d))){const c=codificar(s,recs,true);if(c.length+9<b.length){tipo=RECURSIVO;b=cat(u32(1),Uint8Array.of(0),blob(c));}}}
+        const anexo = await Qipu.K5B.seal(tipo, cat(Uint8Array.of(o.length), o, huella, b));
+        const next = await extender(s, anexo, validar), nh = headDe(next);
+        if (await store.commit(head, [anexo], nh)) { cache = { head: nh, s: next }; return { ...next.receipts.get(origen), repetido: false }; } }
+      throw Error('Conflicto de escritura persistente'); }
+    const uuid = () => (globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9-]/g, '');
+    // El adaptador traduce la transacción expresiva; el núcleo valida todos los hijos antes del CAS exterior.
+    const transaccion=(ops,origen=uuid())=>enCola(async()=>{const copia=structuredClone(ops),intencion=[];for(const o of copia){if(o.op==='local'||o.op==='geo')intencion.push({op:o.op,ruta:o.ruta,asignaciones:o.asignaciones});else if(o.op==='montar'||o.op==='abrirGeo')intencion.push(o);else if(o.op==='anexar'){const hs=[];for(const a of o.anexos)hs.push(hex(await sha(new Uint8Array(a))));intencion.push({op:o.op,nombre:o.nombre,expected:o.expected,next:o.next,huellas:hs});}else throw Error('Operación mixta desconocida');}return escribir(()=>copia.map(o=>o.op==='local'||o.op==='geo'?{...o,plan:asignaciones(o.asignaciones)}:o),origen,{transaccion:intencion},true);});
+    return { enCola, estado, escribir, uuid, transaccion,
+      recuperar:()=>enCola(recuperar), historico:c=>enCola(()=>historico(c)),
+      asignar: (lista, origen = uuid()) => enCola(() => escribir(asignaciones(lista), origen, { asignar: lista })),
+      preguntar: q => enCola(async () => { const r = preguntarBase((q.corte?await historico(q.corte):await estado()).s, q); need(r !== undefined, 'Pregunta que requiere un ambiente: ' + q.op); return structuredClone(r); }),
+      exportar: (corte=null) => enCola(async () => {guard();try{const x=corte?await historico(corte):await completo();return ALM.concatAnnexes(x.anexos??x.annexes);}catch(e){if(corte||e.code==='RECOVERY_REQUIRED')throw e;throw suspender(e);}}) }; }
+
+  async function restaurar(store, raw, validar) { raw = new Uint8Array(raw); const annexes = []; let p = 0, s = cero();
+    while (p < raw.length) { const f = await Qipu.K5B.read(raw, p); const a = raw.slice(p, f.end); s = await extender(s, a, validar); annexes.push(a); p = f.end; }
+    need(annexes.length > 0, 'Trayectoria vacía');
+    need(await store.commit(ALM.emptyHead(), annexes, { count: s.batches, size: raw.length, cutHash: s.cuts.at(-1) }), 'Destino no vacío'); }
+
+  return { api, recorrer, restaurar, escritasDesde, memoria: ALM.memory, abrir: ALM.open, CLASES, DIM, TIPO, RECURSIVO,
+    interno: { tabla, vector, posicion, almacenado, fila, filas, mostrar, preguntarBase, planAsignar, emisor, asignaciones, clonar, declaradas, need, safe, headDe, hijo, geo } };
+})();
+
+</script>
+<script>
+'use strict';
+(() => {
+const SHA='14a8be25f5dda4f61215811cb72ac3a39b44b0a7b9750d3b92d690d80cbb2a99', BYTES=86391, COUNT=475;
+const URL_DATA='https://kobalt.app/2026/Scripts_CHATGPT/DRIVE_API/kobalt_red.php?action=blob&name='+SHA, STORE='overture-lebrija-'+SHA;
+const fields=[['posicion','Posición'],['nombre','Nombre'],['categoria','Categoría'],['telefonos','Teléfonos'],['correos','Correos'],['webs','Enlaces web'],['redes','Redes sociales'],['direcciones','Direcciones'],['latitudE7','Latitud'],['longitudE7','Longitud'],['fechaFuente','Fecha fuente'],['estado','Estado operativo']];
+const $=id=>document.getElementById(id), nf=new Intl.NumberFormat('es-CO');
+let store,rows=[],filtered=[],page=0,loaded=false,busy=false,actualRaw=null;
+const own=(r,k)=>Object.hasOwn(r,k),norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const values=(r,k)=>!own(r,k)?[]:(Array.isArray(r[k])?r[k]:[r[k]]);
+function display(r,k){if(k==='latitudE7'||k==='longitudE7')return own(r,k)?[(r[k]/1e7).toFixed(7)]:[];return values(r,k).map(String);}
+const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;};
+function status(text,kind=''){ $('status').textContent=text;$('status').className='status'+(kind?' '+kind:''); }
+function control(){ $('acquire').disabled=!store||busy||loaded;$('reload').disabled=!store||busy;$('import').disabled=!store||busy||loaded;$('save').disabled=!loaded||busy;for(const id of ['search','category','contact','sort','reset','pageSize','json','csv'])$(id).disabled=!loaded||busy; }
+async function checked(raw){if(raw.length!==BYTES)throw Error('Tamaño diferente al archivo experimental');const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');if(h!==SHA)throw Error('SHA-256 externo no coincide');}
+async function localRead(){const snap=await store.readAfter();if(!snap.head.count){loaded=false;rows=[];actualRaw=null;status('No hay copia local. Descarga los 86.391 bytes o importa el archivo K5B.','wait');return;}
+const raw=AlmacenTrayectoria.concatAnnexes(snap.annexes);await checked(raw);if(snap.head.count!==1)throw Error('Se esperaba exactamente un anexo');
+const api=Nucleo.api(store);const data=await api.preguntar({op:'filas',tabla:'Establecimiento'});if(data.length!==COUNT)throw Error('Cantidad de entidades inesperada');const schema=await api.preguntar({op:'tablas'});const table=schema.find(t=>t.tabla==='Establecimiento');if(!table||table.dimensiones.length!==11||!fields.slice(1).every(([k])=>table.dimensiones.some(d=>d.nombre===k)))throw Error('Dimensiones no coinciden');
+rows=data.map(r=>{const item={...r};item.search=norm(fields.flatMap(([k])=>display(r,k)).join(' '));return item});actualRaw=raw;loaded=true;
+$('head').textContent='Cabeza local: '+snap.head.cutHash+' · '+snap.head.count+' anexo · '+nf.format(snap.head.size)+' bytes';
+const sel=$('category'),chosen=sel.value;sel.replaceChildren(new Option('Todas',''));const cats=new Map();for(const r of rows)if(own(r,'categoria'))cats.set(r.categoria,(cats.get(r.categoria)||0)+1);for(const [c,n] of [...cats].sort((a,b)=>a[0].localeCompare(b[0],'es')))sel.add(new Option(c.replaceAll('_',' ')+' ('+n+')',c));if([...sel.options].some(o=>o.value===chosen))sel.value=chosen;
+const ds=$('density');ds.replaceChildren();for(const [k,label] of fields.slice(1)){const v=await api.preguntar({op:'vector',tabla:'Establecimiento',dimension:k});const d=el('div',undefined,'flex between');d.style.margin='6px 0';d.append(el('span',label),el('span',nf.format(v.length)+' / '+COUNT,'small'));ds.append(d);const outer=el('div');outer.style.cssText='height:6px;background:#edf1f3;border-radius:3px;overflow:hidden';const bar=el('div');bar.style.cssText='height:100%;background:#087b70;width:'+(v.length/COUNT*100)+'%';outer.append(bar);ds.append(outer);}
+status('Copia local verificada y recorrida: '+nf.format(rows.length)+' entidades. La búsqueda no utiliza la red.');apply(); }
+async function run(fn){if(busy)return;busy=true;control();try{await fn();}catch(e){console.error(e);status(e.message||String(e),'error');}finally{busy=false;control();}}
+async function incorporate(raw){await checked(raw);const current=await store.readAfter();if(!current.head.count){try{await Nucleo.restaurar(store,raw);}catch(e){if(!(await store.readAfter()).head.count)throw e;}}await localRead();}
+$('acquire').onclick=()=>run(async()=>{status('Descargando y verificando el anexo…','wait');const r=await fetch(URL_DATA,{cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('Descarga fallida: HTTP '+r.status);await incorporate(new Uint8Array(await r.arrayBuffer()));});
+$('reload').onclick=()=>run(localRead);$('import').onchange=e=>{const f=e.target.files[0];if(f)run(async()=>{await incorporate(new Uint8Array(await f.arrayBuffer()));});e.target.value='';};
+function apply(){if(!loaded)return;const terms=norm($('search').value).trim().split(/\s+/).filter(Boolean),cat=$('category').value,c=$('contact').value;
+filtered=rows.filter(r=>terms.every(t=>r.search.includes(t))&&(!cat||r.categoria===cat)&&(!c||(c==='no-web'?!values(r,'webs').length:c==='whatsapp'?[...values(r,'webs'),...values(r,'redes')].some(x=>/^(?:https?:\/\/)?(?:[^/]+\.)?(?:whatsapp\.com|wa\.me)(?:\/|$)/i.test(String(x))):values(r,c).length>0)));
+if($('sort').value==='name')filtered.sort((a,b)=>(a.nombre||'').localeCompare(b.nombre||'','es')||a.posicion-b.posicion);if($('sort').value==='date')filtered.sort((a,b)=>(b.fechaFuente||'').localeCompare(a.fechaFuente||'')||a.posicion-b.posicion);
+page=0;render();}
+function render(){const n=Number($('pageSize').value),max=Math.max(0,Math.ceil(filtered.length/n)-1);page=Math.min(page,max);const start=page*n,end=Math.min(start+n,filtered.length);
+$('result').textContent=nf.format(filtered.length)+' de '+nf.format(rows.length)+' establecimientos';$('range').textContent=filtered.length?'Mostrando '+(start+1)+'–'+end+' de '+filtered.length:'Sin resultados';$('prev').disabled=page===0;$('next').disabled=page>=max;
+const stats=$('stats');stats.replaceChildren();for(const [label,num] of [['Resultados',filtered.length],['Teléfono',filtered.filter(r=>values(r,'telefonos').length).length],['Correo',filtered.filter(r=>values(r,'correos').length).length],['Enlace web',filtered.filter(r=>values(r,'webs').length).length],['Red social',filtered.filter(r=>values(r,'redes').length).length]]){const box=el('div',undefined,'metric');box.append(el('strong',nf.format(num)),el('span',label));stats.append(box);}
+const body=$('tbody');body.replaceChildren();if(!filtered.length){const tr=el('tr'),td=el('td','No hay establecimientos que coincidan con estos filtros.','emptyrow');td.colSpan=fields.length;tr.append(td);body.append(tr);return;}
+for(const r of filtered.slice(start,end)){const tr=el('tr');for(const [k] of fields){const td=el('td');if(k==='nombre'){const b=el('button',r.nombre||'Sin nombre','nameBtn');b.onclick=()=>detail(r);td.append(b);}else fill(td,r,k);tr.append(td);}body.append(tr);}}
+function fill(node,r,k){const vs=display(r,k);if(!vs.length){node.append(el('span','—','empty'));return;}for(const v of vs)node.append(el('div',v));}
+function detail(r){$('detailTitle').textContent=r.nombre||'Establecimiento';const d=$('detailFields');d.replaceChildren();for(const [k,l] of fields){d.append(el('dt',l));const dd=el('dd');fill(dd,r,k);d.append(dd);}$('detail').showModal();}
+$('close').onclick=()=>$('detail').close();for(const id of ['search','category','contact','sort'])$(id).addEventListener(id==='search'?'input':'change',apply);
+$('reset').onclick=()=>{$('search').value='';$('category').value='';$('contact').value='';$('sort').value='position';apply();};$('pageSize').onchange=()=>{page=0;render();};$('prev').onclick=()=>{if(page>0){page--;render();}};$('next').onclick=()=>{page++;render();};
+function download(data,type,name){const u=URL.createObjectURL(new Blob([data],{type})),a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('save').onclick=()=>{if(actualRaw)download(actualRaw,'application/octet-stream','lebrija-overture-vectorial.k5b');};
+$('json').onclick=()=>{const out=filtered.map(r=>Object.fromEntries(fields.filter(([k])=>own(r,k)).map(([k])=>[k==='latitudE7'?'latitud':k==='longitudE7'?'longitud':k,k==='latitudE7'||k==='longitudE7'?r[k]/1e7:r[k]])));download(JSON.stringify(out,null,2),'application/json;charset=utf-8','lebrija-filtrado.json');};
+const csvCell=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s)&&!/^-?\d+(?:\.\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+$('csv').onclick=()=>download('\uFEFF'+[fields.map(([,l])=>csvCell(l)).join(','),...filtered.map(r=>fields.map(([k])=>csvCell(display(r,k).join(' | '))).join(','))].join('\r\n'),'text/csv;charset=utf-8','lebrija-filtrado.csv');
+const hr=el('tr');for(const [,l] of fields){const th=el('th',l);th.scope='col';hr.append(th);}$('thead').append(hr);
+(async()=>{try{if(!globalThis.crypto?.subtle)throw Error('Web Crypto requiere HTTPS o localhost');store=await AlmacenTrayectoria.open(STORE);await run(localRead);}catch(e){status('No fue posible abrir el almacén: '+e.message,'error');}finally{control();}})();
+})();
+</script></body></html>
