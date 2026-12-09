@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw
 import requests,cairosvg
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'universo13-bga'
-MODEL='gemini-3.5-flash-lite'
+MODEL=os.environ.get('GEMINI_MODEL','gemini-3.6-flash')
 LIMIT=12
 calls=0
 def read(p):return json.loads(p.read_text())
@@ -36,7 +36,7 @@ def query(skill,context,parts,keys):
  if calls>=LIMIT:return None
  calls+=1
  try:
-  r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json={'contents':[{'parts':[{'text':prompt+'\nContexto:\n'+json.dumps(context,ensure_ascii=False)},*parts]}],'generationConfig':{'temperature':0.15,'maxOutputTokens':12000,'responseMimeType':'application/json'}},timeout=100)
+  r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json={'contents':[{'parts':[{'text':prompt+'\nContexto:\n'+json.dumps(context,ensure_ascii=False)},*parts]}],'generationConfig':{'temperature':0.15,'maxOutputTokens':8192,'responseMimeType':'application/json'}},timeout=100)
   if not r.ok:
    print(skill,'HTTP',r.status_code,flush=True);write(OUT/'errores'/(key+'-'+str(time.time_ns())+'.json'),{'task':key,'skill':skill,'http':r.status_code},True);checkpoint()
    if r.status_code in (401,403,429):raise SystemExit('Quota or credential stopped')
@@ -79,7 +79,8 @@ def sample():
  a=[dict(q,path='generacion-v1/teusaca-v1/fotos/'+q['file']) for q in t]
  a += [dict(q,path='revision-fotografica/2_2/'+q['file']) for q in c if q['n'] in (2,4,6,8) and q['status']=='downloaded']
  return a[:20]
-def photo_part(q):return [{'text':'Foto '+q['imageId']},pic((ROOT/q['path']).read_bytes())]
+def photo_part(q):
+ im=Image.open(ROOT/q['path']).convert('RGB');im.thumbnail((768,768));buf=io.BytesIO();im.save(buf,format='JPEG',quality=84);return [{'text':'Foto '+q['imageId']},pic(buf.getvalue())]
 def cell(cat,k):
  h=cat['cells'][k];return read(ROOT/'universo14/proyecciones'/k/((h.get('geometryRevision') or h['revision'])+'.json'))
 def map_image(cat,k,targets,cam):
