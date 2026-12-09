@@ -1,0 +1,32 @@
+name: Another Universe 12 - calibrate camera views
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Another Universe 12 - Teusaca']
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: au-generator-single-writer
+  cancel-in-progress: false
+jobs:
+  refine:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt pillow==11.3.0
+      - name: Reproject existing evidence, no Gemini requests
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python another-universe-bucaramanga/motor-generativo/calibrar-teusaca12.py
