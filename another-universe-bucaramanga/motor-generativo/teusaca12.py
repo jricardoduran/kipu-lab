@@ -6,7 +6,7 @@ from mapillary_adapter import discover,facades,api
 from street_scene import SCHEMA as OLD_SCHEMA,associate_unit,ray_hit
 ANCHOR=(1626,920);RADIUS=175;MODEL='gemini-3.5-flash-lite';VERSION='teusaca-composition-v1';BUDGET=20
 AREA=[f'{x}_{y}' for y in range(3,6) for x in range(7,10)]
-DIR=OUT/'teusaca-v1'; PHOTO=DIR/'fotos'
+DIR=OUT/'teusaca-v1'; PHOTO=DIR/'fotos'; LAST_HTTP=0
 SCHEMA=copy.deepcopy(OLD_SCHEMA)
 u=SCHEMA['properties']['units']['items']
 u['properties']['fullBuilding']={'type':'BOOLEAN'}
@@ -28,8 +28,11 @@ def savephoto(cam):
  im=Image.open(io.BytesIO(data)).convert('RGB');im.thumbnail((1024,1024));im.save(p,quality=86,optimize=True)
  return p
 def call(cam,p):
+ global LAST_HTTP
+ LAST_HTTP=0
  payload={'contents':[{'parts':[{'text':PROMPT},{'inlineData':{'mimeType':'image/jpeg','data':base64.b64encode(p.read_bytes()).decode()}}]}],'generationConfig':{'temperature':0,'maxOutputTokens':8192,'responseMimeType':'application/json','responseSchema':SCHEMA}}
  start=time.monotonic();r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json=payload,timeout=100)
+ LAST_HTTP=r.status_code
  if not r.ok:print('Gemini HTTP',r.status_code,flush=True);raise RuntimeError('Gemini HTTP '+str(r.status_code))
  d=r.json();c=d['candidates'][0];v=json.loads(''.join(p.get('text','') for p in c['content']['parts'] if not p.get('thought')))
  if c.get('finishReason')!='STOP' or not isinstance(v.get('units'),list) or len(v['units'])>10:raise ValueError('Incomplete scene')
@@ -139,13 +142,17 @@ def main():
  scenes=[];attempts=0
  for cam in plan['selected']:
   k=f"{int(cam['x']//192)}_{int(cam['y']//192)}";key=[VERSION,MODEL,cam['id'],hashval(PROMPT)]
-  p=savephoto(cam)
+  try:p=savephoto(cam)
+  except Exception as e:
+   print('Photo unavailable',cam['id'],type(e).__name__,flush=True);continue
   result,ran=stage(k,'teusaca-scene',key,lambda:call(cam,p),True);attempts+=int(ran)
   if result:
    scenes.append(compile_scene(cam,result,faces,obs,heights))
    print('Photo',cam['id'],'units',len(scenes[-1]['units']),flush=True)
   else:
-   print('Stopped on failure; existing work retained',flush=True);break
+   print('Observation unavailable; preserving other scenes',flush=True)
+   if ran and LAST_HTTP in (400,401,403,404,429):break
+   continue
   project(scenes,plan,heights,attempts)
  if not scenes:raise SystemExit('No scenes')
  print('Completed',len(scenes),'scenes',attempts,'new attempts',flush=True)
