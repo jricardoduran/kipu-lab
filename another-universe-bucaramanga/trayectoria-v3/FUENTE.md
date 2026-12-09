@@ -1,0 +1,1 @@
+Datos © colaboradores de OpenStreetMap (https://www.openstreetmap.org/copyright), ODbL 1.0. Geometrías vectoriales derivadas, redondeadas a 1 m. Las franjas, fecha y conteos se describen en manifest.json. No representa sentidos de tránsito, niveles ni relaciones multipolígono.
