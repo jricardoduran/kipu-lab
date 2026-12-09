@@ -1,7 +1,7 @@
 """Street-scene observations, one immutable record per image; derived block projection.
 Only the pilot review images are used. No automatic production promotion."""
-import os,json,math,base64,hashlib,time,re,statistics,requests
-from worker import ROOT,OUT,stage,records,atomic,hashval,checkpoint,buildings,BASECAT
+import argparse,os,json,math,base64,hashlib,time,re,statistics,requests,copy
+from worker import ROOT,OUT,stage,records,atomic,hashval,checkpoint,buildings,BASECAT,taskkey,successful
 from mapillary_adapter import facades
 from shapely.geometry import LineString,Point
 SECTOR='2_2';MODEL='gemini-3.5-flash-lite';VERSION='street-scene-v1'
@@ -18,7 +18,7 @@ def parse_image(photo):
  d=r.json();c=d['candidates'][0];text=''.join(p.get('text','') for p in c['content']['parts'] if not p.get('thought'));v=json.loads(text)
  if c.get('finishReason')!='STOP' or not isinstance(v.get('units'),list) or len(v['units'])>10:raise ValueError('Incomplete scene')
  units=[]
- for u in v['units']:
+ for u in copy.deepcopy(v['units']):
   if not all(type(u.get(k)) in (float,int) for k in ['x0','x1','confidence']):continue
   if not 0<=u['x0']<u['x1']<=1 or u['x1']-u['x0']<.025 or not .55<=u['confidence']<=1:continue
   for k in ['wall','upperWall','signBg','signFg','frame','canopyColor']:
@@ -68,19 +68,27 @@ def associate_unit(cam,u,faces,obstacles):
  # Image order may reverse canonical edge direction; preserve that orientation for layout.
  return {'status':'candidate','buildingId':f['buildingId'],'faceId':f['faceId'],'a':list(sorted([f['a'],f['b']])[0]),'b':list(sorted([f['a'],f['b']])[1]),'lo':round(lo,4),'hi':round(hi,4),'reversed':samples[-1]<samples[0],'support':len(samples),'method':'multi-fov-ray-v1'}
 def main():
- if not os.environ.get('GEMINI_API_KEY'):raise SystemExit('GEMINI_API_KEY missing')
+ global SECTOR
+ ap=argparse.ArgumentParser();ap.add_argument('--sector',default='2_2');ap.add_argument('--photos',nargs='+',type=int,default=[2,4,6]);ap.add_argument('--max-photos',type=int,default=3);ap.add_argument('--git-checkpoint',action='store_true');args=ap.parse_args()
+ SECTOR=args.sector
+ if SECTOR not in BASECAT['sectors'] or not 0<=args.max_photos<=9:raise ValueError('Invalid sector or photo budget')
+ if args.max_photos and not os.environ.get('GEMINI_API_KEY'):raise SystemExit('GEMINI_API_KEY missing')
  manifest=json.loads((ROOT/'revision-fotografica'/SECTOR/'manifest.json').read_text())
  plan=[r for r in records(SECTOR) if r['stage']=='mapillary-plan' and r['status']=='done'][-1]['payload']['candidates']
  cams={p['image']['id']:p['image'] for p in plan}
- neighbors={f'{x}_{y}':buildings(f'{x}_{y}') for x in range(1,4) for y in range(1,4)}
+ sx,sy=map(int,SECTOR.split('_'));neighbors={f'{x}_{y}':buildings(f'{x}_{y}') for x in range(sx-1,sx+2) for y in range(sy-1,sy+2)}
  faces,obs=facades(SECTOR,neighbors[SECTOR],neighbors)
  state=json.loads((OUT/'estado'/f'{SECTOR}.json').read_text());sat=json.loads((OUT/'proyecciones'/SECTOR/(state['revision']+'.json')).read_text())
  heights={p['id']:p['attributes'].get('height') for p in sat['patches']}
- scenes=[]
+ scenes=[];remaining=args.max_photos
  for photo in manifest['photos']:
-  if photo['n'] not in (2,4,6):continue
+  if photo.get('status')!='downloaded' or photo['imageId'] not in cams:continue
   cam=cams[photo['imageId']];key=[VERSION,MODEL,photo['imageId'],hashlib.sha256((ROOT/'revision-fotografica'/SECTOR/photo['file']).read_bytes()).hexdigest(),hashval(PROMPT)]
-  result,_=stage(SECTOR,'street-scene',key,lambda:parse_image(photo),True)
+  prior=successful(records(SECTOR),taskkey(SECTOR,'street-scene',key))
+  if prior:result=prior['payload']
+  elif photo['n'] in args.photos and remaining>0:
+   result,ran=stage(SECTOR,'street-scene',key,lambda:parse_image(photo),args.git_checkpoint);remaining-=int(ran)
+  else:continue
   if not result:continue
   units=[]
   for i,u in enumerate(result['units']):
@@ -94,6 +102,6 @@ def main():
   doc={'schema':'au.street-scene.projection/1','sector':SECTOR,'base':BASECAT['base'],'revision':rev,'satelliteRevision':state['revision'],'scenes':scenes,'note':'Experimental associations, unknown camera intrinsics; no production promotion. Photos 2022, height evidence 2023. Unlocated units retained in scene only.'}
   atomic(OUT/'escenas-v1'/'proyecciones'/SECTOR/(rev+'.json'),doc,True)
   atomic(OUT/'escenas-v1'/'sectores'/(SECTOR+'.json'),{'schema':'au.street-scene.head/1','sector':SECTOR,'revision':rev,'scenes':len(scenes),'units':sum(len(s['units']) for s in scenes),'candidates':sum(u['association']['status']=='candidate' for s in scenes for u in s['units'])})
-  checkpoint(True);print('Scene',photo['n'],len(units),'units',sum(u['association']['status']=='candidate' for u in units),'candidates',flush=True)
+  checkpoint(args.git_checkpoint);print('Scene',photo['n'],len(units),'units',sum(u['association']['status']=='candidate' for u in units),'candidates',flush=True)
  if not scenes:raise SystemExit('No scene obtained')
 if __name__=='__main__':main()
