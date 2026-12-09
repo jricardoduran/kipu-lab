@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt duckdb==1.4.3 pillow==11.3.0
-      - name: Constitute and survey nine sectors
+      - name: Resume survey, skip completed work and transient errors
         env:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
