@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify idempotent constitutions
+      - name: Verify independent revisions and idempotent constitutions
         run: |
           node another-universe-bucaramanga/universo14/constituir.mjs
           git diff --exit-code -- another-universe-bucaramanga/universo14
