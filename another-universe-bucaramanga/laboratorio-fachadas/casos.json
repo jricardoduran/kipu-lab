@@ -1,0 +1,135 @@
+{
+  "schema": "au.facade-benchmark/1",
+  "sector": "2_2",
+  "baseRevision": "d0f8c65c873aa9adfaef9b587de21193ae68d8d048265aac0ee4a3a4980bc400",
+  "referenceMethod": "ChatGPT visual inspection in chat, provisional, not independent ground truth or API output",
+  "prompt": "Examine ONLY the commercial facade near the horizontal center of this street photo. Ignore people and vehicles. Return one JSON object with visible (true if a facade is clear enough to describe, false if blocked or ambiguous), facadeColor (#RRGGBB or null, dominant wall/columns, not sign), facadeMaterial (brick, concrete, plaster, glass, stone, metal, or null), shopfrontRatio (fraction 0..1 of ground floor width occupied by glazing/open shop entrance, or null), balconies (true, false, or null if unknown), floors (total number of floors, null if roof/top is not visible), signage (short visible shop name or null), awning (true, false, or null). Do not guess hidden parts. Return only JSON. If visible=false use null for other fields.",
+  "cases": [
+    {
+      "n": 2,
+      "photo": {
+        "author": "kaart_2",
+        "buildingId": "032f8d55-ddc0-42ec-ad3c-dfb09c5989c4",
+        "bytes": 111992,
+        "capturedAt": "2022-01-28T16:47:31.293000+00:00",
+        "distance": 6.1,
+        "faceId": "edge:487.0,538.0,489.1,542.4",
+        "file": "02.jpg",
+        "imageId": "1066242573933650",
+        "license": "CC-BY-SA-4.0",
+        "n": 2,
+        "status": "downloaded",
+        "url": "https://www.mapillary.com/app/?pKey=1066242573933650&focus=photo"
+      },
+      "geometry": [
+        3,
+        96.8,
+        156.7,
+        98.5,
+        161.1,
+        105.1,
+        158.4,
+        103,
+        154
+      ],
+      "height": null,
+      "reference": {
+        "visible": true,
+        "facadeColor": "#d5c9b9",
+        "facadeMaterial": null,
+        "shopfrontRatio": 0.8,
+        "balconies": null,
+        "floors": null,
+        "signage": "Supercalzado",
+        "awning": false
+      },
+      "note": "El segundo nivel está parcialmente visible; material y altura total desconocidos."
+    },
+    {
+      "n": 4,
+      "photo": {
+        "author": "kaart_2",
+        "buildingId": "59daad69-0a81-4ad8-aeb9-1387d3268599",
+        "bytes": 119565,
+        "capturedAt": "2022-01-28T16:48:07.799000+00:00",
+        "distance": 6.3,
+        "faceId": "edge:483.1,490.5,484.2,493.7",
+        "file": "04.jpg",
+        "imageId": "254486690143006",
+        "license": "CC-BY-SA-4.0",
+        "n": 4,
+        "status": "downloaded",
+        "url": "https://www.mapillary.com/app/?pKey=254486690143006&focus=photo"
+      },
+      "geometry": [
+        5,
+        99.1,
+        106.5,
+        100.2,
+        109.7,
+        102.5,
+        108.9,
+        101.4,
+        105.8
+      ],
+      "height": 8,
+      "reference": {
+        "visible": true,
+        "facadeColor": "#b77e66",
+        "facadeMaterial": "brick",
+        "shopfrontRatio": 0.75,
+        "balconies": null,
+        "floors": null,
+        "signage": "babyboom",
+        "awning": true
+      },
+      "note": "Ladrillo visible arriba; marquesina blanca y acceso comercial. Altura satelital 8 m, asociación con huella pequeña no confirmada."
+    },
+    {
+      "n": 7,
+      "photo": {
+        "author": "kaart_2",
+        "buildingId": "d4949caf-d907-4e61-b836-a79e21dc3b70",
+        "bytes": 116228,
+        "capturedAt": "2022-01-28T16:47:42.295000+00:00",
+        "distance": 3.6,
+        "faceId": "edge:478.9,506.6,481.8,513.6",
+        "file": "07.jpg",
+        "imageId": "679974516364111",
+        "license": "CC-BY-SA-4.0",
+        "n": 7,
+        "status": "downloaded",
+        "url": "https://www.mapillary.com/app/?pKey=679974516364111&focus=photo"
+      },
+      "geometry": [
+        0,
+        82.4,
+        128,
+        85.8,
+        135.6,
+        95.8,
+        132,
+        95.3,
+        130.7,
+        97.8,
+        129.6,
+        94.9,
+        122.6,
+        87.2,
+        125.9
+      ],
+      "height": null,
+      "reference": {
+        "visible": false,
+        "facadeColor": null,
+        "facadeMaterial": null,
+        "shopfrontRatio": null,
+        "balconies": null,
+        "floors": null,
+        "signage": null,
+        "awning": null
+      },
+      "note": "El quiosco y el reflejo ocultan el centro; abstenerse."
+    }
+  ]
+}
