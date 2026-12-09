@@ -20,8 +20,11 @@ def checkpoint():
  subprocess.run(['git','add',str(OUT)],check=True)
  if subprocess.run(['git','diff','--cached','--quiet']).returncode:
   subprocess.run(['git','commit','-m','BGA 13: immutable visual evidence and projections'],check=True)
-  subprocess.run(['git','pull','--rebase','origin','main'],check=True)
-  subprocess.run(['git','push','origin','HEAD:main'],check=True)
+  for i in range(6):
+   subprocess.run(['git','pull','--rebase','origin','main'],check=True)
+   if subprocess.run(['git','push','origin','HEAD:main']).returncode==0:break
+   time.sleep(2+i)
+  else:raise RuntimeError('Cannot checkpoint after retries')
 def pic(data,mime='image/jpeg'):
  return {'inlineData':{'mimeType':mime,'data':base64.b64encode(data).decode()}}
 def query(skill,context,parts,keys):
