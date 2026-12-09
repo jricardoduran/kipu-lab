@@ -1,0 +1,1 @@
+{"at":"2026-12-09T06:02:53.575399+00:00","base":"bga-osm-04b-20261209033509","id":"478ee52395627c567de54d0553fbfa031e2590550dba8354a56522d8a62fc774","payload":{"error":"RuntimeError"},"schema":"au.generator.event/1","sector":"2_2","stage":"gemini-pilot","status":"error","task":"f6819caa6c66553a6706192669c3889b07c77abf2994a9e424ece1a2c6217845"}
