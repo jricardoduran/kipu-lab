@@ -1,0 +1,30 @@
+name: Another Universe 08 - architecture pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-08.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install duckdb==1.4.3 shapely==2.1.2
+          test -f another-universe-bucaramanga/arquitectura-v1/manifest.json || python another-universe-bucaramanga/generar-arquitectura.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add another-universe-bucaramanga/arquitectura-v1
+          git diff --cached --quiet && exit 0
+          git commit -m 'Constituir observaciones de edificios en sectores iniciales'
+          git pull --rebase origin main
+          git push origin HEAD:main
