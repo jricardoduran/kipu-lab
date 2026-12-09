@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: bucaramanga-cartografia-04
+  group: bucaramanga-cartografia-04b
   cancel-in-progress: false
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
           node-version: '22'
       - name: Adquirir y constituir la edición fija
         run: |
-          if test -f another-universe-bucaramanga/trayectoria-v4/manifest.json; then
+          if test -f another-universe-bucaramanga/trayectoria-v4b/manifest.json; then
             echo "La edición ya existe; no se sustituirá."
           else
             sudo apt-get update -qq
@@ -30,15 +30,15 @@ jobs:
             python3 -m venv /tmp/osm-venv
             /tmp/osm-venv/bin/pip install --quiet osmium
             curl --fail --location --retry 2 --max-time 480 'https://download.geofabrik.de/south-america/colombia-latest.osm.pbf' -o /tmp/colombia.osm.pbf
-            osmium extract -b -73.263,6.973,-73.074,7.195 -s complete_ways /tmp/colombia.osm.pbf -o /tmp/bucaramanga.osm.pbf
+            osmium extract -b -73.263,6.973,-73.046,7.195 -s complete_ways /tmp/colombia.osm.pbf -o /tmp/bucaramanga.osm.pbf
             /tmp/osm-venv/bin/python another-universe-bucaramanga/extraer-pbf-v4.py /tmp/bucaramanga.osm.pbf /tmp/bucaramanga.json
-            node another-universe-bucaramanga/generar-v4.mjs /tmp/bucaramanga.json
+            node another-universe-bucaramanga/generar-v4b.mjs /tmp/bucaramanga.json
           fi
       - name: Publicar únicamente la cartografía derivada
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add another-universe-bucaramanga/trayectoria-v4/
+          git add another-universe-bucaramanga/trayectoria-v4b/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Constituir cartografía fija de Bucaramanga 04'
           git pull --rebase origin main
