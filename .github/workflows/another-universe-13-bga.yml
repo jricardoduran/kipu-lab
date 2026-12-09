@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests pillow cairosvg
-      - name: Resume generation with safe checkpoint retries
+      - name: Gemini 3.6 Flash smaller photo batches, capped at twelve calls
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
