@@ -57,3 +57,11 @@ jobs:
             read -ra sectors <<< "$SECTORS"
             python another-universe-bucaramanga/motor-generativo/worker.py --sectors "${sectors[@]}" --max-vision "$MAX_VISION" --survey "$SURVEY" --git-checkpoint
           fi
+          if [[ "$SECTORS" == "2_2" && -n "$MAPILLARY_TOKEN" && ! -f another-universe-bucaramanga/revision-fotografica/2_2/manifest.json ]]; then
+            pip install pillow==11.3.0
+            python another-universe-bucaramanga/motor-generativo/review_sample.py
+            git add another-universe-bucaramanga/revision-fotografica/2_2
+            git commit -m "Mapillary bounded review sample, CC BY-SA 4.0"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
