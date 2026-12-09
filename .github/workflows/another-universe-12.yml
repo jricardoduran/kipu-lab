@@ -1,0 +1,42 @@
+name: Another Universe 12 - Teusaca
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-12.yml']
+permissions:
+  contents: write
+concurrency:
+  group: au-generator-single-writer
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt duckdb==1.4.3 pillow==11.3.0
+      - name: Constitute and survey nine sectors
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ ! -f another-universe-bucaramanga/arquitectura-v1/sectores/8_4.json ]]; then
+            python another-universe-bucaramanga/generar-teusaca-base.py
+            git add another-universe-bucaramanga/arquitectura-v1
+            git commit -m "Teusaca 12 - sector geometry"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          python another-universe-bucaramanga/motor-generativo/teusaca12.py
