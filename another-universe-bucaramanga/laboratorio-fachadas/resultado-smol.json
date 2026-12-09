@@ -1,0 +1,28 @@
+{
+  "model": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "device": "cpu",
+  "modelLoadSeconds": 5.83,
+  "cases": [
+    {
+      "n": 2,
+      "seconds": 14.19,
+      "raw": " FUJIERA 7400.",
+      "parsed": null,
+      "status": "invalid"
+    },
+    {
+      "n": 4,
+      "seconds": 31.31,
+      "raw": " {\n    \"facadeColor\": \"#FFFFFF\",\n    \"facadeMaterial\": \"brick\",\n    \"facadeRatio\": \"0.1\",\n    \"facadeRoof\": \"null\",\n    \"facadeFloor\": \"total\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\": \"null\",\n    \"facadeSignage\":",
+      "parsed": null,
+      "status": "invalid"
+    },
+    {
+      "n": 7,
+      "seconds": 17.71,
+      "raw": " facadeColor: #FFFFFF, dominant_wall/columns: null, facadeMaterial: brick, facadeRatio: 0.1, balconies: false, floors: 0, shopfrontRatio: 0.1, signage: null, awning: false.",
+      "parsed": null,
+      "status": "invalid"
+    }
+  ]
+}
