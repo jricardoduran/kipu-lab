@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       sectors:
-        description: Sectores separados por espacios (piloto)
-        default: '2_2'
+        description: Sectores separados por espacios o next:N (pendientes)
+        default: 'next:3'
         required: true
       max_vision:
         description: Límite de consultas visuales por ejecución (0 = sin costo de visión)
@@ -42,11 +42,16 @@ jobs:
         env:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          SECTORS: ${{ inputs.sectors || '2_2' }}
+          SECTORS: ${{ inputs.sectors || 'next:3' }}
           MAX_VISION: ${{ inputs.max_vision || '0' }}
           SURVEY: ${{ inputs.survey || 'initial' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          read -ra sectors <<< "$SECTORS"
-          python another-universe-bucaramanga/motor-generativo/worker.py --sectors "${sectors[@]}" --max-vision "$MAX_VISION" --survey "$SURVEY" --git-checkpoint
+          if [[ "$SECTORS" =~ ^next:([0-9]+)$ ]]; then
+            python another-universe-bucaramanga/motor-generativo/worker.py --next "${BASH_REMATCH[1]}" --max-vision "$MAX_VISION" --survey "$SURVEY" --git-checkpoint
+          else
+            read -ra sectors <<< "$SECTORS"
+            python another-universe-bucaramanga/motor-generativo/worker.py --sectors "${sectors[@]}" --max-vision "$MAX_VISION" --survey "$SURVEY" --git-checkpoint
+          fi
+          python another-universe-bucaramanga/motor-generativo/worker.py --sectors 2_2 --max-vision 0 --git-checkpoint
