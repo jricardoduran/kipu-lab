@@ -13,7 +13,12 @@ const grid=[-24,-39,25,28],gx0=Math.floor(grid[0]/4),gx1=Math.floor(grid[2]/4),g
 const queryFor=b=>'[out:json][timeout:100];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link|pedestrian|footway|path|cycleway|steps|track)$"]('+b+');way["building"]('+b+');way["leisure"~"^(park|garden|recreation_ground)$"]('+b+');way["landuse"~"^(grass|forest|recreation_ground)$"]('+b+'););out geom;';
 const bbox=(a,b,c,d)=>[7.125-d*4*S/KY,-73.13+a*4*S/KX,7.125-b*4*S/KY,-73.13+c*4*S/KX].map(v=>v.toFixed(7)).join(',');
 const sources=[],ways=new Map();
-for(let y=gy0;y<=gy1;y+=3){
+if(process.argv[2]){
+ const raw=JSON.parse(await readFile(process.argv[2],'utf8'));
+ if(!Array.isArray(raw.elements)||!raw.elements.length)throw Error('Extracto local vacío');
+ for(const w of raw.elements)if(w.type==='way'&&Array.isArray(w.geometry)&&w.geometry.every(n=>n&&Number.isFinite(n.lat)&&Number.isFinite(n.lon)))ways.set(w.id,w);
+ sources.push({source:raw.source||'Extracto local OSM',bbox:bbox(gx0,gy0,gx1+1,gy1+1),osmTimestamp:raw.osmTimestamp||null,sha256:raw.sha256||null,ways:ways.size});
+}else for(let y=gy0;y<=gy1;y+=3){
  const b=bbox(gx0,y,gx1+1,Math.min(gy1+1,y+3));
  const q=queryFor(b);
  const url=endpoint+'?data='+encodeURIComponent(q);
