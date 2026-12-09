@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests pillow cairosvg
-      - name: Generate from twenty existing photographs, maximum twelve API calls
+      - name: Resume generation with safe checkpoint retries
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
