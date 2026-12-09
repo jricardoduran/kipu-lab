@@ -1,0 +1,33 @@
+name: Another Universe 14 - verify
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-14-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify idempotent constitutions
+        run: |
+          node another-universe-bucaramanga/universo14/constituir.mjs
+          git diff --exit-code -- another-universe-bucaramanga/universo14
+          test -z "$(git status --porcelain another-universe-bucaramanga/universo14)"
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/au14-http.log 2>&1 &
+          node another-universe-bucaramanga/universo14/test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: au14-screens
+          path: /tmp/au14-screens
