@@ -1,4 +1,4 @@
-import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const T=await import('./vendor/three.module.min.js').catch(()=>import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'));
 const S=192, widths=[11,8,5,2], dummy=new T.Object3D();
 const col=c=>new T.Color(c);
 const hash=(a,b)=>{let n=Math.imul(a|0,374761393)^Math.imul(b|0,668265263);return ((n^(n>>>13))>>>0)%10007/10007};
@@ -28,7 +28,7 @@ export function makeRenderer(stage){
  const colorMats=new Map();function cm(c){if(!colorMats.has(c))colorMats.set(c,new T.MeshStandardMaterial({color:c,roughness:.67}));return colorMats.get(c)}
  function mesh(g,m,x,y,z,sx,sy,sz,parent){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);o.castShadow=true;return o}
  function instance(group,geometry,material,items){if(!items.length)return;let m=new T.InstancedMesh(geometry,material,items.length);items.forEach((a,i)=>{dummy.position.set(a[0],a[1],a[2]);dummy.scale.set(a[3],a[4],a[5]);dummy.rotation.set(0,a[6]||0,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)});m.castShadow=true;m.receiveShadow=true;group.add(m)}
- const tiles=new Map(),entities=new Map();let quality='normal';
+ const tiles=new Map(),entities=new Map(),ray=new T.Raycaster();let quality='normal';
  function tile(k,o,places){
   const group=new T.Group();group.position.set(o.x*S,0,o.y*S);
   const base=new Batch(),roads=new Batch(),marks=new Batch(),build=new Batch(),detail=new Batch(),green=new Batch(),trunks=[],leaves=[],tops=[],poles=[];
@@ -59,7 +59,7 @@ export function makeRenderer(stage){
    }
   }
   for(let z=7;z<190;z+=14)for(let x=7;x<190;x+=14){let q=hash(x+o.x*S,z+o.y*S);if(q<.79||buildings.some(b=>pointIn(x,z,b.p)))continue;let near=o.d[0].some(a=>segmentDistance(x,z,a)<(widths[a[0]]||4)/2+3);if(near)continue;let h=2.5+q*2.3,r=1.2+q;trunks.push([x,h/2,z,.17,h,.17]);leaves.push([x,h,z,r,r*.85,r,q*6]);tops.push([x+.4,h+.7,z-.3,r*.72,r*.65,r*.75])}
-  for(let b of [base,green,roads,marks,build,detail]){let m=b.mesh(mat);if(m){m.receiveShadow=true;m.castShadow=b===build;group.add(m)}}
+  for(let b of [base,green,roads,marks,build,detail]){let m=b.mesh(mat);if(m){m.receiveShadow=true;m.castShadow=b===build;if(b===build)m.userData.solid=true;group.add(m)}}
   instance(group,cyl,mats.bark,trunks);instance(group,sphere,mats.leaf,leaves);instance(group,sphere,mats.leaf2,tops);instance(group,cyl,mats.bark,poles);
   scene.add(group);tiles.set(k,group);
  }
@@ -82,13 +82,13 @@ export function makeRenderer(stage){
  function frame(W,x,z,dt){syncEntities(W,x,z);if(!initialized){yaw=W.angle;camera.position.set(x-Math.sin(yaw)*14,10,z+Math.cos(yaw)*14);look.set(x,1.5,z);initialized=true}if(W.mode==='car'&&performance.now()>manualUntil)yaw+=Math.atan2(Math.sin(W.angle-yaw),Math.cos(W.angle-yaw))*Math.min(1,dt*3.5);
   const high=view===1,d=high?42:W.mode==='car'?12:8,ht=high?55:W.mode==='car'?7.5:4.7,lead=high?8:W.mode==='car'?7:4;
   const desired=new T.Vector3(x-Math.sin(yaw)*d,ht,z+Math.cos(yaw)*d);
-  camera.position.lerp(desired,1-Math.exp(-dt*6));look.lerp(new T.Vector3(x+Math.sin(yaw)*lead,high?0:1.3,z-Math.cos(yaw)*lead),1-Math.exp(-dt*7));camera.lookAt(look);
+  const origin=new T.Vector3(x,1.8,z),delta=desired.clone().sub(origin);ray.set(origin,delta.clone().normalize());ray.far=delta.length();const solids=[];for(let g of tiles.values())for(let o of g.children)if(o.userData.solid)solids.push(o);const hit=ray.intersectObjects(solids,false)[0];if(hit&&hit.distance>1.5)desired.copy(origin).addScaledVector(delta.normalize(),Math.max(1.5,hit.distance-.6));camera.position.lerp(desired,1-Math.exp(-dt*6));look.lerp(new T.Vector3(x+Math.sin(yaw)*lead,high?0:1.3,z-Math.cos(yaw)*lead),1-Math.exp(-dt*7));camera.lookAt(look);
   ground.position.set(x,-.12,z);sun.position.set(x+45,75,z+35);sun.target.position.set(x,0,z);
-  const hour=W.clock/60,day=Math.max(.16,Math.min(1,Math.sin((hour-6)*Math.PI/12)*1.3));sky.set('#101d38').lerp(new T.Color('#a3c7d9'),day);hemi.intensity=.35+day*1.85;sun.intensity=.12+day*2.5;renderer.toneMappingExposure=W.rain?.86:1.12;
+  const hour=W.clock/60,day=Math.max(.16,Math.min(1,Math.sin((hour-6)*Math.PI/12)*1.3));sky.set('#101d38').lerp(new T.Color('#a3c7d9'),day);scene.fog.color.copy(sky);hemi.intensity=.35+day*1.85;sun.intensity=.12+day*2.5;renderer.toneMappingExposure=W.rain?.86:1.12;
   const target=W.job&&(W.job.stage===0?W.job.from:W.job.to);marker.visible=!!target;if(target){marker.position.set(target.x,0,target.y);ring.scale.setScalar(1+Math.sin(W.tick/9)*.09)}
   renderer.render(scene,camera)
  }
  function setQuality(q){quality=q;renderer.setPixelRatio(Math.min(devicePixelRatio,q==='low'?1:q==='high'?2:1.5));renderer.shadowMap.enabled=q!=='low';renderer.setSize(innerWidth,innerHeight);for(let k of [...tiles.keys()])remove(k)}
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
- return {sync,frame,orbit,reset,setQuality,toggleView:()=>{view=1-view;return view},yaw:()=>yaw,canvas:renderer.domElement,stats:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size,geometries:renderer.info.memory.geometries}),clear:()=>{for(let k of [...tiles.keys()])remove(k)}}
+ return {sync,frame,orbit,reset,setQuality,toggleView:()=>{view=1-view;return view},yaw:()=>yaw,canvas:renderer.domElement,project:(x,z,h=3)=>{const q=new T.Vector3(x,h,z).project(camera);return {x:(q.x*.5+.5)*innerWidth,y:(-.5*q.y+.5)*innerHeight,visible:q.z>-1&&q.z<1&&Math.abs(q.x)<.88&&Math.abs(q.y)<.85}},stats:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size,geometries:renderer.info.memory.geometries}),clear:()=>{for(let k of [...tiles.keys()])remove(k)}}
 }
