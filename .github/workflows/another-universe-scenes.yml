@@ -1,9 +1,19 @@
 name: Another Universe - street scene compiler
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/another-universe-scenes.yml']
+    inputs:
+      sector:
+        description: Sector con muestra fotográfica preparada
+        default: '2_2'
+        required: true
+      photos:
+        description: Números de fotos separados por espacios
+        default: '2 4 6'
+        required: true
+      max_photos:
+        description: Máximo de llamadas nuevas (0 = solo reproducir)
+        default: '0'
+        required: true
 permissions:
   contents: write
 concurrency:
@@ -25,7 +35,11 @@ jobs:
       - name: Three full street scenes maximum
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SECTOR: ${{ inputs.sector }}
+          PHOTOS: ${{ inputs.photos }}
+          MAX_PHOTOS: ${{ inputs.max_photos }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python another-universe-bucaramanga/motor-generativo/street_scene.py
+          read -ra photo_list <<< "$PHOTOS"
+          python another-universe-bucaramanga/motor-generativo/street_scene.py --sector "$SECTOR" --photos "${photo_list[@]}" --max-photos "$MAX_PHOTOS" --git-checkpoint
