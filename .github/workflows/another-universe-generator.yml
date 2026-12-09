@@ -1,0 +1,52 @@
+name: Another Universe - generador reanudable
+on:
+  workflow_dispatch:
+    inputs:
+      sectors:
+        description: Sectores separados por espacios (piloto)
+        default: '2_2'
+        required: true
+      max_vision:
+        description: Límite de consultas visuales por ejecución (0 = sin costo de visión)
+        default: '0'
+        required: true
+      survey:
+        description: Identificador de campaña de fotos (cambiar solo para buscar nuevas)
+        default: initial
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-generator.yml']
+permissions:
+  contents: write
+concurrency:
+  group: au-generator-single-writer
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt
+      - name: Run worker with durable checkpoints
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SECTORS: ${{ inputs.sectors || '2_2' }}
+          MAX_VISION: ${{ inputs.max_vision || '0' }}
+          SURVEY: ${{ inputs.survey || 'initial' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          read -ra sectors <<< "$SECTORS"
+          python another-universe-bucaramanga/motor-generativo/worker.py --sectors "${sectors[@]}" --max-vision "$MAX_VISION" --survey "$SURVEY" --git-checkpoint
