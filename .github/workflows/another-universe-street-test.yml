@@ -18,7 +18,8 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
-      - run: |
+      - name: Validate fixed scene inspector
+        run: |
           python3 -m http.server 8765 >/tmp/au11-http.log 2>&1 &
           node another-universe-bucaramanga/test-street-city.mjs
       - uses: actions/upload-artifact@v4
