@@ -22,7 +22,7 @@ for(const k of keys){
  const generated=await readOld('generacion-v1/sectores/'+k+'.json');
  const gen=generated?await read('generacion-v1/'+generated.path):null;
  const patches=new Map((gen?.patches||[]).map(b=>[b.id,b]));
- const prev=await readOld('universo14/sectores/'+k+'.json'),registry=prev?await read('universo14/registros/'+k+'/'+prev.revision+'.json'):null;
+ const prev=await readOld('universo14/sectores/'+k+'.json'),registry=prev?await read('universo14/registros/'+k+'/'+(prev.registryRevision||prev.revision)+'.json'):null;
  const assigned=new Map((registry?.identities||[]).map(v=>[v.ref,v.n]));let next=Math.max(0,...assigned.values())+1;
  const objects=new Map();for(const e of arch.events){if(e.op==='constitute'){objects.clear();for(const b of e.buildings)objects.set(b.id+'#'+b.part,{...b,attributes:{...b.attributes}})}else if(e.op==='patch'){for(const b of objects.values())if(b.id===e.id)Object.assign(b.attributes,e.attributes)}}
  const rows=[],identities=[],edges=new Map();
@@ -42,13 +42,14 @@ for(const k of keys){
  for(const q of pack?.surfaces||[]){const match=edges.get(q.buildingId+'/'+q.faceId);if(!match)continue;surfaces.push({id:q.id,object:match.n,edge:match.edge,lo:match.forward?q.lo:1-q.hi,hi:match.forward?q.hi:1-q.lo,flip:match.forward?q.reversed:!q.reversed,heightM:q.heightM,full:q.full,rect:q.rect,photoId:q.photoId})}
  const doc={schema:'au14.cell/1',sector:k,base:base.version,roads:tile[0],objects:rows,green:tile[2]};
  const art=surfaces.length?{schema:'au14.skin/1',sector:k,library:'../../arte-v2/componentes-v1.svg',atlas:'../../arte-v2/'+pack.atlas,size:pack.size,surfaces}:null;
- const registryDoc={schema:'au14.identities/1',sector:k,identities,source:{architecture:catalog.version,release:arch.release,generated:generated?.revision||null,art:pack?.revision||null}};
- const revision=hash([doc,registryDoc,art]);const head={schema:'au14.head/1',sector:k,revision,objects:rows.length,knownHeights:rows.filter(a=>a[1]!=null).length,skins:surfaces.length};
+ const registryDoc={schema:'au14.identities/1',sector:k,identities,source:{architecture:catalog.version,release:arch.release,generated:generated?.revision||null}};
+ const geometryRevision=hash(doc),registryRevision=hash(registryDoc),skinRevision=art?hash(art):null,revision=hash([geometryRevision,registryRevision,skinRevision]);
+ const head={schema:'au14.head/1',sector:k,revision,geometryRevision,registryRevision,skinRevision,objects:rows.length,knownHeights:rows.filter(a=>a[1]!=null).length,skins:surfaces.length};
  if(prev?.revision!==revision){
-  await save('universo14/proyecciones/'+k+'/'+revision+'.json',doc,true);
-  await save('universo14/registros/'+k+'/'+revision+'.json',registryDoc,true);
-  if(art)await save('universo14/capas/'+k+'/'+revision+'.json',art,true);
-  const event={schema:'au14.event/1',sector:k,op:prev?'reconstitute':'constitute',previous:prev?.revision||null,revision,source:registryDoc.source,refs:{objects:'proyecciones/'+k+'/'+revision+'.json',identities:'registros/'+k+'/'+revision+'.json',skin:art?'capas/'+k+'/'+revision+'.json':null}};
+  const refs={objects:'proyecciones/'+k+'/'+geometryRevision+'.json',identities:'registros/'+k+'/'+registryRevision+'.json',skin:art?'capas/'+k+'/'+skinRevision+'.json':null};
+  await save('universo14/'+refs.objects,doc,true);await save('universo14/'+refs.identities,registryDoc,true);
+  if(art)await save('universo14/'+refs.skin,art,true);
+  const event={schema:'au14.event/1',sector:k,op:prev?'reconstitute':'constitute',previous:prev?.revision||null,revision,source:{...registryDoc.source,art:pack?.revision||null},refs};
   await save('universo14/trayectorias/'+k+'/'+hash(event)+'.json',event,true);await save('universo14/sectores/'+k+'.json',head);
  }
  heads[k]=head;total+=head.objects;known+=head.knownHeights;arts+=head.skins;bytes+=Buffer.byteLength(JSON.stringify(doc));
