@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt
-      - name: Three photos maximum, no retries in same run
+      - name: Diagnostic and bounded pilot, stop on first failure
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
