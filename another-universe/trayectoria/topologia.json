@@ -1,0 +1,1 @@
+{"version":"au-1","min":-5,"max":5,"sector":320,"record":["x","y","seed","district","density"],"reference":"sectores/{x}_{y}.json","generator":"local-v1","format":"experimental-segmented-json"}

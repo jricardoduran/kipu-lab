@@ -1,0 +1,12 @@
+# Another Universe · laboratorio de adquisición territorial 02
+
+Prueba de concepto autorizada de transporte segmentado. NO es una trayectoria K5B reconocida por Síntesis: esta etapa aísla adquisición, persistencia y representación. Integración de la API Kipu real, identidad de corte, hash y continuidad append-only quedan pendientes. No se modifica el núcleo ni otros proyectos.
+
+- `index.html`: lector, Canvas 2D, tres proyecciones del mismo territorio (cenital, isométrica, perspectiva de geometría simple, no WebGL), sin dependencia externa. Código propio inspirado en Open City, Palmshade Heat, LOWGE y Neon Mayhem; no se copió código.
+- `trayectoria/topologia.json`: contrato de lectura, límites de 11×11 sectores, esquema posicional y patrón de referencia. No contiene el territorio completo.
+- `trayectoria/sectores/x_y.json`: un descriptor por región; cinco enteros: coordenadas, semilla uint32, distrito 0–3, densidad 1–4.
+- `generar.mjs`: generador reproducible ejecutable con Node.js; se usa al constituir esta edición, no durante lectura.
+- El lector adquiere topología y hasta nueve regiones cercanas; no solicita el resto. Los descriptores persistidos se releen de IndexedDB antes de generar los vectores. Los vectores se liberan al salir de la ventana. La caché persistente crece al recorrer; no se ha implementado cuota ni política LRU de disco. El modo solo caché bloquea nuevas solicitudes de sectores, no garantiza recarga offline del HTML.
+- Edición au-1 inmutable por convención; no sobrescribir descriptores; futura continuidad requiere una nueva versión/referencias verificadas. No hay autenticación ni escrituras del jugador. No hay colisiones ni simulación de tráfico en esta prueba.
+- Medidas: bytes de cuerpos adquiridos, Resource Timing (transferSize incluye cabeceras; puede ser cero por caché/restricciones), recuentos, bytes exactos de Uint16Array activos, heap aproximado no estándar si existe, FPS y tiempo CPU de dibujo. No es medición de RAM total/GPU. El benchmark repite cuatro posiciones por vista y comparte caché.
+- Pruebas reproducibles: abrir desde HTTPS, comprobar nueve peticiones iniciales en caché fría; avanzar un sector y comprobar tres nuevos registros y liberación de tres; volver y comprobar lecturas locales; activar solo caché y avanzar a una región inédita, comprobar faltantes sin nuevas peticiones; probar las tres vistas. Resultados reales de navegador pendientes hasta ejecutar la página.
