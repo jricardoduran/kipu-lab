@@ -97,11 +97,11 @@ def main():
    if u['confidence']<.75:assoc={'status':'unlocated','reason':'low visual confidence'}
    units.append({'id':photo['imageId']+':'+str(i),'visual':u,'association':assoc,'height':heights.get(assoc.get('buildingId'))})
   scenes.append({'id':photo['imageId'],'photo':photo,'view':cam,'units':units,'summary':result['scene']['summary'],'sidewalk':result['scene']['sidewalk'],'model':MODEL,'seconds':result['seconds'],'usage':result['usage']})
-  # Publish an immutable revision and lightweight mutable head for this block only.
-  rev=hashval([VERSION,BASECAT['base'],state['revision'],scenes])
-  doc={'schema':'au.street-scene.projection/1','sector':SECTOR,'base':BASECAT['base'],'revision':rev,'satelliteRevision':state['revision'],'scenes':scenes,'note':'Experimental associations, unknown camera intrinsics; no production promotion. Photos 2022, height evidence 2023. Unlocated units retained in scene only.'}
-  atomic(OUT/'escenas-v1'/'proyecciones'/SECTOR/(rev+'.json'),doc,True)
-  atomic(OUT/'escenas-v1'/'sectores'/(SECTOR+'.json'),{'schema':'au.street-scene.head/1','sector':SECTOR,'revision':rev,'scenes':len(scenes),'units':sum(len(s['units']) for s in scenes),'candidates':sum(u['association']['status']=='candidate' for s in scenes for u in s['units'])})
-  checkpoint(args.git_checkpoint);print('Scene',photo['n'],len(units),'units',sum(u['association']['status']=='candidate' for u in units),'candidates',flush=True)
  if not scenes:raise SystemExit('No scene obtained')
+ # Publish an immutable revision and lightweight mutable head for this block only.
+ rev=hashval([VERSION,BASECAT['base'],state['revision'],scenes])
+ doc={'schema':'au.street-scene.projection/1','sector':SECTOR,'base':BASECAT['base'],'revision':rev,'satelliteRevision':state['revision'],'scenes':scenes,'note':'Experimental associations, unknown camera intrinsics; no production promotion. Photos 2022, height evidence 2023. Unlocated units retained in scene only.'}
+ atomic(OUT/'escenas-v1'/'proyecciones'/SECTOR/(rev+'.json'),doc,True)
+ atomic(OUT/'escenas-v1'/'sectores'/(SECTOR+'.json'),{'schema':'au.street-scene.head/1','sector':SECTOR,'revision':rev,'scenes':len(scenes),'units':sum(len(s['units']) for s in scenes),'candidates':sum(u['association']['status']=='candidate' for s in scenes for u in s['units'])})
+ checkpoint(args.git_checkpoint);print('Block',SECTOR,len(scenes),'scenes',flush=True)
 if __name__=='__main__':main()
