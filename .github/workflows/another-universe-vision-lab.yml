@@ -1,0 +1,42 @@
+name: Another Universe - laboratorio visual gratuito
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-vision-lab.yml']
+permissions:
+  contents: write
+concurrency:
+  group: au-vision-lab
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.51.3 pillow==11.3.0 accelerate==1.6.0
+      - name: Three real photos, open weights, CPU only
+        run: python another-universe-bucaramanga/laboratorio-fachadas/comparar.py --model smol
+      - name: Publish benchmark only
+        if: always()
+        run: |
+          f=another-universe-bucaramanga/laboratorio-fachadas/resultado-smol.json
+          if [[ -f "$f" ]]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "$f"
+            if ! git diff --cached --quiet; then
+              git commit -m "SmolVLM CPU benchmark, real photos"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
