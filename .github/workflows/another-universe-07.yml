@@ -1,0 +1,45 @@
+name: Another Universe 07 - WebGL validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-07.yml']
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked renderer and browser test
+        run: |
+          npm install --no-save --no-package-lock three@0.170.0 playwright@1.51.1
+          mkdir -p another-universe-bucaramanga/vendor
+          cp node_modules/three/build/three.module.min.js another-universe-bucaramanga/vendor/
+          if test -f node_modules/three/build/three.core.min.js; then cp node_modules/three/build/three.core.min.js another-universe-bucaramanga/vendor/; fi
+          cp node_modules/three/LICENSE another-universe-bucaramanga/vendor/THREE-LICENSE.txt
+          npx playwright install --with-deps chromium
+      - name: Validate actual game in Chromium
+        run: |
+          python3 -m http.server 8765 >/tmp/au07-http.log 2>&1 &
+          node another-universe-bucaramanga/test-visual07.mjs
+      - name: Publish local renderer dependency
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add another-universe-bucaramanga/vendor
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Vendor Three.js r170 under MIT license'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-world-07-browser-screens
+          path: /tmp/au07-screens
