@@ -1,0 +1,1 @@
+{"at":"2026-12-09T06:46:52.781563+00:00","base":"bga-osm-04b-20261209033509","id":"fdc4b2c7cc53ca899274e4e2b59320342472296f57eb381ec617286b4a20cfad","payload":{"error":"RuntimeError"},"schema":"au.generator.event/1","sector":"8_5","stage":"teusaca-scene","status":"error","task":"3ab283ae83eb7b096fdcaade1625042bdbfdc87f559d8467a8998f456d2c677e"}
