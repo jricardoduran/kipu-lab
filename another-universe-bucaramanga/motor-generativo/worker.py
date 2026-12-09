@@ -43,13 +43,14 @@ def stage(sector,name,inputs,fn,ck):
  if prior:return prior['payload'],False
  last=next((r for r in reversed(rs) if r['task']==key and r['status']=='error'),None)
  if last and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(last['at'])).total_seconds()<300:return None,False
- try:payload=fn();append(sector,key,name,'done',payload);checkpoint(ck);return payload,True
+ try:payload=fn()
  except Exception as e:
   # Never log credential-bearing URLs, HTTP response bodies or arbitrary exceptions.
   msg=type(e).__name__
   if isinstance(e,RuntimeError) and str(e).startswith(('Mapillary HTTP ','Vision HTTP ','Mapillary thumbnail unavailable','MAPILLARY_TOKEN required','OPENAI_API_KEY required')):msg=str(e)[:100]
   if isinstance(e,ValueError) and str(e).startswith('Band labels not verified:'):msg=str(e)[:160]
   append(sector,key,name,'error',{'error':msg});checkpoint(ck);print(sector,name,msg,flush=True);return None,True
+ append(sector,key,name,'done',payload);checkpoint(ck);return payload,True
 def satellite(sector,bs):
  out,diag=read_sector(sector,bs)
  ev=[]
@@ -91,10 +92,27 @@ def materialize(sector,ck):
  report={'sector':sector,'buildings':len(set(b['id'] for b in bs)),'heightBuildings':len(set(r['buildingId'] for r in res['resolved'] if r['field']=='height')),'facadeBuildings':len(set(r['buildingId'] for r in res['resolved'] if r['faceId'])),'facades':len(set((r['buildingId'],r['faceId']) for r in res['resolved'] if r['faceId'])),'evidence':len(events),'rejected':len(res['rejected']),'conflicts':sum(len(r['conflicts']) for r in res['resolved']),'google':'queried' if g else 'pending','mapillary':'queried' if plans else 'pending','photosFound':p.get('images',0),'coverageComplete':p.get('complete',False),'facadesPlanned':len(expected),'facadesAnalyzed':sum(k in done for k in expected),'facadesPending':sum(k not in done for k in expected),'errors':sum(r['status']=='error' for r in rs),'revision':digest,'runtimeBytes':len(canonical(doc).encode()),'historyEvents':len(rs)}
  atomic(OUT/'estado'/(sector+'.json'),report);checkpoint(ck);return report
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--sectors',nargs='+',default=['2_2']);ap.add_argument('--max-vision',type=int,default=0);ap.add_argument('--survey',default='initial');ap.add_argument('--git-checkpoint',action='store_true');ap.add_argument('--status-only',action='store_true');a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--sectors',nargs='+',default=None);ap.add_argument('--next',type=int,default=0);ap.add_argument('--max-vision',type=int,default=0);ap.add_argument('--survey',default='initial');ap.add_argument('--git-checkpoint',action='store_true');ap.add_argument('--status-only',action='store_true');a=ap.parse_args()
  if not 0<=a.max_vision<=100:raise ValueError('max-vision 0..100')
  remaining=a.max_vision
- for sector in dict.fromkeys(a.sectors):
+ if not 0<=a.next<=25:raise ValueError('next 0..25')
+ selected=a.sectors or ['2_2']
+ if a.next:
+  if a.sectors:raise ValueError('Use either --next or --sectors')
+  selected=[]
+  def priority(k):
+   x,y=map(int,k.split('_'));return ((x-2)**2+(y-2)**2,y,x)
+  for k in sorted(BASECAT['sectors'],key=priority):
+   rs=records(k);bh=hashval(buildings(k))
+   g=successful(rs,taskkey(k,'google',[bh,2023,'google25d-v1']))
+   m=successful(rs,taskkey(k,'mapillary-plan',[bh,a.survey,'center-ray-v1']))
+   missing=not g or bool(os.environ.get('MAPILLARY_TOKEN') and not m)
+   if m and os.environ.get('MAPILLARY_TOKEN') and os.environ.get('OPENAI_API_KEY') and remaining:
+    missing=missing or any(not successful(rs,taskkey(k,'vision',[c['face']['buildingId'],c['face']['faceId'],c['image']['id'],os.environ.get('VISION_MODEL','gpt-4o-mini'),'prompt-v1'])) for c in m['payload']['candidates'])
+   if missing:selected.append(k)
+   if len(selected)>=a.next:break
+  if not selected:print('No pending executable tasks in catalog; coverage gaps are not marked observed.',flush=True)
+ for sector in dict.fromkeys(selected):
   if sector not in BASECAT['sectors']:raise ValueError('Sector not yet constituted: '+sector)
   bs=buildings(sector);basehash=hashval(bs)
   if not a.status_only:
