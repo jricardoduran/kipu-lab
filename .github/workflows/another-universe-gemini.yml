@@ -1,0 +1,31 @@
+name: Another Universe - Gemini facade pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/another-universe-gemini.yml']
+permissions:
+  contents: write
+concurrency:
+  group: au-generator-single-writer
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r another-universe-bucaramanga/motor-generativo/requirements.txt
+      - name: Three photos maximum, no retries in same run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python another-universe-bucaramanga/motor-generativo/gemini_pilot.py
