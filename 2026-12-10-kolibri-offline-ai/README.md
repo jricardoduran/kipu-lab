@@ -25,4 +25,4 @@ Start with [Kipu: conceptual and mathematical foundations](conceptual-foundation
 ## Next validation
 Real multi-GB HTTP/GCS upload and interrupted resume, native ZIM adapter and Kolibri identity mapping, real Kiwix catalog and ricecooker dry run / Studio upload, real pinned embedding model and hardware benchmarks; integration only by agreement with maintainers. The existing issues' acceptance criteria remain authoritative. No private data or credentials are included.
 
-AI assistance: ChatGPT prepared the code and ran the isolated fixture tests from the public runtime; Ricardo Durán should personally review the experiments and limitations before presenting them as his contribution. No personal financial information is published.
+The experiments use the public Kipu runtime. The reported fixture checks are preliminary; independent reproduction and browser validation remain pending.

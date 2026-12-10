@@ -3,7 +3,7 @@
 
 [Research space](vivo.html) · [Experiments and limits](README.md) · [Architecture explainer](../explicador-arquitectura/index.html) · [Public research papers](https://github.com/jricardoduran/kobalt-research) · [Kolibri's motivating discussion](https://github.com/learningequality/kolibri-ecosystem/issues/51)
 
-This document is an interpretive synthesis of Kipu's research, not a specification of every released runtime. It distinguishes definitions, deductions conditional on assumptions, reported experiments, and open hypotheses. It is not a claim of endorsement by Learning Equality. Prepared with AI assistance; Ricardo Durán's review is pending.
+This document is an interpretive synthesis of Kipu's research, not a specification of every released runtime. It distinguishes definitions, deductions conditional on assumptions, reported experiments, and open hypotheses. It is not a claim of endorsement by Learning Equality. The synthesis remains open to review and independent verification.
 
 ## 0. How to read this document
 
