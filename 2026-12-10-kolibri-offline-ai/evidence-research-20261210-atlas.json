@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-10",
+  "sourceCommit": "6a001e8eb4efc138294a622851be703cdaba76a2",
+  "runtime": "Kipu Síntesis 1.0.0",
+  "oldHead": {
+    "count": 3,
+    "size": 6539,
+    "cutHash": "e3f8cf67315d9bc93e3a416270ea693c84ddb1d612678d53edfa20291d024a12"
+  },
+  "newHead": {
+    "count": 4,
+    "size": 9002,
+    "cutHash": "e57f4f7b2d6f468ae0d66d90c4dd367c522078a620e79e8875a069b2f6d18a63"
+  },
+  "previousRows": 14,
+  "currentRows": 20,
+  "prefixPreserved": true,
+  "sha256": "f8cd70065dbad103cb2bda2baffcac7e56d1ddf601200b895da87d2b232581e6",
+  "checks": [
+    "SHA-256 known vectors",
+    "restore original bytes",
+    "native API assignment",
+    "exact old prefix preserved",
+    "restore new bytes",
+    "previous cut rows unchanged",
+    "all new publications present"
+  ],
+  "limits": "Isolated ECMAScript host with UTF-8, clone and SHA-256 adapters; not native browser or deployed Pages validation."
+}

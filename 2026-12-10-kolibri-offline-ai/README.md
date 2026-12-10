@@ -17,6 +17,10 @@ Issue [#15338](https://github.com/learningequality/kolibri/issues/15338) is a re
 
 Start with [Kipu: conceptual and mathematical foundations](conceptual-foundations.md) for definitions, identity, representation, trajectories, authority, conditions for derived properties, educational implications, evidence and an independent review checklist for people and AI systems. This is a synthesis under review, not new experimental evidence.
 
+## Practical atlas of examples
+
+[Explore the atlas](example-atlas.html) · [Text guide](example-atlas.md) · [Continuity evidence](evidence-research-20261210-atlas.json). A curated map of public demonstrations, specifications, source code, experiment results and limitations, organized by question.
+
 ## Recent research directions
 
 [Seven recent directions of inquiry](research-directions.md) relates identity, interrogative acquisition, sparse knowledge, capabilities, admission, recursive composition and cooperation to educational questions. The living page discovers these publications from its research trajectory. [Continuity evidence](evidence-research-20261210-directions.json).
