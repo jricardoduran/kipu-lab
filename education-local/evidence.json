@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "runtimeCommit": "ae624926beaa8e9f1ab6a65500fbb6bc9ac856cd",
+  "modules": [
+    {
+      "path": "01-sintesis-recursiva/original/k2p.js",
+      "sha": "6953f83546f5ee39b0083a5d834ac194f4c1b731"
+    },
+    {
+      "path": "01-sintesis-recursiva/original/k4b.js",
+      "sha": "0685492ec4e412a891d17ee08f152e8ec119ffd6"
+    },
+    {
+      "path": "01-sintesis-recursiva/original/k5b.js",
+      "sha": "f9dc94608df7006477ee1dd9d7ef8bb9bdf7a55c"
+    },
+    {
+      "path": "01-sintesis-recursiva/almacen.js",
+      "sha": "1615b1ed45e2d10162695bd32abaef347c72bf4b"
+    },
+    {
+      "path": "01-sintesis-recursiva/nucleo.js",
+      "sha": "36a14148492b283880975a57fa58f2bfa0d03eb0"
+    },
+    {
+      "path": "01-sintesis-recursiva/ambiente.js",
+      "sha": "995002eafd3fdb2a57f48a34b93b19c92f41e225"
+    },
+    {
+      "path": "01-sintesis-recursiva/recursivo.js",
+      "sha": "ac3cb8286be7c1889b8d1af603f8d9d4d1b23b1d"
+    }
+  ],
+  "environment": "Isolated ECMAScript runtime; SHA-256 adapter checked against the abc test vector; in-memory Kipu store. No browser IndexedDB or service worker tests.",
+  "checks": [
+    "Native recursive topology: 4 trajectories",
+    "Idempotent initialization",
+    "One append for note revision",
+    "Exact byte prefix preserved",
+    "Historic cut reconstructs earlier content",
+    "Entity identity survives revision",
+    "Genesis cut contains no notes",
+    "Restore from native K5B bytes",
+    "Unknown local profile rejected; history unchanged",
+    "Corrupted final byte rejected"
+  ],
+  "initial": {
+    "count": 4,
+    "size": 1191,
+    "cutHash": "e2d151cbe0da45e532056e5c864dfbff3ac5263c5b91a548edb309e3f92fbdd7"
+  },
+  "final": {
+    "count": 5,
+    "size": 1630,
+    "cutHash": "50699a73e76b4e846f2e0fc2c52a4ca4ce6edc377a37f75da339bd5e61b57e1a"
+  },
+  "deltaBytes": 439
+}
