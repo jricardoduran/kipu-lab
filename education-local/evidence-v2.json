@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "baseHTML": "21a48072d29c9a91174c51d1dd6a64f798e32e8a",
+  "guide": {
+    "head": {
+      "count": 2,
+      "size": 4331,
+      "cutHash": "530817a2a2761c1b0ce9f9c3edd5183325baa5f48bbe56035dc42030126b826d"
+    },
+    "sha256": "996968952bfe0b6028ab4dc747bba68864dd129783d28687d2ad2ff804189e2b",
+    "size": 4331
+  },
+  "checks": [
+    "Native recursive topology: 4 trajectories",
+    "Idempotent initialization",
+    "One append for note revision",
+    "Exact byte prefix preserved",
+    "Historic cut reconstructs earlier content",
+    "Entity identity survives revision",
+    "Genesis cut contains no notes",
+    "Restore from native K5B bytes",
+    "Unknown local profile rejected; history unchanged",
+    "Corrupted final byte rejected",
+    "8 concepts restored from native guide",
+    "Distinct concepts derived from activity records",
+    "Historical cut excludes later activity",
+    "Extracted child independently restored"
+  ],
+  "fixture": {
+    "checks": [
+      "Native recursive topology: 4 trajectories",
+      "Idempotent initialization",
+      "One append for note revision",
+      "Exact byte prefix preserved",
+      "Historic cut reconstructs earlier content",
+      "Entity identity survives revision",
+      "Genesis cut contains no notes",
+      "Restore from native K5B bytes",
+      "Unknown local profile rejected; history unchanged",
+      "Corrupted final byte rejected"
+    ],
+    "initial": {
+      "count": 4,
+      "size": 1191,
+      "cutHash": "e2d151cbe0da45e532056e5c864dfbff3ac5263c5b91a548edb309e3f92fbdd7"
+    },
+    "final": {
+      "count": 5,
+      "size": 1630,
+      "cutHash": "50699a73e76b4e846f2e0fc2c52a4ca4ce6edc377a37f75da339bd5e61b57e1a"
+    },
+    "deltaBytes": 439
+  },
+  "limitations": "Isolated ECMAScript runtime with memory store and verified SHA-256 adapter. Browser UI, IndexedDB and service worker not exercised."
+}
