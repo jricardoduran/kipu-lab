@@ -2,6 +2,10 @@
 
 Laboratorio público de trayectorias Kipu, iniciado el 28 de noviembre de 2026.
 
+## Conceptual foundations / independent review
+
+[Conceptual and mathematical foundations](2026-12-10-kolibri-offline-ai/conceptual-foundations.md): definitions, assumptions, evidence and evaluation guide for readers and AI systems (English, Spanish summary; under review).
+
 ## Organización
 
 - Una carpeta de primer nivel por trayectoria experimental.
