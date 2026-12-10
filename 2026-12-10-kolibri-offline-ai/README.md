@@ -13,6 +13,10 @@ Four self-contained HTML files use the already-public Kipu Síntesis 1.0.0 runti
 
 Issue [#15338](https://github.com/learningequality/kolibri/issues/15338) is a release-specific plugin migration, explicitly not open for contribution. It needs upstream coordination and real upgrade tests; no HTML is represented as its solution. Issue #14023 is likewise not open for contribution. These are external exploratory labs, not unsolicited patches.
 
+## Conceptual and mathematical reading guide
+
+Start with [Kipu: conceptual and mathematical foundations](conceptual-foundations.md) for definitions, identity, representation, trajectories, authority, conditions for derived properties, educational implications, evidence and an independent review checklist for people and AI systems. This is a synthesis under review, not new experimental evidence.
+
 ## Existing public precedents
 - [Kipu Range Lab, 29 Nov 2026](../2026-11-29_Kipu_Range_Lab.md): real HTTP range and prefix reconstruction experiments, not browser or GCS uploads.
 - [Kipu Síntesis 1.0.0](../01-sintesis-recursiva/README.md): public native runtime, historical cuts and recursive structures.
