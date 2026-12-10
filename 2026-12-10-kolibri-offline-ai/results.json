@@ -1,0 +1,323 @@
+{
+  "date": "2026-12-10",
+  "runtime": [
+    {
+      "path": "01-sintesis-recursiva/original/k2p.js",
+      "blob": "6953f83546f5ee39b0083a5d834ac194f4c1b731"
+    },
+    {
+      "path": "01-sintesis-recursiva/original/k4b.js",
+      "blob": "0685492ec4e412a891d17ee08f152e8ec119ffd6"
+    },
+    {
+      "path": "01-sintesis-recursiva/original/k5b.js",
+      "blob": "f9dc94608df7006477ee1dd9d7ef8bb9bdf7a55c"
+    },
+    {
+      "path": "01-sintesis-recursiva/almacen.js",
+      "blob": "1615b1ed45e2d10162695bd32abaef347c72bf4b"
+    },
+    {
+      "path": "01-sintesis-recursiva/nucleo.js",
+      "blob": "36a14148492b283880975a57fa58f2bfa0d03eb0"
+    },
+    {
+      "path": "01-sintesis-recursiva/ambiente.js",
+      "blob": "995002eafd3fdb2a57f48a34b93b19c92f41e225"
+    },
+    {
+      "path": "01-sintesis-recursiva/recursivo.js",
+      "blob": "ac3cb8286be7c1889b8d1af603f8d9d4d1b23b1d"
+    }
+  ],
+  "host": "Isolated JavaScript; UTF-8, structuredClone and SHA-256 adapters; SHA-256 abc checked; browser not independently run.",
+  "results": {
+    "01-transfer": {
+      "checks": [
+        "Interrupted acquisition retains two verified chunks",
+        "Resume requests only missing chunks",
+        "Previous Kipu trajectory is an exact prefix",
+        "One changed chunk transferred, three reused",
+        "Old manifest recoverable by its cut",
+        "Current manifest restored by real Kipu API",
+        "Corrupt source rejected",
+        "Valid mirror can replace failed source",
+        "Offset arithmetic beyond signed 32-bit"
+      ],
+      "metrics": {
+        "Initial verified bytes": 131072,
+        "Normal update bytes": 32768,
+        "Full replacement bytes": 131072,
+        "Update savings": "75% (fixture payload only)",
+        "Kipu manifest bytes, before": 407,
+        "Kipu manifest bytes, after": 558,
+        "Large virtual offset": 3221225472,
+        "Transport attempts incl. corrupt retry": 7
+      },
+      "details": {
+        "first": {
+          "count": 1,
+          "size": 407,
+          "cutHash": "3db06c9503cba3ea1f8cfd5a796e75533f59cfc798e5281ae0a53d9ed6cc7d17"
+        },
+        "second": {
+          "count": 2,
+          "size": 558,
+          "cutHash": "aae5fe47ac241d20e2b0c788e2461549ebddfdfea1b74ce2346595eedb3bb51d"
+        },
+        "manifest": [
+          {
+            "entidad": "0",
+            "posicion": 0,
+            "digest": "5929a1ac89032765a74afb79f39ab0d5c8ebdf0034d6603ca23dbe70cccc63b9",
+            "bytes": 32768
+          },
+          {
+            "entidad": "1",
+            "posicion": 1,
+            "digest": "49b618f9e051fc16ccf9f3725d909e02f0a79e48858ed61278f80417a3511749",
+            "bytes": 32768
+          },
+          {
+            "entidad": "2",
+            "posicion": 2,
+            "digest": "ff196bc2ab4fa0bf3798f998267afb0b3f60895d694e6c5db3c2ec026a348996",
+            "bytes": 32768
+          },
+          {
+            "entidad": "3",
+            "posicion": 3,
+            "digest": "bb9b157bc6ceb30d981259e6c524640ef0360f9b0df9402bd39c4b5e485c0d64",
+            "bytes": 32768
+          }
+        ]
+      }
+    },
+    "02-virtual-pages": {
+      "checks": [
+        "Equal content, distinct occurrence",
+        "Exact deep link resolves the second occurrence",
+        "One archive row only",
+        "Only touched pages receive activity rows",
+        "Independent per-page progress",
+        "Prior progress recoverable by cut",
+        "Initial archive cut remains intact",
+        "Standalone page preserves occurrence identity"
+      ],
+      "metrics": {
+        "Archive entries": 4,
+        "Archive rows": 1,
+        "Activity rows": 2,
+        "Untouched page rows": 0,
+        "Kipu bytes": 512
+      },
+      "details": {
+        "archive": "d39b134ad8ff1672b172e2128653d80874a121271e36dd592322e8d17d25e568",
+        "deepLink": "d39b134ad8ff1672b172e2128653d80874a121271e36dd592322e8d17d25e568:1",
+        "activity": [
+          {
+            "entidad": "d39b134ad8ff1672b172e2128653d80874a121271e36dd592322e8d17d25e568:0",
+            "posicion": 0,
+            "bookmark": true,
+            "progress": 90
+          },
+          {
+            "entidad": "d39b134ad8ff1672b172e2128653d80874a121271e36dd592322e8d17d25e568:1",
+            "posicion": 1,
+            "progress": 70
+          }
+        ],
+        "materialized": [
+          {
+            "entidad": "0",
+            "posicion": 0,
+            "occurrence": "d39b134ad8ff1672b172e2128653d80874a121271e36dd592322e8d17d25e568:1",
+            "path": "A/two",
+            "text": "Same text",
+            "progress": 70
+          }
+        ]
+      }
+    },
+    "03-language-channels": {
+      "checks": [
+        "Three language channels derived",
+        "Smallest permitted image-bearing flavour selected",
+        "Existing project excluded",
+        "Unmapped language reported",
+        "New language does not alter existing English channel",
+        "Historical view preserved"
+      ],
+      "metrics": {
+        "Source facts": 8,
+        "Language channels": 4,
+        "Kipu metadata bytes": 688,
+        "Archive bytes copied": 0
+      },
+      "details": {
+        "fixture": {
+          "channels": {
+            "en": {
+              "wikipedia": {
+                "id": "en1",
+                "bytes": 400,
+                "upstream": "fixture:en1",
+                "kind": "zim"
+              }
+            },
+            "es": {
+              "wiktionary": {
+                "id": "es1",
+                "bytes": 500,
+                "upstream": "fixture:es1",
+                "kind": "zim"
+              }
+            },
+            "fr": {
+              "wikipedia": {
+                "id": "fr1",
+                "bytes": 400,
+                "upstream": "fixture:fr1",
+                "kind": "zim"
+              }
+            },
+            "pt": {
+              "wikipedia": {
+                "id": "pt1",
+                "bytes": 350,
+                "upstream": "fixture:pt1",
+                "kind": "zim"
+              }
+            }
+          },
+          "skipped": [
+            {
+              "id": "en2",
+              "reason": "size outside policy"
+            },
+            {
+              "id": "en3",
+              "reason": "no images"
+            },
+            {
+              "id": "dup",
+              "reason": "already represented"
+            },
+            {
+              "id": "unknown",
+              "reason": "unmapped language"
+            }
+          ]
+        },
+        "custom": null,
+        "exampleInput": [
+          {
+            "id": "en1",
+            "project": "wikipedia",
+            "lang": "eng",
+            "images": true,
+            "bytes": 400,
+            "upstream": "fixture:en1"
+          },
+          {
+            "id": "en2",
+            "project": "wikipedia",
+            "lang": "eng",
+            "images": true,
+            "bytes": 900,
+            "upstream": "fixture:en2"
+          },
+          {
+            "id": "fr1",
+            "project": "wikipedia",
+            "lang": "fra",
+            "images": true,
+            "bytes": 400,
+            "upstream": "fixture:fr1"
+          },
+          {
+            "id": "es1",
+            "project": "wiktionary",
+            "lang": "spa",
+            "images": true,
+            "bytes": 500,
+            "upstream": "fixture:es1"
+          },
+          {
+            "id": "en3",
+            "project": "wikipedia",
+            "lang": "eng",
+            "images": false,
+            "bytes": 50,
+            "upstream": "fixture:en3"
+          },
+          {
+            "id": "dup",
+            "project": "ted",
+            "lang": "eng",
+            "images": true,
+            "bytes": 100,
+            "upstream": "fixture:dup"
+          },
+          {
+            "id": "unknown",
+            "project": "wikipedia",
+            "lang": "zzz",
+            "images": true,
+            "bytes": 200,
+            "upstream": "fixture:unknown"
+          }
+        ]
+      }
+    },
+    "04-discovery": {
+      "checks": [
+        "Accent-insensitive keyword search",
+        "Arbitrary local subset and incompatible model exclusion",
+        "Exact cosine retrieval on supplied vectors",
+        "Only changed vector reindexed; untouched entry reused",
+        "Exact historical resources recoverable",
+        "Keyword fallback remains available with no vector query"
+      ],
+      "metrics": {
+        "Catalog resources": 4,
+        "Local subset": 3,
+        "Compatible vectors": 2,
+        "Reindexed entries": 1,
+        "Model inference calls": 0,
+        "Kipu bytes": 520
+      },
+      "details": {
+        "keywordQuery": "portugues",
+        "keyword": [
+          {
+            "id": "a",
+            "title": "Português",
+            "score": 1
+          }
+        ],
+        "syntheticVectorQuery": [
+          0,
+          0,
+          1
+        ],
+        "semantic": [
+          {
+            "id": "c",
+            "title": "Small business",
+            "score": 1
+          },
+          {
+            "id": "a",
+            "title": "Português",
+            "score": 0
+          }
+        ],
+        "changed": [
+          "a"
+        ],
+        "excludedModel": "fixture-v2"
+      }
+    }
+  }
+}
