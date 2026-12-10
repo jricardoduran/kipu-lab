@@ -1,0 +1,10 @@
+# Kipu × Kolibri: continuidad de investigación
+
+10 de diciembre de 2026. [Página viva](vivo.html). Investigación independiente, no oficial de Learning Equality.
+
+El iniciador no enumera publicaciones. Restaura topologia.k5b con Kipu Síntesis 1.0.0, consulta Topologia y resuelve sus referencias FOLLOW a research.k5b y experiments.k5b. Cada hija contiene Publicacion. FOLLOW aquí es una política de ruta relativa del adaptador, no el opcode de Kernel 10. El lector adquiere archivos completos, comprueba prefijos respecto de las copias reconocidas en memoria, no usa Range ni persistencia entre recargas. Los cortes hijos no están fijados por el corte raíz. Los HTML existentes no se modifican. Los botones de verificación SHA-256 permiten descargar una copia exacta; el enlace ordinario no verifica previamente.
+
+## Extensión
+Cargar los siete módulos públicos de ../01-sintesis-recursiva en orden. Restaurar el binario mediante Nucleo.restaurar(store, bytes, Ambiente.usar(Nucleo)), conectar Recursivo.conectar(Nucleo, Ambiente, store), consultar filas con root.api.preguntar({op:'filas',tabla:'Publicacion'}). Usar root.api.asignar(lista, origenEstable) con entidades no ocupadas, dimensiones titulo, tipo, fecha, concepto, alcance, referencia y sha256 opcional. Omitir las dimensiones ausentes. Exportar root.exportar(), verificar prefijo, restaurar y consultar ambos cortes antes de publicar los nuevos materiales en un commit coherente. No regenerar la historia. Añadir una trayectoria independiente extendiendo Topologia (titulo, modo FOLLOW, referencia relativa dentro del ámbito).
+
+Pruebas de constitución/restauración en host JS aislado con adaptadores UTF-8, clone y SHA-256; ver evidencia-continuidad.json. Sintaxis JS del iniciador comprobada, no ejecución en navegador ni despliegue Pages verificados. Laboratorios previos: results.json. Sin información personal, financiera ni credenciales. Runtime público sin modificar. Licencia formal de materiales reutilizados pendiente de confirmación. AI: ChatGPT preparó realización y pruebas; revisión personal de Ricardo pendiente.

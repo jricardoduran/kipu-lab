@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "runtime": "Kipu Síntesis 1.0.0 already bundled in 01-transfer.html, blob b8df442d7c1d1dccf67d5cfd6b87d4c8e7aa13b9",
+  "trajectories": [
+    {
+      "path": "topologia.k5b",
+      "rows": 2,
+      "head": {
+        "count": 2,
+        "size": 335,
+        "cutHash": "0d660db84b8a9142963c2af9afd61f95cac89411b90124f344ed7bb1729353d9"
+      },
+      "first": {
+        "count": 1,
+        "size": 188,
+        "cutHash": "15bb84c1a78d8bbe8493f9ad2d29bf68d34220bd38febcfd6f03994d41dd02cd"
+      },
+      "sha256": "4f711af267829d9adf607dd9146d68295c79a59c07c5cee93bf391bfe7e83a23"
+    },
+    {
+      "path": "research.k5b",
+      "rows": 6,
+      "head": {
+        "count": 2,
+        "size": 2804,
+        "cutHash": "54af802288c31a9ab4860748ac50e76b9e8a81fcd9f61c973f4a6f04aa1529e3"
+      },
+      "first": {
+        "count": 1,
+        "size": 1346,
+        "cutHash": "770587e381e5173dd6416856643ffe64e0513bd94896a8548dad2eb137ee476e"
+      },
+      "sha256": "9d2d1cc0c6485f6128651dd57bd9af93060acbf9f5ae09b65eebcce2374c99f6"
+    },
+    {
+      "path": "experiments.k5b",
+      "rows": 4,
+      "head": {
+        "count": 2,
+        "size": 1776,
+        "cutHash": "f143db734e6563c2acd3bfaca4e69edb68ec6f1f2766f47e470758432bf8ca79"
+      },
+      "first": {
+        "count": 1,
+        "size": 927,
+        "cutHash": "a8a0911dd9378ede746fac798edd56740eec3213932642736186c02363d30552"
+      },
+      "sha256": "b2a02f24f88b90c470432fbf1be8860997d87d54ee66a6fc1b39086d3167533d"
+    }
+  ],
+  "checks": [
+    "SHA-256 abc and empty vectors",
+    "native API assigning",
+    "prefix unchanged",
+    "restore and compare all fields",
+    "historical row counts and cut hashes",
+    "initializer JS parses"
+  ],
+  "limits": "Isolated JS host; no browser or Pages verification."
+}
