@@ -17,6 +17,10 @@ Issue [#15338](https://github.com/learningequality/kolibri/issues/15338) is a re
 
 Start with [Kipu: conceptual and mathematical foundations](conceptual-foundations.md) for definitions, identity, representation, trajectories, authority, conditions for derived properties, educational implications, evidence and an independent review checklist for people and AI systems. This is a synthesis under review, not new experimental evidence.
 
+## Recent research directions
+
+[Seven recent directions of inquiry](research-directions.md) relates identity, interrogative acquisition, sparse knowledge, capabilities, admission, recursive composition and cooperation to educational questions. The living page discovers these publications from its research trajectory. [Continuity evidence](evidence-research-20261210-directions.json).
+
 ## Existing public precedents
 - [Kipu Range Lab, 29 Nov 2026](../2026-11-29_Kipu_Range_Lab.md): real HTTP range and prefix reconstruction experiments, not browser or GCS uploads.
 - [Kipu Síntesis 1.0.0](../01-sintesis-recursiva/README.md): public native runtime, historical cuts and recursive structures.
