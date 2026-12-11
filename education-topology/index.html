@@ -684,7 +684,7 @@ const TopologiaPosicional=(()=>{
 "use strict";
 // Único cargador de Education. Cache-first: la visita normal no consulta GitHub.
 const SOURCE="https://raw.githubusercontent.com/jricardoduran/kipu-lab/main/education-topology/";
-const STORE="edu-topology-cache-v3", KEY="current", MIN_SUPPORTED_CUT=4;
+const STORE="edu-topology-cache-v3", KEY="current", MIN_SUPPORTED_CUT=5;
 const $=id=>document.getElementById(id);
 const encoder=new TextEncoder();
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
