@@ -19,7 +19,8 @@ education-topology/
 ├── topologia.k5b.b64     # continuidad binaria nativa, en base64 para transporte
 └── materiales/
     ├── b1850c2c99a7b73a7d8036a53a37a165295586160801748ccdc55279e518f7ae
-    └── 6337a9ce97d948f8326418045d581415f618633d07b1533af70107ec2a5c19b4
+    ├── 6337a9ce97d948f8326418045d581415f618633d07b1533af70107ec2a5c19b4
+    └── a0ece31a6c68fd308c12bb34fe5063b2e7d3bac323305ece98325761f6cd9bd5
 ```
 
 La raíz `Raiz/entrada/r` contiene una pregunta posicional dirigida a `Realizacion/education/r`. Esta última devuelve un descriptor `{"emit":"<SHA-256>"}`, y el cargador adquiere `materiales/<SHA-256>`, lo verifica y lo presenta. El cargador no ejecuta material si el hash no coincide.
@@ -51,8 +52,9 @@ La raíz `Raiz/entrada/r` contiene una pregunta posicional dirigida a `Realizaci
 | --- | ---: | ---: | --- |
 | v2, antes | 1 | 224 B | `2b8646cc47dc61d81206d2fe53fc084d7df052763dcc71a835469ee3cbc661b5` |
 | v3, después | 2 | 411 B | `815755406fc8b28f82bbeb383bada0956fe06f64f824df2aa8348fe4e2b76fb2` |
+| v3.1, compatibilidad iframe | 3 | 597 B | `96e37ce2e1794cd592118ad4341cd5a40b31aca4d99958c2855e04feb4b73378` |
 
-El prefijo de 224 bytes se mantuvo, la identidad `Realizacion/education` conserva `posicion = 0` y la nueva cabeza es reproducible por restauración. Referencia del HTML v3: `6337a9ce97d948f8326418045d581415f618633d07b1533af70107ec2a5c19b4`.
+Los prefijos de 224 B y 411 B se conservaron, la identidad `Realizacion/education` conserva `posicion = 0` y los cortes son reconstruibles por restauración. Material v3: `6337a9ce97d948f8326418045d581415f618633d07b1533af70107ec2a5c19b4`. Realización vigente v3.1: `a0ece31a6c68fd308c12bb34fe5063b2e7d3bac323305ece98325761f6cd9bd5`.
 
 ## Laboratorios
 
@@ -94,5 +96,7 @@ No son datos reales de alumnos. La demostración añade asignaciones a trayector
 - Una representación topológica y una UI no constituyen por sí solas evaluación pedagógica ni prueba de resultados educativos.
 
 ## Estado de la publicación
+
+El material v3.1 corrigió además el acceso de la función de verificación de la guía usando `document.baseURI`, de forma que funcione cuando la realización está en un `iframe srcdoc` con `<base href>`. Ese ajuste también se constituyó como un nuevo anexo, sin reemplazar el anterior.
 
 La entrada `education-topology/index.html` es independiente de `education-local/index.html`. Esta separación permite avanzar la realización por topología sin reemplazar cada vez todo el árbol de archivos.
