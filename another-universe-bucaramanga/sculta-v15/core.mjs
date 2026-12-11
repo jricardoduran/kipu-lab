@@ -29,6 +29,6 @@ export function generate(engine,code){
 }
 export function appendRevision(history,recipes,now){
  const canonical=JSON.stringify(recipes);
- if(history.at(-1)?.canonical===canonical)return history;
- return [...history,{engine:ENGINE,revision:history.length+1,at:now,canonical,recipes}];
+ if(JSON.stringify(history.at(-1)?.recipes)===canonical)return history;
+ return [...history,{engine:ENGINE,revision:history.length+1,at:now,recipes}];
 }

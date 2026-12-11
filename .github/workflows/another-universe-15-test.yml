@@ -1,0 +1,50 @@
+name: Another Universe 15 - test Sculta
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'another-universe-bucaramanga/sculta-v15/**'
+      - '.github/workflows/another-universe-15-test.yml'
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node another-universe-bucaramanga/sculta-v15/test.mjs
+      - run: |
+          node --check another-universe-bucaramanga/sculta-v15/bridge.mjs
+          node --check another-universe-bucaramanga/sculta-v15/worker.mjs
+          node --check another-universe-bucaramanga/sculta-v15/sw.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('another-universe-bucaramanga/sculta-v15/index.html').read_text()
+          for i,script in enumerate(re.findall(r'<script(?: type="module")?>(.*?)</script>',s,re.S)):
+              Path(f'/tmp/au15-script-{i}.mjs').write_text(script)
+          PY
+          for f in /tmp/au15-script-*.mjs; do node --check "$f"; done
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/au15-http.log 2>&1 &
+          node another-universe-bucaramanga/sculta-v15/browser-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sculta-city
+          path: /tmp/au15.png

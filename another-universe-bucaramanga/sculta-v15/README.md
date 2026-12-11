@@ -6,3 +6,5 @@ Piloto derivado de la edición 12; las otras versiones no se modifican. La carto
 - Prueba real reproducible: node another-universe-bucaramanga/sculta-v15/test.mjs. Comprueba extrusión cóncava, ejes, determinismo, historial. No afirmar ejecución antes de verificar.
 - Licencias: Sculta GPL-3.0-or-later, código de integración nuevo GPL-3.0-or-later. Se incluye licencia de motor y fuente exacta correspondiente: https://github.com/wrong-nebula/sculta/tree/v0.4.6. El código de esta integración y la copia del frontend están en esta carpeta; cartografía ODbL y demás atribuciones conservadas.
 - Peso binario upstream: 1.465.994 bytes en esta versión, no el tamaño de toda la aplicación.
+
+El lector ejecuta la última revisión de recetas resuelta desde IndexedDB; el historial no guarda mallas. El identificador de base se limita a edición, sector e índice de generación; no es un ID OSM original.

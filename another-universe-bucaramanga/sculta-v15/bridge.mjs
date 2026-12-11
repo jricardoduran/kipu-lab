@@ -2,7 +2,7 @@
 import {appendRevision} from "./core.mjs";
 export function createBridge({read,write,onStats}){
  let worker=null, current=null, serial=0, queue=[],closed=false;
- const histories=new Map(),locks=new Map(), stats={done:0,failed:0,ms:0,generatedBytes:0,heap:0,error:""};
+ const histories=new Map(),locks=new Map(), stats={done:0,failed:0,ms:0,generatedBytes:0,heap:0,recipeBytes:0,error:""};
  const measure=()=>onStats({...stats,pending:queue.length+(current?1:0)});
  function start(){if(worker)return;worker=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
   worker.onmessage=e=>finish(e.data);worker.onerror=e=>{stats.error=e.message||"Error en worker";failCurrent(stats.error)};
@@ -24,9 +24,10 @@ export function createBridge({read,write,onStats}){
   const key="au15/recipes/"+k;
   const prev=locks.get(key)||Promise.resolve();
   const next=prev.catch(()=>{}).then(async()=>{let history=histories.get(k);if(!history)history=await read(key)||[];
-   const records=recipes.map(({i,id,code})=>({id,code}));
+   const records=recipes.map(({i,id,code})=>({i,id,code}));
+   stats.recipeBytes=new TextEncoder().encode(JSON.stringify(records)).byteLength;
    let updated=appendRevision(history,records,new Date().toISOString());if(updated!==history)await write(key,updated);
-   histories.set(k,updated);return updated;
+   histories.delete(k);histories.set(k,updated);if(histories.size>24)histories.delete(histories.keys().next().value);return updated;
   });locks.set(key,next);try{return await next}finally{if(locks.get(key)===next)locks.delete(key)}
  }
  function submit(k,recipes,valid){return new Promise(resolve=>{

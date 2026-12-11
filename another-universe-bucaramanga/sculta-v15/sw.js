@@ -1,4 +1,4 @@
-const CACHE="au-sculta15-shell-01";
+const CACHE="au-sculta15-shell-02";
 const CORE=["./","./index.html","./core.mjs","./bridge.mjs","./worker.mjs","./edge.mjs","./forma.wasm","../vendor/three.module.min.js","../open-world-engine.js","../mando-openworld.js"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
