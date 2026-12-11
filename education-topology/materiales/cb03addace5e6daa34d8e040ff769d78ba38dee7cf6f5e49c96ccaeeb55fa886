@@ -1,0 +1,1030 @@
+
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a3f"><meta name="description" content="Kipu explicado con claridad: trayectorias, topología, historia, recursos educativos y aprendizaje local. Casos y laboratorios reales de Kobalt Research."><title>Kobalt Education · Kipu: conocimiento que continúa</title><style>
+:root{color-scheme:light;--ink:#153149;--muted:#60778a;--accent:#117d79;--mint:#dbf4e9;--navy:#102a3f;--navy2:#183d52;--line:#dce7e9;--bg:#f6f9f8;--paper:#fff;--warm:#f8efdf;--lime:#c4f0ba;--shadow:0 16px 55px rgba(20,54,61,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.14}p{color:#526a7a}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#055957}button,select,textarea,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #8dbbd9;outline-offset:3px}
+.container{max-width:1150px;margin:auto;padding:0 24px}.topbar{position:sticky;top:0;z-index:50;background:#f8faf9ea;backdrop-filter:blur(20px);border-bottom:1px solid #dce7e9aa}
+.navinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{display:flex;gap:11px;align-items:center;text-decoration:none;color:var(--ink);font-size:13px;font-weight:850;letter-spacing:.09em}.kmark{display:grid;place-items:center;width:39px;height:39px;background:var(--navy);border-radius:13px;color:#bff2db;font-size:25px;font-weight:500;font-family:Georgia,serif}.logo small{display:block;font-size:10px;letter-spacing:.18em;color:#7c8e95;font-weight:750}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{font-size:12px;font-weight:720;text-decoration:none;color:#5c7582}.navlinks a:hover{color:var(--accent)}.navcta{display:inline-flex;gap:7px;align-items:center;border:1px solid #c6dedb;border-radius:100px;padding:9px 14px;color:#0b756f!important;background:#e8f5ef;font-size:12px;font-weight:850;text-decoration:none}.progress{height:3px;background:linear-gradient(90deg,#147d7b,#a2dc96);width:0;transition:width .1s linear}
+.hero{background:#10283b;color:white;overflow:hidden;position:relative;padding:76px 0 80px}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 620px 470px at 77% 50%,#1b6e6d8a,transparent 73%),radial-gradient(ellipse 900px 550px at -20% 100%,#182a60aa,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center;min-height:510px}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;font-weight:850;color:#1c867f}.eyebrow:before{content:"";width:16px;height:2px;background:currentColor;border-radius:2px}.hero .eyebrow{color:#9ae8cf}.hero h1{font-size:clamp(46px,5.7vw,77px);line-height:1.035;margin:22px 0 24px;font-weight:760;letter-spacing:-.07em}.hero h1 em{color:#b7ecd3;font-style:normal}.hero p{color:#bed7dc;font-size:17px;max-width:580px;line-height:1.76}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}.btn{border:0;border-radius:12px;padding:12px 18px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font-weight:770;letter-spacing:-.01em;font-size:13px;text-decoration:none;transition:transform .16s,background .16s,box-shadow .16s;white-space:normal}
+.btn:hover{transform:translateY(-2px)}.btn-mint{background:#c2f0d5;color:#103e3a}.btn-mint:hover{background:#d6f9e4;color:#103e3a}.btn-outline{border:1px solid #65818c;background:#ffffff0a;color:#e5f5f1}.btn-outline:hover{color:white;background:#ffffff1b}.btn-blue{background:var(--accent);color:white}.btn-blue:hover{background:#096864;color:white}.btn-soft{background:#e9f5f0;color:#136f67;border:1px solid #cde6db}.btn-soft:hover{background:#dbefe6;color:#136f67}
+.hero-foot{display:flex;gap:20px;flex-wrap:wrap;color:#a8c6c8;font-size:11px;margin-top:37px}.hero-foot span:before{content:"✓";color:#b4eeaf;margin-right:8px}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;margin:auto;width:100%;display:grid;place-items:center}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #9cddd439;border-radius:50%;inset:12%}.orbit:after{inset:-2%;border-style:dashed;border-color:#9cddd41f;animation:spin 70s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.orbit svg{width:100%;height:auto;max-height:520px;overflow:visible;filter:drop-shadow(0 17px 35px #061b2766)}.hero-label{font-size:11px;fill:#b6d7da;font-family:system-ui,sans-serif;letter-spacing:.03em}.hero-bold{font-size:12px;fill:#e8fff6;font-family:system-ui,sans-serif;font-weight:700}
+.ribbon{background:#dceee8;border-bottom:1px solid #c8e1d8}.ribbon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:18px;padding-bottom:18px}.ribbon-grid div{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:750;color:#28665f}.ribbon-grid b{font-size:22px;font-family:Georgia,serif;font-weight:400;color:#0d635b}
+.section{padding:91px 0}.section.alt{background:#edf4f1}.section.tight{padding-top:65px;padding-bottom:65px}.heading{max-width:780px;margin-bottom:36px}.heading h2{font-size:clamp(30px,4.3vw,49px);margin:13px 0 16px}.heading p{font-size:16.5px;line-height:1.75;color:#627786}.heading .small{font-size:13px}
+.section-number{color:#6a9691;font:700 11px ui-monospace,monospace;letter-spacing:.06em;display:inline-block;margin-bottom:12px}
+.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.scene{background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.scene-dark{background:#15364b;color:#ecfbfa;border:0;overflow:hidden;position:relative}.scene-dark p{color:#c0d8dc}.scene-dark h3{color:#f0f9f8}.scene h3{font-size:20px;letter-spacing:-.03em;margin-bottom:12px}
+.illustration{padding:22px;background:#f1f7f4;border-radius:16px;min-height:200px;border:1px solid #dbe9e3}
+.school-line{display:flex;justify-content:space-between;align-items:center;gap:8px}.school-emoji{width:54px;height:54px;border-radius:16px;background:white;display:grid;place-items:center;font-size:26px;border:1px solid #d7e6e0}
+.school-dash{height:2px;flex:1;border-top:2px dashed #98c8bd}.school-offline{display:inline-flex;gap:7px;align-items:center;background:#fff4d9;padding:8px 12px;border-radius:40px;color:#91682e;font-size:11px;font-weight:800}
+.levels{margin-top:18px;display:grid;gap:9px}.level{display:flex;align-items:center;gap:12px;background:white;border:1px solid #dce9e4;border-radius:11px;padding:11px 13px;font-size:12px;font-weight:670}.level i{width:9px;height:9px;border-radius:50%;background:#2d9d88}.level.lost i{background:#db9351}.level.lost{color:#84706a}
+.markline{margin:20px 0 0;font-size:12px;color:#64817d}
+.number-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}.step-card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow);min-height:270px}.step-card .num{display:block;color:#0f8a7b;font-size:12px;letter-spacing:.11em;font-weight:900;margin-bottom:34px}.step-card h3{font-size:21px;margin-bottom:10px}.step-card p{font-size:13.5px;line-height:1.75}.step-card .glyph{font-size:32px;color:#0c8d83;font-family:Georgia,serif;margin-bottom:17px;display:block}
+.formula{border:1px solid #bdcec9;border-radius:16px;padding:22px 25px;background:#f8fbfa;font:15px/1.7 ui-monospace,monospace;color:#164f55;overflow:auto;white-space:pre-wrap}.formula small{font:12px/1.65 system-ui,sans-serif;display:block;color:#67817b;margin-top:9px}
+.compare{display:grid;grid-template-columns:1fr 44px 1fr;gap:13px;align-items:stretch}.compbox{border-radius:19px;padding:24px;background:white;border:1px solid var(--line)}.compbox strong{display:block;margin-bottom:12px}.compbox p{font-size:13px}.comp-arrow{display:grid;place-items:center;color:#21877b;font-size:30px}
+.data-visual{margin:15px 0;display:grid;gap:7px}.datum{border-radius:9px;padding:10px 12px;font:12px ui-monospace,monospace;background:#eef6f5;color:#316b68}.datum.false{background:#fff1e6;color:#936b4b}.datum .pill{font-family:system-ui,sans-serif}
+.kipu-note{font-size:12px;color:#617a7f;margin:12px 0 0}.smallquote{padding:23px 26px;border-left:4px solid #56b6a1;background:#e3f4eb;font-size:21px;font-family:Georgia,serif;color:#245b57;line-height:1.48;border-radius:0 16px 16px 0;margin:25px 0 0}
+.pill{display:inline-flex;border-radius:100px;padding:4px 9px;background:#e5f4ee;color:#126f63;font-size:10px;font-weight:850;letter-spacing:.02em;vertical-align:middle}.pill.gold{background:#fff0d7;color:#895f31}.pill.grey{background:#ecf1f5;color:#54717b}
+.interactive{background:white;border:1px solid #d7e4e2;border-radius:22px;padding:24px;box-shadow:var(--shadow)}.interactive .choices{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 20px}.chip{padding:9px 14px;background:#f5f9f7;border:1px solid #d7e8e1;color:#56716d;border-radius:10px;font-size:12px;font-weight:730}.chip[aria-pressed="true"]{background:#163d49;border-color:#163d49;color:white}.choices .chip:hover{border-color:#63aca0}
+.viewbox{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px}.source-file{background:#152f40;color:#d5e8e3;border-radius:15px;padding:19px;font:12px/1.75 ui-monospace,monospace;overflow-wrap:anywhere}.source-file strong{font:700 13px system-ui,sans-serif;color:white;display:block;margin-bottom:14px}.source-file span{color:#8fe0cc}
+.outputbox{border:1px dashed #b9d9d0;border-radius:15px;padding:19px;background:#f6fbf8;min-height:210px}.outputbox h3{margin:0 0 9px;font-size:18px}.outitem{background:white;border:1px solid #dceae2;border-radius:10px;padding:10px 13px;margin:7px 0;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:9px}.outitem em{font-style:normal;color:#0f7b6f;font-size:10px;font-weight:850}
+.case-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.featured{background:#102d42;border-radius:24px;color:#e6faf4;padding:31px;position:relative;overflow:hidden}.featured:after{position:absolute;content:"";height:280px;width:280px;border-radius:50%;border:1px solid #c8f4ee30;right:-130px;top:-130px}.featured h3{font-size:30px}.featured p{color:#c4d9da}.featured-stat{display:flex;gap:13px;margin:24px 0 22px}.featured-stat div{border:1px solid #ffffff2b;border-radius:14px;padding:11px;flex:1;min-width:0}.featured-stat b{display:block;font-size:23px;letter-spacing:-.045em;color:#c8f2da}.featured-stat small{font-size:10px;color:#bad2d3}.featured a{color:#bfeade}.featured-code{padding:16px;background:#071c2a95;border-radius:12px;font:11px/1.65 ui-monospace,monospace;color:#b4e9da;white-space:pre-wrap;margin:18px 0 8px}
+.transposition{background:white;border:1px solid var(--line);border-radius:22px;padding:26px}.transposition h3{font-size:23px}.map-rows{margin:21px 0;display:grid;gap:10px}.maprow{display:grid;grid-template-columns:1fr 25px 1fr;gap:10px;align-items:center}.maprow div{background:#f1f7f5;padding:14px;border-radius:12px;min-height:58px;font-size:12px;line-height:1.45;color:#476973}.maprow div b{display:block;color:#163e49}.maprow i{text-align:center;color:#24a18d;font-style:normal}
+.case-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:21px}.case{background:#fff;border:1px solid var(--line);border-radius:19px;padding:22px;min-height:250px;box-shadow:var(--shadow)}.case h3{font-size:19px;margin:11px 0}.case p{font-size:12.5px;line-height:1.7}.case a{font-size:12px;font-weight:750}.statband{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.metric{padding:22px;border:1px solid #cfe2da;background:#fff;border-radius:17px}.metric strong{display:block;font-size:30px;line-height:1.2;color:#0d756d;letter-spacing:-.06em}.metric small{color:#5f7a7b;font-size:12px}
+.potential{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.potential-card{background:white;border:1px solid var(--line);border-radius:19px;padding:23px}.potential-card h3{font-size:18px}.potential-card p{font-size:12.5px}.potential-card .symbol{font-size:25px;display:inline-block;margin-bottom:8px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.scope>div{border-radius:18px;padding:20px;border:1px solid #d8e5df;background:white}.scope h3{font-size:16px}.scope ul{font-size:12px;color:#5b7377;line-height:2;padding-left:18px}
+.lab-shell{background:#102b3f;border-radius:26px;padding:30px;color:#ecfcf5;box-shadow:0 23px 55px #102c3e22}.lab-shell h2{color:#fff}.lab-shell p{color:#bdd4d6}.lab-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.live-tag{border:1px solid #488b85;border-radius:100px;padding:5px 13px;font-size:10px;letter-spacing:.04em;color:#b6ebd5;white-space:nowrap}.live-tag:before{content:"●";color:#9cebd7;margin-right:7px}.lab-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin:22px 0}.lab-panel{background:#19394c;border:1px solid #426474;border-radius:18px;padding:21px;min-width:0}.lab-panel h3{font-size:18px;color:#edf9f5;margin-bottom:9px}.lab-panel p{font-size:12px}.topotree{font:12px/1.9 ui-monospace,monospace;color:#c6eade;background:#0b2434;border-radius:13px;padding:17px;white-space:pre-wrap;min-height:225px;overflow:auto}.topotree .hot{color:#aef1c0}.lab-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.lab-actions .btn{padding:10px 13px}.lab-data{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lab-data>div{background:#0b2637;border:1px solid #345667;padding:14px;border-radius:13px}.lab-data b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:#c3f7d6;line-height:1.3}.lab-data small{font-size:10px;color:#9dbabf}
+.lab-timeline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.lab-timeline span{border:1px solid #527280;border-radius:100px;color:#a9c6c9;padding:5px 10px;font-size:10px}.lab-timeline [data-done="true"]{background:#d3f4da;color:#174e43;border-color:#d3f4da}
+textarea,select{width:100%;padding:11px 13px;border:1px solid #a7bcc4;border-radius:11px;resize:vertical;min-height:85px;background:#f7fbfa;color:#163448}label{display:block;font-size:12px;font-weight:800;color:#b4d2d1;margin:12px 0 7px}.lab-output{font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#102735;color:#aee2d3;border:1px solid #365669;border-radius:12px;padding:15px;min-height:75px;max-height:230px;overflow:auto;margin-top:12px}.lab-output[data-error="true"]{color:#ffd5b9;border-color:#be8c67}
+.lab-tip{font-size:11px;color:#adc9cb;margin-top:12px}.lab-tip strong{color:#c5ffec}
+.docs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.doc{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);padding:20px 22px;border-radius:16px;transition:transform .15s,box-shadow .15s;color:inherit}.doc:hover{transform:translateY(-3px);box-shadow:var(--shadow);color:inherit}.doc strong{display:block;color:var(--ink);font-size:14px}.doc small{color:#638077;font-size:11px}.doc p{font-size:12px;line-height:1.6;margin:7px 0 0}
+.faq{border-bottom:1px solid #d3e0df}.faq summary{cursor:pointer;padding:17px 0;font-weight:760;color:#173f4d}.faq p{font-size:13px;padding-bottom:15px}.english{border-radius:22px;padding:27px;background:#ecf3f0;border:1px solid #d2e4dc}.english summary{font-size:17px;font-weight:800;cursor:pointer}.english p{max-width:84ch;font-size:13px}
+.footer{background:#0e2636;color:#aac7c9;padding:37px 0 45px}.footer-grid{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.footer small{color:#8fadb5}.footer a{color:#c7e9d8}
+.reveal{animation:fadeUp .55s both}@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){.hero-grid{grid-template-columns:1fr 1fr;gap:16px}.hero h1{font-size:56px}.case-cards{grid-template-columns:repeat(2,1fr)}.navlinks a:nth-child(2){display:none}}
+@media(max-width:740px){.container{padding:0 17px}.navinner{height:65px}.navlinks a{display:none}.hero{padding:44px 0}.hero-grid{grid-template-columns:1fr;min-height:0}.hero h1{font-size:clamp(44px,11vw,64px);margin:20px 0}.hero p{font-size:15px}.orbit{max-width:430px;margin:8px auto -5px}.hero-foot{margin-top:20px}.ribbon-grid{grid-template-columns:repeat(2,1fr);gap:10px}.section{padding:64px 0}.section.tight{padding:54px 0}.heading{margin-bottom:27px}.story-grid,.case-layout,.lab-grid,.potential,.scope{grid-template-columns:1fr}.number-grid{grid-template-columns:1fr}.step-card{min-height:auto}.step-card .num{margin-bottom:16px}.step-card .glyph{margin-bottom:10px}.compare{grid-template-columns:1fr}.comp-arrow{transform:rotate(90deg)}.case-cards{grid-template-columns:1fr}.docs-grid{grid-template-columns:1fr}.featured-stat{gap:6px}.featured-stat b{font-size:21px}.viewbox{grid-template-columns:1fr}.lab-shell{padding:23px 17px}.lab-head{flex-direction:column;gap:5px}.statband{grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:13px}.metric strong{font-size:20px}.metric small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit:after,.reveal{animation:none}.btn{transition:none}}
+</style></head>
+<body>
+<div class="topbar"><div class="container navinner"><a class="logo" href="#inicio" aria-label="Kobalt Education inicio"><span class="kmark">K</span><span>KOBALT <span style="color:#168b83">/</span> EDUCATION<small>EXPLORAR · COMPRENDER · CONSTRUIR</small></span></a><nav class="navlinks" aria-label="Secciones"><a href="#que-es">Qué es Kipu</a><a href="#ejemplos">Ejemplos reales</a><a href="#educacion">Educación</a><a class="navcta" href="#laboratorio">✳ Abrir laboratorio</a></nav></div><div class="progress" id="progress"></div></div>
+<header id="inicio" class="hero"><div class="container hero-grid"><div>
+<div class="eyebrow">Una invitación a aprender de otra manera</div>
+<h1>El conocimiento<br>puede <em>continuar.</em></h1>
+<p>Imagina una biblioteca que conserva su historia, se reorganiza sin perder lo aprendido y puede acompañarte incluso cuando la conexión desaparece. Esa posibilidad nos lleva a una pregunta: <strong style="color:#eefff5">¿cuánto software necesitamos realmente para hacer esto?</strong></p>
+<div class="hero-actions"><a class="btn btn-mint" href="#que-es">Entender Kipu <span aria-hidden="true">↘</span></a><a class="btn btn-outline" href="#laboratorio">Experimentar con la API <span aria-hidden="true">↗</span></a></div>
+<div class="hero-foot"><span>Investigación abierta</span><span>Ejemplos verificables</span><span>Diseño local primero</span></div>
+</div>
+<div class="orbit" aria-label="Diagrama de trayectorias y relaciones"><svg viewBox="0 0 500 500" role="img" aria-labelledby="graphTitle"><title id="graphTitle">El conocimiento se organiza en trayectorias relacionadas</title>
+<defs><linearGradient id="lightline" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#82d9ca"/><stop offset="1" stop-color="#adf4bd"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<g fill="none" stroke="#a4e1d5" stroke-opacity=".13"><circle cx="245" cy="244" r="180"/><circle cx="245" cy="244" r="135"/><circle cx="245" cy="244" r="93"/></g>
+<g fill="none" stroke="url(#lightline)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 153 C147 79 196 101 245 188 S339 300 396 357" opacity=".75"/>
+<path d="M100 153 C168 200 186 196 245 244 S341 207 399 125" opacity=".9"/>
+<path d="M100 355 C162 323 193 325 245 244 S324 183 399 125" opacity=".5"/>
+<path d="M100 355 C179 385 320 376 396 357" opacity=".7"/>
+</g>
+<g><circle cx="245" cy="244" r="64" fill="#173f4f" stroke="#72cbbd" stroke-width="1.5"/><circle cx="245" cy="244" r="51" fill="#184e53"/><text x="245" y="239" text-anchor="middle" fill="#c7f6d7" font-family="Georgia,serif" font-size="42">K</text><text x="245" y="266" text-anchor="middle" class="hero-bold">KIPU</text></g>
+<g><circle cx="100" cy="153" r="32" fill="#163f4b" stroke="#6eacb0"/><circle cx="399" cy="125" r="32" fill="#163f4b" stroke="#6eacb0"/><circle cx="100" cy="355" r="32" fill="#163f4b" stroke="#6eacb0"/><circle cx="396" cy="357" r="32" fill="#163f4b" stroke="#6eacb0"/><circle cx="100" cy="153" r="5" fill="#bdf0cf"/><circle cx="399" cy="125" r="5" fill="#bdf0cf"/><circle cx="100" cy="355" r="5" fill="#bdf0cf"/><circle cx="396" cy="357" r="5" fill="#bdf0cf"/></g>
+<g class="hero-label" text-anchor="middle"><text x="100" y="111">Biblioteca</text><text x="399" y="82">Recursos</text><text x="100" y="411">Historia</text><text x="396" y="413">Preguntas</text></g>
+<g fill="#b8f1d0"><circle cx="171" cy="160" r="5"/><circle cx="313" cy="247" r="5"/><circle cx="330" cy="373" r="5"/></g>
+</svg></div></div></header>
+<div class="ribbon"><div class="container ribbon-grid"><div><b>01</b> Una trayectoria conserva</div><div><b>02</b> La topología relaciona</div><div><b>03</b> La pregunta selecciona</div><div><b>04</b> La localidad utiliza</div></div></div>
+<main>
+<section class="section" id="porque"><div class="container">
+<div class="heading"><span class="section-number">01 / EL PROBLEMA QUE NOS IMPORTA</span><div class="eyebrow">Comencemos por una escuela</div><h2>El conocimiento no debería depender de una conexión perfecta.</h2><p>Una docente prepara materiales, los estudiantes exploran a su ritmo y cada persona descubre algo distinto. Pero una actualización, una pérdida de conexión o un cambio de plataforma no deberían obligar a comenzar desde cero.</p></div>
+<div class="story-grid">
+<div class="scene"><h3>La escuela con conexión intermitente</h3><p>Es un ejemplo imaginario, no un despliegue de Kipu. Pensemos en una biblioteca que guarda tres recursos: una explicación, un experimento y un video.</p>
+<div class="illustration"><div class="school-line"><span class="school-emoji">🏫</span><span class="school-dash"></span><span class="school-offline">◌ Sin Internet</span><span class="school-dash"></span><span class="school-emoji">📚</span></div><div class="levels"><div class="level"><i></i> Explicación ya adquirida — disponible</div><div class="level"><i></i> Experimento ya adquirido — disponible</div><div class="level lost"><i></i> Video aún no adquirido — pendiente</div></div></div>
+<p class="markline">Trabajar offline requiere que los materiales necesarios y su intérprete estén disponibles localmente. Kipu no los crea por desconectarse.</p></div>
+<div class="scene scene-dark"><span class="eyebrow" style="color:#abe8d4">La pregunta de fondo</span><h3 style="font-size:clamp(24px,3vw,32px);margin-top:20px">¿Y si conservar, organizar y consultar fueran diferentes usos de una misma estructura?</h3>
+<p>Kipu nace de investigar qué conocimientos necesitamos constituir y cuáles podemos derivar. No pretende quitar los problemas reales; busca reducir la cantidad de mecanismos independientes que usamos para resolverlos.</p>
+<div class="smallquote" style="background:#184c53;color:#d8ffee;border-color:#b6edcd">Constituir lo que no puede derivarse. Conservar la continuidad. Preguntar por lo que ya está implícito.</div>
+</div></div>
+</div></section>
+<section class="section alt" id="que-es"><div class="container">
+<div class="heading"><span class="section-number">02 / LOS FUNDAMENTOS</span><div class="eyebrow">Kipu sin jerga</div><h2>Una historia, relaciones y preguntas.</h2><p>Kipu es una arquitectura experimental de conocimiento. Una <strong>trayectoria</strong> conserva acontecimientos reconocibles en orden. La <strong>topología</strong> permite relacionar posiciones y ámbitos. Una <strong>pregunta</strong> determina qué información queremos observar, reconstruir o adquirir.</p></div>
+<div class="number-grid">
+<div class="step-card"><span class="num">01 · CONTINUIDAD</span><span class="glyph">⌁</span><h3>La trayectoria conserva.</h3><p>En vez de borrar un registro cuando cambia, una extensión incorpora nuevos acontecimientos. Los cortes reconocidos permiten volver a una observación anterior bajo sus reglas de interpretación.</p><span class="pill">append-only</span></div>
+<div class="step-card"><span class="num">02 · ORGANIZACIÓN</span><span class="glyph">⋈</span><h3>La topología relaciona.</h3><p>Una biblioteca, un curso y un material pueden conectarse por referencias. Esa organización también puede cambiar. No necesita convertirse automáticamente en otra base de datos soberana.</p><span class="pill">posiciones y referencias</span></div>
+<div class="step-card"><span class="num">03 · UTILIZACIÓN</span><span class="glyph">⟡</span><h3>La pregunta revela.</h3><p>Una misma historia puede contestar «¿qué materiales tengo?», «¿qué cambió?» o «¿qué necesito adquirir?»; las vistas se calculan a partir de lo constituido.</p><span class="pill">consultas y proyecciones</span></div></div>
+<div style="margin:27px 0 0"><div class="formula">Γₙ₊₁ = Γₙ ∥ Δ             V(q, c) = q(S꜀)
+<small>Primera expresión: extender una continuidad sin eliminar el prefijo. Segunda: observar el estado reconocido de un corte mediante una pregunta. Son esquemas conceptuales; cada contrato define su interpretación exacta.</small></div></div>
+<div class="smallquote">Una versión anterior no tiene que ser una copia independiente: puede ser una manera de leer la misma historia hasta otro corte.</div>
+</div></section>
+<section class="section" id="preguntas"><div class="container">
+<div class="heading"><span class="section-number">03 / UNA DEMOSTRACIÓN PARA COMPRENDER</span><div class="eyebrow">El mismo conocimiento, distintas lecturas</div><h2>No siempre hace falta duplicar los datos para cambiar la aplicación.</h2><p>Conservemos tres hechos en una pequeña biblioteca ficticia. Después cambiemos la pregunta. Observa cómo varía la presentación sin reescribir el conocimiento de origen. Esta primera visualización es <strong>didáctica</strong>; el laboratorio Kipu real está más abajo.</p></div>
+<div class="interactive">
+<div class="eyebrow">Elige una pregunta</div><div class="choices" role="group" aria-label="Preguntas de la biblioteca"><button class="chip" data-view="biblioteca" aria-pressed="true">📚 ¿Qué puedo estudiar?</button><button class="chip" data-view="progreso" aria-pressed="false">◷ ¿Qué he explorado?</button><button class="chip" data-view="busqueda" aria-pressed="false">⌕ ¿Qué coincide con mi búsqueda?</button></div>
+<div class="viewbox"><div class="source-file"><strong>Una misma fuente de hechos</strong><span>Recurso[0]</span> «Ciclo del agua»<br><span>Recurso[1]</span> «Condensación»<br><span>Recurso[2]</span> «El clima local»<br><br><span>Exploración</span> → Recurso[0]<br><span>Exploración</span> → Recurso[1]<br><br><span>Pregunta</span> → cambia<br><span>Fuente</span> → permanece</div><div class="outputbox"><h3 id="view-title">Biblioteca del aula</h3><div id="view-items" aria-live="polite"></div><p id="view-desc" class="kipu-note"></p></div></div>
+</div>
+<div style="margin-top:23px" class="compare"><div class="compbox"><strong>Actualizar una observación</strong><div class="data-visual"><div class="datum">Corte 1 · «Creo que el agua desaparece»</div><div class="datum">Corte 2 · «El agua cambia de estado»</div><div class="datum">Corte 3 · «Puedo describir la condensación»</div></div><p>Cada revisión tiene un lugar en la continuidad. No hay que reescribir físicamente la primera observación.</p></div><div class="comp-arrow">→</div><div class="compbox"><strong>Una identidad que permanece</strong><p>La posición de esta evidencia es estable en su ámbito, aunque la observación cambie. Dos estudiantes podrían escribir la misma frase sin volverse la misma persona ni la misma evidencia.</p><span class="pill">identidad ≠ valor</span><p class="kipu-note">Y tener tres observaciones registradas no prueba, por sí solo, el dominio de un concepto.</p></div></div>
+</div></section>
+<section class="section alt" id="ejemplos"><div class="container">
+<div class="heading"><span class="section-number">04 / LO QUE YA HEMOS CONSTRUIDO</span><div class="eyebrow">Casos reales y evidencias</div><h2>Kipu se entiende mejor cuando vemos de dónde vienen estas ideas.</h2><p>No comenzamos por imaginar una plataforma escolar completa. Empezamos por experimentar con catálogos, tareas, bibliotecas y organización recursiva. Algunos problemas educativos tienen la misma estructura matemática, aunque su significado sea diferente.</p></div>
+<div class="case-layout">
+<div class="featured"><span class="pill" style="background:#1e615e;color:#d9ffe5">CASO REAL · KOBALT STORE</span><h3 style="margin-top:20px">Una tienda que nos enseñó a pensar en bibliotecas.</h3><p>En un catálogo histórico, un producto conserva su identidad, las imágenes pueden reutilizarse sin duplicar sus bytes y varias interfaces pueden consultar el mismo conocimiento.</p>
+<div class="featured-stat"><div><b>504</b><small>registros de origen</small></div><div><b>1.650</b><small>imágenes únicas</small></div><div><b>2.004</b><small>referencias</small></div></div>
+<div class="featured-code">Producto  ──→  Imagen (por contenido)
+    │                ↑
+    ├─→ Categoría    │
+    └─→ Vista A / Vista B / Vista C
+
+Una imagen compartida ≠ dos copias físicas.</div>
+<p style="font-size:11px;color:#aad3d2">Datos de un snapshot histórico; no describen el stock ni los precios actuales de la tienda.</p>
+<a href="https://jricardoduran.github.io/kipu-lab/04-kobalt-store/catalogo.html" target="_blank" rel="noopener">Explorar catálogo real ↗</a></div>
+<div class="transposition"><div class="eyebrow">El puente conceptual</div><h3 style="margin-top:14px">Del comercio al conocimiento escolar.</h3><p>La idea no es tratar estudiantes como productos. Es reconocer qué operaciones estructurales se pueden trasladar y cuáles requieren contratos pedagógicos propios.</p>
+<div class="map-rows">
+<div class="maprow"><div><b>Catálogo</b> Conjunto de productos</div><i>↔</i><div><b>Biblioteca</b> Conjunto de recursos</div></div>
+<div class="maprow"><div><b>Imagen compartida</b> Material por hash</div><i>↔</i><div><b>Video o documento</b> Recurso reutilizable</div></div>
+<div class="maprow"><div><b>Categoría</b> Clasificación consultable</div><i>↔</i><div><b>Curso o tema</b> Organización educativa</div></div>
+<div class="maprow"><div><b>Vistas de tienda</b> Agrupar, buscar, listar</div><i>↔</i><div><b>Vistas de aprendizaje</b> Biblioteca, ruta, búsqueda</div></div>
+</div>
+<p class="kipu-note">El vínculo entre dos recursos no implica acceso autorizado, aprendizaje demostrado ni semejanza semántica automática.</p></div></div>
+<div class="case-cards">
+<article class="case"><span class="pill">API real · datos ficticios</span><h3>Un gestor, tres interfaces</h3><p>Una única trayectoria de tareas puede producir Kanban, lista y progreso. La historia compartida sigue siendo la misma aunque cambie la presentación.</p><p><strong>En educación:</strong> una secuencia de actividades podría ofrecer una agenda docente, un tablero y una cronología, sin tres historiales incompatibles.</p><a href="https://jricardoduran.github.io/kipu-lab/03-gestor-tareas/kanban.html" target="_blank" rel="noopener">Ver Kanban ↗</a> · <a href="https://jricardoduran.github.io/kipu-lab/03-gestor-tareas/progreso.html" target="_blank" rel="noopener">Ver progreso ↗</a></article>
+<article class="case"><span class="pill">API real · topología</span><h3>Organización recursiva</h3><p>Una trayectoria puede contener interiores con sus propias historias. Un corte del ámbito exterior permite examinar qué existía y cómo estaban relacionados sus interiores.</p><p><strong>En educación:</strong> biblioteca, curso y cuaderno podrían constituir ámbitos separados y consultables.</p><a href="https://jricardoduran.github.io/kipu-lab/01-sintesis-recursiva/estructura.html" target="_blank" rel="noopener">Explorar estructura ↗</a></article>
+<article class="case"><span class="pill">Síntesis · prueba ejecutada</span><h3>Un cambio pequeño, no otra copia gigante</h3><p>En una prueba de sincronización se conservaron 21.473 bytes y se adquirió un sufijo de 321 bytes, alcanzando 21.794. La reducción de carga binaria fue del 98,53% <em>en ese caso</em>.</p><p><strong>En educación:</strong> versiones de metadatos y materiales podrían transferir solo novedades, si el transporte y el formato lo permiten.</p><a href="https://github.com/jricardoduran/kipu-lab/blob/main/2026-11-29_Kipu_Sincronizacion_GitHub_1.0.md" target="_blank" rel="noopener">Leer la evidencia ↗</a></article>
+</div>
+</div></section>
+<section class="section" id="educacion"><div class="container">
+<div class="heading"><span class="section-number">05 / POR QUÉ IMPORTA EN EDUCACIÓN</span><div class="eyebrow">Posibilidades que vale la pena investigar</div><h2>Más autonomía para aprender. Menos dependencias innecesarias.</h2><p>Las siguientes aplicaciones son direcciones de investigación, no un producto educativo terminado. Todas requieren contratos claros, pruebas pedagógicas y decisiones de privacidad.</p></div>
+<div class="potential">
+<div class="potential-card"><span class="symbol">🌱</span><h3>Una biblioteca que viaja con el estudiante</h3><p>Los recursos ya reconocidos pueden seguir disponibles en una localidad. La topología permite identificar qué falta para una pregunta concreta. El arranque completamente offline exige preparar los materiales y el entorno antes de desconectar.</p><span class="pill">localidad y adquisición</span></div>
+<div class="potential-card"><span class="symbol">🧭</span><h3>Diferentes caminos por el mismo conocimiento</h3><p>Una profesora puede recomendar una secuencia; un estudiante puede buscar un tema o explorar libremente. Son preguntas distintas sobre una organización común, no necesariamente tres bibliotecas duplicadas.</p><span class="pill">consultas y libertad</span></div>
+<div class="potential-card"><span class="symbol">🕰</span><h3>Historias de exploración, no etiquetas permanentes</h3><p>Una hipótesis inicial puede ser revisada con nuevos argumentos. Los cortes históricos conservan las revisiones reconocidas. La identidad del aprendiz no equivale a su última respuesta o a una puntuación.</p><span class="pill">identidad y tiempo</span></div>
+<div class="potential-card"><span class="symbol">✧</span><h3>IA como capacidad opcional</h3><p>Un modelo pequeño local, un buscador determinista o un servicio compartido pueden ofrecer capacidades diferentes. Kipu permite investigar cómo identificar y combinar las dependencias de una pregunta sin exigir un modelo como requisito para todo lo demás.</p><span class="pill">capacidad ≠ fundamento</span></div></div>
+<div class="scope"><div><h3>✓ Lo que podemos mostrar hoy</h3><ul><li>Trayectorias K5B y cortes reales.</li><li>Consultas, revisiones y organización recursiva.</li><li>Materiales referenciados por contenido.</li><li>Experimentos de transferencia y de educación.</li></ul></div><div><h3>◌ Lo que todavía necesita investigación</h3><ul><li>Integración real con Kolibri y otros sistemas.</li><li>Evaluación de resultados de aprendizaje.</li><li>Distribución remota robusta a gran escala.</li><li>Autorización, privacidad y sincronización multiusuario.</li></ul></div></div>
+</div></section>
+<section class="section alt" id="kolibri"><div class="container"><div class="heading"><span class="section-number">06 / DIÁLOGO CON OTROS PROYECTOS</span><div class="eyebrow">Un encuentro con Kolibri</div><h2>No hay que reemplazar lo que ya está ayudando a aprender.</h2><p><a href="https://learningequality.org/kolibri/about-kolibri/" target="_blank" rel="noopener">Kolibri, de Learning Equality</a>, ya es una plataforma educativa abierta, diseñada para entornos con conectividad limitada. Nuestra investigación explora si algunas propiedades de Kipu pueden complementar arquitecturas existentes, sin exigirles que adopten el modelo completo.</p></div>
+<div class="case-cards" style="margin-top:0"><article class="case"><span class="pill grey">Laboratorio educativo</span><h3>Distribuir sin repetir todo</h3><p>Una prueba con fragmentos de contenido ensayó interrupción, reanudación, hashes y reutilización de partes. Es una demostración local, no un reemplazo del mecanismo de distribución de Kolibri.</p><a href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/01-transfer.html" target="_blank" rel="noopener">Ver experimento ↗</a></article>
+<article class="case"><span class="pill grey">Laboratorio educativo</span><h3>La página sigue siendo la misma</h3><p>Dos páginas pueden mostrar exactamente el mismo texto y aun así ser ocurrencias diferentes. Una prueba de identidad en archivos educativos conserva la posición y el progreso de cada ocurrencia.</p><a href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/02-virtual-pages.html" target="_blank" rel="noopener">Ver experimento ↗</a></article>
+<article class="case"><span class="pill grey">Laboratorio educativo</span><h3>Idiomas y búsqueda local</h3><p>Dos experimentos separados exploran canales por idioma y descubrimiento de recursos. El buscador utiliza vectores sintéticos: no es todavía un modelo entrenado ni un sistema RAG productivo.</p><a href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/03-language-channels.html" target="_blank" rel="noopener">Idiomas ↗</a> · <a href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/04-discovery.html" target="_blank" rel="noopener">Búsqueda ↗</a></article></div>
+<div class="smallquote">La colaboración comienza por comprender las necesidades y los mecanismos que otros ya han construido. La convergencia de objetivos no significa integración técnica demostrada.</div>
+<p class="kipu-note">Contexto público: <a href="https://github.com/learningequality/kolibri-ecosystem/issues/51" target="_blank" rel="noopener">Kolibri · Offline AI, issue #51</a>. Esta página no es material oficial de Learning Equality ni cuenta con su aval.</p>
+</div></section>
+<section class="section" id="laboratorio"><div class="container">
+<div class="heading"><span class="section-number">07 / APRENDER HACIENDO</span><div class="eyebrow">Ahora sí, el mecanismo real</div><h2>No solo lo contamos. Puedes experimentar con Kipu.</h2><p>Este laboratorio usa el núcleo Kipu Síntesis 1.0.0, una trayectoria K5B y el almacenamiento del navegador. Puedes constituir una biblioteca ficticia, añadir un recurso, registrar una observación, revisarla y recuperar un corte anterior.</p></div>
+<div class="lab-shell"><div class="lab-head"><div><span class="eyebrow" style="color:#a3e2d5">Motor Kipu · entorno local</span><h2 style="font-size:27px;margin:15px 0 8px">Una biblioteca pequeña, una historia verificable.</h2></div><span class="live-tag" id="lab-state">Preparando motor</span></div>
+<div class="lab-timeline" aria-label="Etapas de constitución"><span id="s1" data-done="false">01 · Ámbitos</span><span id="s2" data-done="false">02 · Curso</span><span id="s3" data-done="false">03 · Recurso</span><span id="s4" data-done="false">04 · Evidencia</span></div>
+<div class="lab-grid"><div class="lab-panel"><h3>Topología constituida</h3><p>Este árbol se reconstruye a partir de las consultas al núcleo. No es el dibujo didáctico anterior.</p><pre class="topotree" id="topology-tree">○ raíz
+  (todavía sin ámbitos)</pre><div class="lab-data"><div><b id="metric-count">—</b><small>Anexos</small></div><div><b id="metric-size">—</b><small>Bytes K5B</small></div><div><b id="metric-entities">—</b><small>Entidades</small></div></div></div>
+<div class="lab-panel"><h3>Experimenta con cuatro acciones</h3><p>«Probar todos» constituye los ejemplos mediante operaciones nativas. Los botones no escriben datos en GitHub.</p><div class="lab-actions"><button id="try-all" class="btn btn-mint">✳ Probar todos</button><button id="next" class="btn btn-outline">Siguiente paso</button></div>
+<label for="observation">Hipótesis ficticia para revisar</label><textarea id="observation" maxlength="420">El agua no desaparece: puede cambiar de estado y seguir formando parte de nuestro entorno.</textarea>
+<div class="lab-actions"><button id="revise" class="btn btn-mint">Registrar revisión</button><button id="history" class="btn btn-outline">Comparar cortes</button></div>
+<div class="lab-actions"><button id="verify" class="btn btn-outline">Verificar continuidad</button><button id="export" class="btn btn-outline">Exportar K5B</button></div>
+</div></div>
+<div class="lab-output" id="lab-output" aria-live="polite">El laboratorio se inicializa localmente. No utilices datos reales de estudiantes.</div><div class="lab-tip"><strong>Alcance:</strong> los datos de ejemplo quedan en IndexedDB de este navegador y origen. Después de cargar, el ejercicio no necesita consultar un servidor para registrar cambios. El inicio completamente offline depende de disponer previamente del cargador y del material.</div></div>
+</div></section>
+<section class="section alt" id="fuentes"><div class="container">
+<div class="heading"><span class="section-number">08 / INVESTIGACIÓN ABIERTA</span><div class="eyebrow">Para ir más allá de la primera explicación</div><h2>Una guía que puede recorrerse y comprobarse.</h2><p>Estos materiales públicos sustentan las explicaciones y los ejemplos. En cada uno distinguimos implementación, experimento y propuesta: la arquitectura no se demuestra solamente con palabras.</p></div>
+<div class="docs-grid">
+<a class="doc" href="https://jricardoduran.github.io/kipu-lab/explicador-arquitectura/" target="_blank" rel="noopener"><small>01 · EXPLICACIÓN INTERACTIVA</small><strong>Entender haciendo</strong><p>Trayectorias, contratos, referencias y sincronización, con diagramas y un ejemplo manipulable.</p></a>
+<a class="doc" href="https://github.com/jricardoduran/kipu-lab/blob/main/2026-12-10-kolibri-offline-ai/conceptual-foundations.md" target="_blank" rel="noopener"><small>02 · FUNDAMENTOS MATEMÁTICOS</small><strong>Conceptual and mathematical foundations</strong><p>Identidad, representación, cortes, topología, localidad, autoridad y preguntas educativas.</p></a>
+<a class="doc" href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/example-atlas.html" target="_blank" rel="noopener"><small>03 · ATLAS DE CASOS PÚBLICOS</small><strong>Un mapa para seguir investigando</strong><p>Documentación y enlaces a catálogos, tareas, laboratorios, topología, adquisición y recursos.</p></a>
+<a class="doc" href="https://jricardoduran.github.io/kipu-lab/2026-12-10-kolibri-offline-ai/vivo.html" target="_blank" rel="noopener"><small>04 · COMUNICACIÓN VIVA</small><strong>Kipu × Kolibri</strong><p>Una página cuya organización consulta sus propias trayectorias y publicaciones.</p></a>
+<a class="doc" href="https://github.com/jricardoduran/kipu-lab/blob/main/05-kobalt-store-minimo/README.md" target="_blank" rel="noopener"><small>05 · UN PRINCIPIO IMPORTANTE</small><strong>Ausencia, residuo mínimo e identidad</strong><p>Por qué un precio desconocido no debe representarse como cero y cuándo no duplicar información.</p></a>
+<a class="doc" href="https://github.com/jricardoduran/kipu-lab/tree/main/education-topology" target="_blank" rel="noopener"><small>06 · ESTA MISMA REALIZACIÓN</small><strong>Education como trayectoria</strong><p>La interfaz que lees es un material identificado por SHA-256 y seleccionado mediante la topología Kipu.</p></a>
+</div>
+<div style="margin-top:26px" class="english"><details><summary>English overview · For international educators and researchers</summary><p><strong>Kipu is an experimental architecture for preserving a history of recognized events and deriving different representations from the same underlying continuity.</strong> A trajectory preserves ordered records; its topology organizes identities and references; questions select the view, historical cut, or material relevant to a purpose.</p><p>For education, this suggests research directions for portable learning libraries, selective acquisition of resources, distinct personal learning histories, and teacher-guided or learner-led pathways. It does not imply that every learning problem is solved by the same kernel, that learner activity is proof of mastery, or that content becomes available offline without prior acquisition.</p><p>Our public evidence includes an historical product catalog, a task history rendered as different interfaces, recursive K5B examples, a local education prototype, and four education-oriented experiments motivated by the public work of Learning Equality. These are independent demonstrations, not a deployed Kolibri integration. We hope to complement existing educational tools rather than replace them.</p><p><a href="https://github.com/jricardoduran/kipu-lab/blob/main/2026-12-10-kolibri-offline-ai/conceptual-foundations.md" target="_blank" rel="noopener">Read the full English mathematical foundations ↗</a></p></details></div>
+<div style="margin-top:32px;max-width:810px"><h3 style="font-size:25px">Preguntas frecuentes</h3>
+<details class="faq"><summary>¿Kipu es una plataforma para estudiantes o un reemplazo de Kolibri?</summary><p>No. Es una investigación arquitectónica. Education es un demostrador que explica propiedades de trayectorias y consultas; no reemplaza la planificación pedagógica, la gestión de cursos ni los mecanismos de Kolibri.</p></details>
+<details class="faq"><summary>¿Un hash me dice si algo es seguro o quién tiene permiso?</summary><p>No. Reconocer el hash identifica exactamente unos bytes; no autentica una persona ni autoriza una escritura. La admisión y la política de autoridad son responsabilidades distintas.</p></details>
+<details class="faq"><summary>¿Si una dimensión no tiene valor, equivale a cero?</summary><p>No. Ausencia de asignación significa que no tenemos ese valor constituido bajo el contrato; cero puede ser un hecho conocido y diferente. Por eso no debemos fabricar campos para ocultar una ausencia.</p></details>
+<details class="faq"><summary>¿Las versiones o vistas derivadas salen gratis?</summary><p>No. Requieren reconocimiento, interpretación, cómputo y, a veces, cachés e índices. Lo que queremos evitar es constituir nuevas fuentes de verdad cuando la información puede reconstruirse de forma verificable.</p></details>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><div class="logo" style="color:#eafcf7"><span class="kmark" style="background:#1c4b53">K</span><span>KOBALT / EDUCATION<small>INVESTIGACIÓN ABIERTA · COLOMBIA</small></span></div><p style="max-width:520px;color:#96b7b9;font-size:12px;margin-top:15px">Conocimiento que puede conservarse, transformarse y compartirse. Una invitación a experimentar con rigor, imaginación y espíritu de cooperación.</p></div><div style="font-size:12px"><a href="https://github.com/jricardoduran/kipu-lab" target="_blank" rel="noopener">Kipu Lab ↗</a><br><a href="https://kobaltsoftware.co" target="_blank" rel="noopener">Kobalt Software ↗</a><br><small>Education · Guía explicativa 2026</small></div></div></footer>
+<script>/* Qipu K2P: natural canónico, MSB primero. Independiente de entidades. */
+'use strict';
+window.Qipu = window.Qipu || {};
+Qipu.K2P = (() => {
+  const need = (ok,msg='K2P inválido') => {if(!ok) throw Error(msg);};
+  function encode(n,w=4){need(Number.isSafeInteger(n)&&n>=0,'Natural fuera de dominio');need(Number.isInteger(w)&&w>=1&&w<=8,'Perfil W inválido');const b=n.toString(2),k=b.length;need(k<=2**w,'Natural fuera del perfil');return (k-1).toString(2).padStart(w,'0')+b;}
+  class Writer {
+    constructor(){this.parts=[];}
+    n(n,w=4){this.parts.push(encode(n,w));return this;}
+    text(s){need(typeof s==='string','Texto requerido');const b=new TextEncoder().encode(s);need(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b)===s,'Unicode no válido');this.n(b.length,6);for(const x of b)this.parts.push(x.toString(2).padStart(8,'0'));return this;}
+    bytes(){let s=this.parts.join('');s=s.padEnd(Math.ceil(s.length/8)*8,'0');return Uint8Array.from(s.match(/.{8}/g)||[],x=>parseInt(x,2));}
+  }
+  class Reader {
+    constructor(bytes){this.b=bytes;this.p=0;}
+    take(k){need(this.p+k<=this.b.length*8,'Campo truncado');let n=0n;for(let j=0;j<k;j++,this.p++)n=(n<<1n)|BigInt((this.b[this.p>>3]>>(7-(this.p&7)))&1);return n;}
+    n(w=4){const k=Number(this.take(w))+1;need(k<=53,'Natural fuera del dominio seguro');const n=Number(this.take(k));need(n.toString(2).length===k,'Natural no canónico');return n;}
+    text(){const k=this.n(6);need(k<=Math.floor((this.b.length*8-this.p)/8),'Texto truncado');const b=new Uint8Array(k);for(let j=0;j<k;j++)b[j]=Number(this.take(8));return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b);}
+    finish(){const k=this.b.length*8-this.p;need(k<8&&this.take(k)===0n,'Padding no canónico');}
+  }
+  return {encode,Writer,Reader,need};
+})();
+
+;
+/* K4B: W8 | L (k bytes) | B | H256. H compromete dominio + encabezado + B. */
+'use strict';
+Qipu.K4B = (()=>{
+ const {need}=Qipu.K2P, MAX=1048576;
+ const cat=(...parts)=>{const b=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let i=0;for(const p of parts){b.set(p,i);i+=p.length;}return b;};
+ const domain=s=>new TextEncoder().encode(s+'\0');
+ const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ const hash=async b=>{need(globalThis.crypto?.subtle,'Web Crypto no disponible: abra en localhost o HTTPS');return new Uint8Array(await crypto.subtle.digest('SHA-256',b));};
+ function lengthBytes(n){need(Number.isInteger(n)&&n>=0&&n<=MAX,'Longitud fuera de límite');let k=n<=255?1:n<=65535?2:3;const a=new Uint8Array(k+1);a[0]=k-1;for(let j=k;j>0;j--){a[j]=n&255;n=Math.floor(n/256);}return a;}
+ async function seal(body,prefix=new Uint8Array(),d='QIPU-K4B-1'){need(body instanceof Uint8Array,'Cuerpo binario requerido');const p=cat(prefix,lengthBytes(body.length),body);return cat(p,await hash(cat(domain(d),p)));}
+ async function read(bytes,offset=0,prefixSize=0,d='QIPU-K4B-1'){
+  need(Number.isSafeInteger(offset)&&offset>=0&&offset<=bytes.length,'Offset inválido');const start=offset;let p=offset+prefixSize;need(p<bytes.length,'Encabezado truncado');const k=bytes[p++]+1;need(k<=4&&p+k<=bytes.length,'Ancho inválido o truncado');let n=0;for(let j=0;j<k;j++)n=n*256+bytes[p++];need(n<=MAX&&lengthBytes(n)[0]===k-1,'Longitud no canónica');const end=p+n,stop=end+32;need(stop<=bytes.length,'Registro truncado');const h=await hash(cat(domain(d),bytes.subarray(start,end)));need(equal(h,bytes.subarray(end,stop)),'Hash no coincide');return {prefix:bytes.slice(start,start+prefixSize),body:bytes.slice(p,end),end:stop,hash:h};
+ }
+ return {seal,read,cat,equal,MAX};
+})();
+
+;
+/* K5B: composición de reconocimiento T16 con K4B; dominio separado. */
+'use strict';
+Qipu.K5B=(()=>{const {need}=Qipu.K2P;return {
+ async seal(t,b){need(Number.isInteger(t)&&t>=0&&t<=65535,'Tratamiento inválido');return Qipu.K4B.seal(b,Uint8Array.of(t>>8,t&255),'QIPU-K5B-1');},
+ async read(b,p=0){const r=await Qipu.K4B.read(b,p,2,'QIPU-K5B-1');return {...r,t:r.prefix[0]*256+r.prefix[1]};}
+};})();
+
+;
+'use strict';
+// Almacén físico independiente. No conoce Qipu, codecs, productos ni vectores.
+// En v3: head y chunks son una sola transacción. Solo se escribe en [count,next.count).
+const AlmacenTrayectoria=(()=>{
+ const need=(ok,message)=>{if(!ok)throw Error(message);};
+ const hash=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b)); // solo migración v2
+ const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+ // PERSISTENCIA. Contrato interno append-only: readAfter(head), commit(head, anexos, next).
+ // La cabeza es una materialización reconstruible del corte, NO una nueva autoridad.
+ const emptyHead=()=>({count:0,size:0,cutHash:'0'.repeat(64)});
+ const sameHead=(a,b)=>a.count===b.count&&a.size===b.size&&a.cutHash===b.cutHash;
+ function checkHead(h){need(h&&Number.isSafeInteger(h.count)&&h.count>=0&&Number.isSafeInteger(h.size)&&h.size>=0&&/^[0-9a-f]{64}$/.test(h.cutHash),'Cabeza inválida');if(!h.count)need(sameHead(h,emptyHead()),'Cabeza vacía incoherente');return h;}
+ function checkSuffix(from,head,annexes){checkHead(from);checkHead(head);need(Array.isArray(annexes),'Anexos inválidos');need(head.count>=from.count&&head.size>=from.size,'Historia retrocedió');need(annexes.length===head.count-from.count&&annexes.every(a=>a instanceof Uint8Array&&a.length>0)&&annexes.reduce((n,a)=>n+a.length,0)===head.size-from.size,'Sufijo físico incoherente');if(!annexes.length)need(sameHead(from,head),'Cabeza divergente');}
+ function checkAppend(from,annexes,next){need(annexes.length>0,'Anexo vacío');checkSuffix(from,next,annexes);}
+ function concatAnnexes(annexes){const b=new Uint8Array(annexes.reduce((n,a)=>n+a.length,0));let p=0;for(const a of annexes){b.set(a,p);p+=a.length;}return b;}
+ // El almacén v3 no interpreta comercio ni vuelve a calcular hashes. Solo el motor validado
+ // construye next. put() en posiciones no constituidas y actualización de cabeza pertenecen a la misma transacción.
+ function memory(){let head=emptyHead(),chunks=[],metrics={reads:0,readAnnexes:0,readBytes:0,commits:0};
+  const readAfter=async(from=emptyHead())=>{const h={...head};need(from.count<=h.count,'Historia retrocedió');const annexes=chunks.slice(from.count).map(x=>x.slice());checkSuffix(from,h,annexes);metrics.reads++;metrics.readAnnexes+=annexes.length;metrics.readBytes+=h.size-from.size;return {head:h,annexes};};
+  return {readAfter,load:async()=>concatAnnexes((await readAfter()).annexes),commit:async(from,annexes,next)=>{checkAppend(from,annexes,next);if(!sameHead(head,from))return false;const copies=annexes.map(x=>x.slice());for(const a of copies)chunks.push(a);head={...next};metrics.commits++;return true;},metrics:()=>({...metrics})};}
+ function validName(name){need(typeof name==='string'&&name.trim()&&name.length<=100,'Nombre de trayectoria inválido');}
+ function dbOpen(dbName,upgrade){return new Promise((res,rej)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>upgrade(r.result);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(Error('Apertura IndexedDB bloqueada'));});}
+ // Lectores de migración, deliberadamente sin escritura.
+ async function openLegacy(name){validName(name);const db=await dbOpen('kipu-arquitecto-trayectorias-lab-v1',d=>d.createObjectStore('trayectorias'));return {load:()=>new Promise((res,rej)=>{const tx=db.transaction('trayectorias'),r=tx.objectStore('trayectorias').get(name);tx.oncomplete=()=>res(r.result??new Uint8Array());tx.onabort=()=>rej(tx.error??Error('Lectura abortada'));}),close:()=>db.close()};}
+ async function openV2(name){validName(name);const db=await dbOpen('kipu-vectorial-append-v2',d=>{d.createObjectStore('heads');d.createObjectStore('chunks');});return {load:async()=>{const {h,chunks}=await new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks']),h=tx.objectStore('heads').get(name),r=tx.objectStore('chunks').getAll(IDBKeyRange.bound([name,0],[name,Number.MAX_SAFE_INTEGER]));tx.oncomplete=()=>res({h:h.result,chunks:r.result});tx.onabort=()=>rej(tx.error??Error('Lectura abortada'));});const raw=concatAnnexes(chunks);need((h?.size??0)===raw.length&&(h?.count??0)===chunks.length,'Índice v2 incoherente');if(h)need(h.hash===hex(await hash(raw)),'Hash v2 incoherente');return raw;},close:()=>db.close()};}
+ async function open(name){validName(name);const db=await dbOpen('kipu-vectorial-append-v3',d=>{d.createObjectStore('heads');d.createObjectStore('chunks');});const metrics={reads:0,readAnnexes:0,readBytes:0,commits:0};
+  function readAfter(from=emptyHead()){checkHead(from);return new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks']),hr=tx.objectStore('heads').get(name);let head,annexes=[],failure;hr.onsuccess=()=>{try{head=checkHead(hr.result??emptyHead());need(from.count<=head.count,'Historia retrocedió');if(from.count<head.count){const r=tx.objectStore('chunks').openCursor(IDBKeyRange.bound([name,from.count],[name,head.count-1]));r.onsuccess=()=>{try{const c=r.result;if(c){need(c.key[1]===from.count+annexes.length,'Frontera física discontinua');annexes.push(c.value);c.continue();}}catch(e){failure=e;tx.abort();}};}}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>{try{checkSuffix(from,head,annexes);metrics.reads++;metrics.readAnnexes+=annexes.length;metrics.readBytes+=head.size-from.size;res({head,annexes});}catch(e){rej(e);}};tx.onabort=()=>rej(failure??tx.error??Error('Lectura abortada'));});}
+  function commit(from,annexes,next){checkAppend(from,annexes,next);return new Promise((res,rej)=>{const tx=db.transaction(['heads','chunks'],'readwrite'),heads=tx.objectStore('heads'),r=heads.get(name);let won=false,failure;r.onsuccess=()=>{try{const current=checkHead(r.result??emptyHead());if(!sameHead(current,from))return;const os=tx.objectStore('chunks');annexes.forEach((a,i)=>os.put(a.slice(),[name,from.count+i]));heads.put({...next},name);won=true;}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>{if(won)metrics.commits++;res(won);};tx.onabort=()=>rej(failure??tx.error??Error('Escritura abortada'));});}
+  return {readAfter,commit,load:async()=>concatAnnexes((await readAfter()).annexes),metrics:()=>({...metrics}),close:()=>db.close()};}
+ return {emptyHead,sameHead,checkHead,checkSuffix,concatAnnexes,memory,open,openLegacy,openV2};
+})();
+
+;
+'use strict';
+// Kipu · Núcleo constitutivo 1.0.0
+// CONSERVA y CONSTITUYE. No ejecuta nada de ninguna aplicación: no evalúa expresiones, no ejecuta código,
+// no conoce contratos. Sabe: tablas, entidades y vectores tipados; dos efectos (asignar, sumar); árboles
+// genéricos con símbolos internados por primera aparición; anexos sellados, cortes derivados, CAS por cabeza.
+// Su único vocabulario reflexivo es §Dimension (qué clase y álgebra tendrá un vector cuando aparezca).
+// Interpretar y ejecutar pertenece al AMBIENTE que la trayectoria declara (ver ambiente.js).
+const Nucleo = (() => {
+  const { Writer, Reader, need } = Qipu.K2P, { cat } = Qipu.K4B, ALM = AlmacenTrayectoria;
+  const TIPO = 65101, RECURSIVO = 65102, DIM = '§Dimension';
+  const CLASES = ['texto', 'natural', 'entero', 'booleano', 'referencia', 'arbol', 'codigo'];
+  const [TXT, NAT, INT, BOO, REF, ARB, COD] = [0, 1, 2, 3, 4, 5, 6];
+  const ENC = new TextEncoder(), DEC = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  const unhex = h => Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16)));
+  const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+  const stable = x => Array.isArray(x) ? x.map(stable) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, stable(x[k])])) : x;
+  const safe = x => (need(Number.isSafeInteger(x), 'Entero fuera de dominio seguro'), x);
+
+  // ───────── Geometría ─────────
+  const cero = () => ({ tables: [], tix: new Map(), sym: [], six: new Map(), count: 0, batches: 0, size: 0, hijos: new Map(), geos: new Map(), receipts: new Map(), cuts: ['0'.repeat(64)], escritas: [] });
+  const copiarGeometria = s => ({tables:s.tables.map(t=>({...t,ents:t.ents.slice(),eix:new Map(t.eix),vecs:t.vecs.map(v=>({...v,values:new Map(v.values)})),vix:new Map(t.vix)})),tix:new Map(s.tix),sym:s.sym.slice(),six:new Map(s.six)});
+  // Una extensión exclusivamente interior comparte la geometría inalterada del padre.
+  const clonar = (s, geometria=true) => ({...s,...(geometria?copiarGeometria(s):{}),hijos:new Map(s.hijos),geos:new Map(s.geos),receipts:new Map(s.receipts),cuts:s.cuts.slice(),escritas:s.escritas.slice()});
+  const tabla = (g, n) => { const i = g.tix.get(n); return i === undefined ? null : g.tables[i]; };
+  const vector = (t, n) => { const i = t?.vix.get(n); return i === undefined ? null : t.vecs[i]; };
+  function posicion(g, tn, e) { const t = tabla(g, tn); if (!t || e === null || e === undefined) return -1;
+    if (typeof e === 'number') return Number.isSafeInteger(e) && e >= 0 && e < t.ents.length ? e : -1; return t.eix.get(e) ?? -1; }
+  const almacenado = (g, tn, i, d) => { const v = vector(tabla(g, tn), d); return v && v.values.has(i) ? v.values.get(i) : null; };
+  function fila(g, tn, i) { const t = tabla(g, tn), o = Object.create(null); for (const v of t.vecs) if (v.values.has(i)) o[v.name] = v.values.get(i); return o; }
+  const filas = (g, tn) => { const t = tabla(g, tn); return t ? t.ents.map((e, i) => ({ e, i, v: fila(g, tn, i) })) : []; };
+  function declaradas(g) { const m = new Map();
+    for (const { v } of filas(g, DIM)) if (v.tabla && v.nombre && CLASES.includes(v.clase))
+      m.set(v.tabla + '\0' + v.nombre, { clase: CLASES.indexOf(v.clase), algebra: v.algebra === 'contador' ? 1 : 0, destino: v.destino ?? null });
+    return m; }
+
+  // ───────── Árboles genéricos: listas, símbolos (internados), naturales, enteros, booleanos, nulo ─────────
+  // El núcleo sabe qué es un árbol; no qué significa. El ambiente le da significado.
+  const internar = (g, s) => { if (!g.six.has(s)) { need(ENC.encode(s).length <= 4096, 'Símbolo demasiado largo'); g.six.set(s, g.sym.length); g.sym.push(s); } };
+  function validarArbol(x, depth = 0, cnt = { n: 0 }) { need(depth < 256 && ++cnt.n < 100000, 'Árbol demasiado grande');
+    if (Array.isArray(x)) x.forEach(y => validarArbol(y, depth + 1, cnt));
+    else need(x === null || typeof x === 'string' || typeof x === 'boolean' || Number.isSafeInteger(x), 'Nodo de árbol inválido'); }
+  const bit = (w, x) => w.parts.push(x ? '1' : '0');
+  function escribirArbol(w, g, x) {
+    if (Array.isArray(x)) { w.n(0); w.n(x.length, 6); for (const y of x) escribirArbol(w, g, y); }
+    else if (typeof x === 'string') { w.n(1); const i = g.six.get(x); if (i !== undefined) { bit(w, 1); w.n(i, 6); } else { bit(w, 0); w.text(x); internar(g, x); } }
+    else if (typeof x === 'number') { if (x >= 0) { w.n(2); w.n(x, 6); } else { w.n(3); w.n(-x, 6); } }
+    else if (typeof x === 'boolean') { w.n(4); w.n(+x); } else w.n(5);
+  }
+  function leerArbol(r, g, depth = 0) { need(depth < 256, 'Árbol demasiado profundo'); const k = r.n();
+    if (k === 0) { const n = r.n(6); need(n <= 100000, 'Lista demasiado larga'); const out = []; for (let j = 0; j < n; j++) out.push(leerArbol(r, g, depth + 1)); return out; }
+    if (k === 1) { if (r.take(1) === 1n) { const i = r.n(6); need(i < g.sym.length, 'Símbolo inexistente'); return g.sym[i]; }
+      const s = r.text(); need(!g.six.has(s), 'Símbolo redundante'); internar(g, s); return s; }
+    if (k === 2) return r.n(6); if (k === 3) return -r.n(6); if (k === 4) { const b = r.n(); need(b <= 1, 'Booleano inválido'); return !!b; }
+    need(k === 5, 'Nodo desconocido'); return null; }
+  const internarArbol = (g, x) => { if (Array.isArray(x)) x.forEach(y => internarArbol(g, y)); else if (typeof x === 'string') internar(g, x); };
+
+  function validarValor(clase, x, g, destino) {
+    if (clase === TXT) need(typeof x === 'string' && x.length > 0 && ENC.encode(x).length <= 4096, 'Texto inválido');
+    else if (clase === NAT) need(Number.isSafeInteger(x) && x >= 0, 'Natural inválido');
+    else if (clase === INT) need(Number.isSafeInteger(x), 'Entero inválido');
+    else if (clase === BOO) need(typeof x === 'boolean', 'Booleano inválido');
+    else if (clase === REF) need(posicion(g, destino, x) === x, 'Referencia inexistente a ' + destino);
+    else if (clase === ARB) validarArbol(x);
+    else if (clase === COD) need(typeof x === 'string' && x.length > 0, 'Código inválido');
+    else throw Error('Clase desconocida'); }
+  const compatibleAlgebra = (clase, algebra) => need((algebra === 0 || algebra === 1) && (algebra !== 1 || clase === NAT || clase === INT), 'Álgebra incompatible con clase');
+  const claseDe = x => typeof x === 'string' ? TXT : typeof x === 'boolean' ? BOO : Number.isSafeInteger(x) ? (x >= 0 ? NAT : INT) : Array.isArray(x) ? ARB : need(false, 'Valor sin clase');
+
+  // Un efecto. Lo usan igual la planificación, la codificación y el recorrido.
+  function aplicar(g, rec, marcas) {
+    if (rec.op === 'asignar') {
+      let ti = g.tix.get(rec.t); if (ti === undefined) { ti = g.tables.length; need(ti < 65536 && typeof rec.t==='string' && rec.t && !rec.t.includes('\0') && ENC.encode(rec.t).length <= 200, 'Tabla inválida');
+        g.tables.push({ name: rec.t, ents: [], eix: new Map(), vecs: [], vix: new Map() }); g.tix.set(rec.t, ti); }
+      const t = g.tables[ti]; let i = typeof rec.e === 'number' ? rec.e : t.eix.get(rec.e);
+      if (i === undefined) { need(typeof rec.e === 'string' && rec.e && !rec.e.includes('\0') && ENC.encode(rec.e).length <= 200, 'Identidad inválida'); i = t.ents.length; t.ents.push(rec.e); t.eix.set(rec.e, i); }
+      need(i >= 0 && i < t.ents.length, 'Entidad inexistente');
+      let v = vector(t, rec.d);
+      if (!v) { need(rec.meta && typeof rec.d==='string' && rec.d && !rec.d.includes('\0') && ENC.encode(rec.d).length <= 200, 'Vector nuevo sin clase'); const decl = declaradas(g).get(rec.t + '\0' + rec.d);
+        if (decl) need(decl.clase === rec.meta.clase && decl.algebra === rec.meta.algebra && decl.destino === (rec.meta.destino ?? null), 'Vector contradice su declaración: ' + rec.d);
+        compatibleAlgebra(rec.meta.clase, rec.meta.algebra);
+        v = { name: rec.d, clase: rec.meta.clase, algebra: rec.meta.algebra, destino: rec.meta.destino ?? null, values: new Map() }; t.vix.set(rec.d, t.vecs.length); t.vecs.push(v); }
+      validarValor(v.clase, rec.v, g, v.destino); if (v.clase === ARB) internarArbol(g, rec.v);
+      v.values.set(i, rec.v); marcar(marcas, rec.t, i, rec.d);
+    } else if (rec.op === 'sumar') {
+      const t = tabla(g, rec.t), v = vector(t, rec.d), i = posicion(g, rec.t, rec.e);
+      need(t && v && i >= 0, 'Coordenada inexistente'); need(v.algebra === 1, 'Solo un contador admite sumar: ' + rec.d); need(v.values.has(i), 'Contador sin valor');
+      compatibleAlgebra(v.clase, v.algebra); const n = safe(v.values.get(i) + rec.v); if (v.clase === NAT) need(n >= 0, 'Contador negativo: ' + rec.d); validarValor(v.clase, n, g, v.destino); v.values.set(i, n); marcar(marcas, rec.t, i, rec.d);
+    } else throw Error('Efecto desconocido');
+    g.count++;
+  }
+  function marcar(m, t, i, d) { if (!m) return; if (!m.filas.has(t)) m.filas.set(t, new Set()); m.filas.get(t).add(i); m.celdas.add(t + '\0' + i + '\0' + d); }
+
+  // ───────── Codificación (referencias mixtas: índice si existe, nombre en la primera aparición) ─────────
+  function refEscribir(w, ix, len, name) { if (typeof name === 'number') { need(name < len, 'Índice inexistente'); bit(w, 1); w.n(name, 6); return; }
+    const i = ix.get(name); if (i !== undefined) { bit(w, 1); w.n(i, 6); } else { bit(w, 0); w.text(name); } }
+  function refLeer(r, list, ix) { if (r.take(1) === 1n) { const i = r.n(6); need(i < list.length, 'Referencia inexistente'); return i; }
+    const name = r.text(); need(!ix.has(name), 'Nombre redundante'); return name; }
+  function escribirValor(w, g, clase, x) { if (clase === TXT || clase === COD) w.text(x); else if (clase === NAT || clase === REF) w.n(x, 6);
+    else if (clase === INT) { w.n(x < 0 ? 1 : 0); w.n(Math.abs(x), 6); } else if (clase === BOO) w.n(+x); else escribirArbol(w, g, x); }
+  function leerValor(r, g, clase) { if (clase === TXT || clase === COD) return r.text(); if (clase === NAT || clase === REF) return r.n(6);
+    if (clase === INT) { const s = r.n(), m = r.n(6); return s ? -m : m; } if (clase === BOO) { const x = r.n(); need(x <= 1, 'Booleano inválido'); return !!x; } return leerArbol(r, g); }
+  function codificar(g0, recs, compacto = false) { const g = clonar(g0), w = new Writer(); w.n(recs.length, 6);
+    for (let j=0;j<recs.length;j++) { const rec=recs[j];
+      const t0=tabla(g,rec.t), v0=vector(t0,rec.d), i0=posicion(g,rec.t,rec.e);
+      if(compacto && rec.op==='asignar' && v0 && v0.clase!==ARB && i0>=0){
+        let k=j+1, last=i0; while(k<recs.length){const a=recs[k], i=posicion(g,a.t,a.e);if(a.op!=='asignar'||a.t!==rec.t||a.d!==rec.d||i<=last)break;last=i;k++;}
+        if(k-j>=3){w.n(2);w.n(g.tix.get(rec.t),6);w.n(t0.vix.get(rec.d),6);w.n(k-j,6);last=-1;
+          for(let l=j;l<k;l++){const a=recs[l],i=posicion(g,a.t,a.e);w.n(i-last-1,6);escribirValor(w,g,v0.clase,a.v);aplicar(g,a,null);last=i;}j=k-1;continue;}
+      }
+      if (rec.op === 'asignar') { w.n(0); refEscribir(w, g.tix, g.tables.length, rec.t); const t = tabla(g, rec.t);
+        refEscribir(w, t?.eix ?? new Map(), t?.ents.length ?? 0, rec.e); const v = vector(t, rec.d); refEscribir(w, t?.vix ?? new Map(), t?.vecs.length ?? 0, rec.d);
+        let clase = v?.clase; if (!v) { clase = rec.meta.clase; w.n(clase); bit(w, rec.meta.algebra); if (clase === REF) w.text(rec.meta.destino); }
+        escribirValor(w, g, clase, rec.v);
+      } else { const t = tabla(g, rec.t); w.n(1); w.n(g.tix.get(rec.t), 6); w.n(posicion(g, rec.t, rec.e), 6); w.n(t.vix.get(rec.d), 6); w.n(rec.v < 0 ? 1 : 0); w.n(Math.abs(rec.v), 6); }
+      aplicar(g, rec, null); }
+    return w.bytes(); }
+  function decodificar(g, bytes, marcas, compacto = false) { const r = new Reader(bytes), n = r.n(6);
+    for (let j = 0; j < n; j++) { const tag = r.n(); let rec;
+      if (tag === 0) { const ti = refLeer(r, g.tables, g.tix), tname = typeof ti === 'number' ? g.tables[ti].name : ti, t = tabla(g, tname);
+        const ei = refLeer(r, t?.ents ?? [], t?.eix ?? new Map()), di = refLeer(r, t?.vecs ?? [], t?.vix ?? new Map());
+        let meta = null, clase; if (typeof di === 'number') clase = t.vecs[di].clase;
+        else { clase = r.n(); need(clase < CLASES.length, 'Clase inválida'); meta = { clase, algebra: Number(r.take(1)), destino: clase === REF ? r.text() : null }; }
+        rec = { op: 'asignar', t: tname, e: ei, d: typeof di === 'number' ? t.vecs[di].name : di, meta, v: leerValor(r, g, clase) };
+      } else if (tag === 1) { const t = g.tables[r.n(6)]; need(t, 'Tabla inexistente'); const e = r.n(6), di = r.n(6); need(t.vecs[di], 'Vector inexistente');
+        const s = r.n(), m = r.n(6); rec = { op: 'sumar', t: t.name, e, d: t.vecs[di].name, v: s ? -m : m };
+      } else if(tag===2&&compacto){const t=g.tables[r.n(6)];need(t,'Tabla inexistente');const v=t.vecs[r.n(6)], cantidad=r.n(6);need(v&&v.clase!==ARB&&cantidad>=3&&cantidad<=n-j,'Columna inválida');let i=-1;for(let l=0;l<cantidad;l++){i+=r.n(6)+1;need(i<t.ents.length,'Posición de columna inválida');aplicar(g,{op:'asignar',t:t.name,e:i,d:v.name,v:leerValor(r,g,v.clase)},marcas);}j+=cantidad-1;continue;
+      } else throw Error('Efecto desconocido');
+      aplicar(g, rec, marcas); }
+    r.finish(); }
+
+  // T65102: envolvente estructural. TLV explícito; 0 local compacto, 1 montar, 2 extender hijo.
+  // El nombre local se conserva al montar; en extensión se utiliza su posición estable.
+  const u32=n=>{need(Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff,'Longitud inválida');const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n);return b;};
+  const blob=b=>cat(u32(b.length),b);
+  const headDe=s=>({count:s.batches,size:s.size,cutHash:s.cuts.at(-1)});
+  const nombreHijo=n=>need(typeof n==='string'&&n.length>0&&!n.includes('\0')&&ENC.encode(n).length<=200&&DEC.decode(ENC.encode(n))===n,'Nombre interior inválido');
+  function hijo(g,n){return g.hijos.get(n);}
+  // Geometría interior: coordenadas locales, sin historia/cabeza propia. Se copia solo la ruta intervenida.
+  function geo(g,ruta){for(const n of ruta){g=g.geos.get(n)?.s;need(g,'Geometría interior inexistente');}return g;}
+  function modificarGeo(g,ruta,fn){if(!ruta.length){fn(g);return;}const [n,...resto]=ruta,h=g.geos.get(n);need(h,'Geometría interior inexistente');const s=clonar(h.s);modificarGeo(s,resto,fn);g.geos.set(n,{...h,s});}
+  function abrirGeo(g,ruta,n){nombreHijo(n);modificarGeo(g,ruta,x=>{need(!x.geos.has(n),'Geometría ya constituida');x.geos.set(n,{nombre:n,posicion:x.geos.size,s:cero()});});}
+  function posicionesGeo(g,ruta){need(Array.isArray(ruta)&&ruta.length<=64,'Ruta geométrica inválida');return cat(u32(ruta.length),...ruta.map(n=>{const h=g.geos.get(n);need(h,'Geometría interior inexistente');g=h.s;return u32(h.posicion);}));}
+  function nombresGeo(g,num){const n=num();need(n<=64,'Ruta geométrica demasiado profunda');const ruta=[];for(let i=0;i<n;i++){const h=[...g.geos.values()][num()];need(h,'Posición geométrica inexistente');ruta.push(h.nombre);g=h.s;}return ruta;}
+
+  function montar(g,n){nombreHijo(n);need(!g.hijos.has(n),'Interior ya constituido');g.hijos.set(n,{nombre:n,posicion:g.hijos.size,s:cero(),anexos:[]});}
+  async function extenderHijo(g,n,a,validar,depth){const h=hijo(g,n);need(h,'Interior inexistente');const s=await extender(h.s,a,validar,depth+1);g.hijos.set(n,{...h,s,anexos:[...h.anexos,a.slice()]});}
+  async function leerMixto(g,bytes,marcas,validar,depth){let p=0,local=false;const take=n=>{need(n<=bytes.length-p,'Envolvente truncada');const b=bytes.subarray(p,p+n);p+=n;return b;};const num=()=>new DataView(take(4).slice().buffer).getUint32(0);const data=()=>take(num());const n=num();need(n>0&&n<=bytes.length-p,'Operaciones interiores inválidas');
+    for(let i=0;i<n;i++){const tag=take(1)[0];if(tag===0){if(!local){Object.assign(g,copiarGeometria(g));local=true;}decodificar(g,data(),marcas,true);}else if(tag===1)montar(g,DEC.decode(data()));else if(tag===2){const name=[...g.hijos.keys()][num()];need(name!==undefined,'Posición interior inexistente');await extenderHijo(g,name,data(),validar,depth);}else if(tag===3){const ruta=nombresGeo(g,num),n=DEC.decode(data());need(ruta.length<64,'Profundidad geométrica excedida');abrirGeo(g,ruta,n);marcas.celdas.add('§GeometriaInterior\0'+ruta.join('/')+'\0*');}else if(tag===4){const ruta=nombresGeo(g,num),b=data();need(ruta.length>0,'Ruta interior requerida');const key=JSON.stringify(ruta),m=marcas.geos.get(key)?.m??{filas:new Map(),celdas:new Set()};modificarGeo(g,ruta,x=>decodificar(x,b,m,true));marcas.geos.set(key,{ruta,m});marcas.celdas.add('§GeometriaInterior\0'+ruta.join('/')+'\0*');}else throw Error('Operación interior desconocida');}need(p===bytes.length,'Residuo de envolvente');}
+  async function escribirMixto(s,ops,validar){const g=clonar(s,false), partes=[];let local=false;for(const o of ops){if(o.op==='local'){if(!local){Object.assign(g,copiarGeometria(g));local=true;}const recs=await o.plan(g);const b=codificar(g,recs,true);partes.push(Uint8Array.of(0),blob(b));decodificar(g,b,null,true);}else if(o.op==='montar'){montar(g,o.nombre);partes.push(Uint8Array.of(1),blob(ENC.encode(o.nombre)));}else if(o.op==='anexar'){const h=hijo(g,o.nombre);need(h,'Interior inexistente');need(o.expected&&o.next,'Se requieren ambas cabezas interiores');if(!ALM.sameHead(headDe(h.s),o.expected)){const e=Error('Corte interior cambió');e.code='CHILD_CONFLICT';throw e;}need(Array.isArray(o.anexos)&&o.anexos.length,'Sufijo interior vacío');for(const raw of o.anexos){const a=new Uint8Array(raw);await extenderHijo(g,o.nombre,a,validar,0);partes.push(Uint8Array.of(2),u32(h.posicion),blob(a));}need(ALM.sameHead(headDe(hijo(g,o.nombre).s),o.next),'Cabeza interior candidata inválida');}else if(o.op==='abrirGeo'){const ruta=o.ruta??[];need(ruta.length<64,'Profundidad geométrica excedida');const r=posicionesGeo(g,ruta);abrirGeo(g,ruta,o.nombre);partes.push(Uint8Array.of(3),r,blob(ENC.encode(o.nombre)));}else if(o.op==='geo'){need(o.ruta?.length>0,'Ruta interior requerida');const r=posicionesGeo(g,o.ruta),x=geo(g,o.ruta),b=codificar(x,await o.plan(x),true);modificarGeo(g,o.ruta,y=>decodificar(y,b,null,true));partes.push(Uint8Array.of(4),r,blob(b));}else throw Error('Operación mixta desconocida');}
+    // Cada operación de extensión puede incluir varios anexos. El contador describe los TLV, no las intenciones.
+    const n=ops.reduce((k,o)=>k+(o.op==='anexar'?o.anexos.length:1),0);need(n>0,'Transacción vacía');return cat(u32(n),...partes);}
+
+  function validarDimensiones(g){for (const {v} of filas(g,DIM)) { need(typeof v.tabla==='string'&&v.tabla&&typeof v.nombre==='string'&&v.nombre&&CLASES.includes(v.clase),'Declaración de dimensión inválida'); need(v.algebra===undefined||v.algebra==='asignacion'||v.algebra==='contador','Álgebra desconocida'); const clase=CLASES.indexOf(v.clase), algebra=v.algebra==='contador'?1:0; compatibleAlgebra(clase,algebra); if(clase===REF)need(typeof v.destino==='string'&&v.destino,'Referencia sin destino'); const real=vector(tabla(g,v.tabla),v.nombre); if(real)need(real.clase===clase&&real.algebra===algebra&&real.destino===(v.destino??null),'Declaración contradice vector constituido'); }}
+  // ───────── Recorrido: el ambiente puede aportar un validador (nivel total y determinista) ─────────
+  async function extender(s, anexo, validar, depth=0) {
+    need(depth<=64,'Profundidad física interior excedida');const f = await Qipu.K5B.read(anexo, 0); need((f.t === TIPO || f.t===RECURSIVO) && f.end === anexo.length, 'Anexo de otra gramática');
+    const b = f.body, n = b[0]; need(n > 0 && b.length >= 33 + n, 'Origen truncado');
+    const origin = DEC.decode(b.slice(1, 1 + n)); need(/^[A-Za-z0-9_.:-]{1,100}$/.test(origin),'Origen inválido'); need(!s.receipts.has(origin), 'Origen duplicado en historia');
+    const g = clonar(s,f.t===TIPO), marcas = { filas: new Map(), celdas: new Set(), geos:new Map() };
+    if(f.t===TIPO)decodificar(g,b.subarray(33+n),marcas);else await leerMixto(g,b.subarray(33+n),marcas,validar,depth);
+    validarDimensiones(g);for(const {ruta,m} of marcas.geos.values()){const x=geo(g,ruta);validarDimensiones(x);if(validar){let old=null;try{old=geo(s,ruta);}catch{}await validar(x,m.filas,old);}}
+    if (validar) await validar(g, marcas.filas, s);
+    const cut = hex(await sha(cat(unhex(s.cuts.at(-1)), anexo)));
+    g.receipts.set(origin, { origin, huella: hex(b.slice(1 + n, 33 + n)), posicion: s.batches, efectos: g.count - s.count, bytes: anexo.length, antes: s.cuts.at(-1), despues: cut });
+    g.batches = s.batches + 1; g.size=s.size+anexo.length; g.cuts.push(cut); g.escritas.push(marcas.celdas); return g; }
+  async function recorrer(raw, validar) { raw = new Uint8Array(raw); let s = cero(), p = 0;
+    while (p < raw.length) { const f = await Qipu.K5B.read(raw, p); s = await extender(s, raw.slice(p, f.end), validar); p = f.end; } return s; }
+  // Celdas escritas entre dos cortes de la MISMA historia (para conjuntos de lectura).
+  function escritasDesde(base, s) { need(s.cuts[base.batches] === base.cuts.at(-1), 'Historia sustituida');
+    const out = new Set(); for (let k = base.batches; k < s.batches; k++) for (const c of s.escritas[k]) out.add(c); return out; }
+
+  // ───────── Primitiva de asignación (ausencia no es asignación; sin novedad, sin efecto) ─────────
+  function planAsignar(g, emit, tn, e, dn, valor, forzada) {
+    if (valor === null || valor === undefined) return;
+    const v0 = vector(tabla(g, tn), dn), m = v0 ?? declaradas(g).get(tn + '\0' + dn) ?? { clase: forzada ?? claseDe(valor), algebra: 0, destino: null };
+    if (m.clase === REF && typeof valor === 'string') { const p = posicion(g, m.destino, valor); need(p >= 0, `«${valor}» no existe en ${m.destino}`); valor = p; }
+    const i = posicion(g, tn, e); if (i >= 0 && v0 && v0.values.has(i) && JSON.stringify(v0.values.get(i)) === JSON.stringify(valor)) return;
+    emit({ op: 'asignar', t: tn, e: i >= 0 ? i : e, d: dn, meta: v0 ? null : { clase: m.clase, algebra: m.algebra, destino: m.destino ?? null }, v: valor }); }
+  function emisor(s) { const g = clonar(s), recs = []; return { g, recs, emit: rec => { aplicar(g, rec, null); recs.push(rec); } }; }
+  const asignaciones = lista => s => { const E = emisor(s); for (const a of lista) planAsignar(E.g, E.emit, a.tabla, a.entidad, a.dimension, a.valor, a.clase === undefined ? undefined : CLASES.indexOf(a.clase)); return E.recs; };
+
+  // ───────── Preguntas que no requieren interpretación ─────────
+  function mostrar(g, tn, i) { const t = tabla(g, tn), o = Object.assign(Object.create(null),{ entidad: t.ents[i], posicion: i });
+    for (const v of t.vecs) if (v.values.has(i)) o[v.name] = v.clase === REF ? tabla(g, v.destino).ents[v.values.get(i)] : v.values.get(i); return o; }
+  function preguntarBase(g, q) {
+    switch (q.op) {
+      case 'tablas': return g.tables.map(t => ({ tabla: t.name, reflexiva: t.name.startsWith('§'), filas: t.ents.length,
+        dimensiones: t.vecs.map(v => ({ nombre: v.name, clase: CLASES[v.clase], algebra: v.algebra ? 'contador' : 'asignacion', destino: v.destino ?? undefined })) }));
+      case 'filas': { const t = tabla(g, q.tabla); return t ? t.ents.map((_, i) => mostrar(g, q.tabla, i)) : []; }
+      case 'fila': { const i = posicion(g, q.tabla, q.entidad); return i < 0 ? null : mostrar(g, q.tabla, i); }
+      case 'vector': { const v = vector(tabla(g, q.tabla), q.dimension); return v ? [...v.values].sort((a, b) => a[0] - b[0]) : []; }
+      case 'cabeza': return { anexos: g.batches, efectos: g.count, corte: g.cuts.at(-1) };
+      case 'cortes': return g.cuts.slice();
+      case 'geometrias': return [...g.geos.values()].map(h=>({nombre:h.nombre,posicion:h.posicion}));
+      case 'interiores': return [...g.hijos.values()].map(h=>({nombre:h.nombre,posicion:h.posicion,head:headDe(h.s)}));
+      case 'recibos': return [...g.receipts.values()];
+    }
+    return undefined; }
+
+  // ───────── API constitutiva ─────────
+  // escribir(planificar, origen, intencion): planificar(estado) → efectos; se reintenta sobre la cabeza nueva si el CAS pierde.
+  function api(store, { validar } = {}) {
+    let cache = null, cola = Promise.resolve(), bloqueada=null;
+    const enCola = fn => { const p = cola.then(fn); cola = p.catch(() => {}); return p; };
+    function suspender(e){bloqueada=e.message;const x=Error('RECOVERY_REQUIRED: '+bloqueada,{cause:e});x.code='RECOVERY_REQUIRED';return x;}
+    function guard(){if(bloqueada){const e=Error('RECOVERY_REQUIRED: '+bloqueada);e.code='RECOVERY_REQUIRED';throw e;}}
+    async function adquirir(base=null,seleccion=-1){const from=base?.head??ALM.emptyHead(),{head,annexes}=await store.readAfter(from);ALM.checkSuffix(from,head,annexes);let s=base?.s??cero(),elegido=s.batches===seleccion?s:null;for(const a of annexes){s=await extender(s,a,validar);if(s.batches===seleccion)elegido=s;}need(ALM.sameHead(headDe(s),head),'Corte derivado no coincide con la cabeza');return {head,s,annexes,elegido};}
+    async function estado(){guard();try{const x=await adquirir(cache);cache={head:x.head,s:x.s};return cache;}catch(e){throw suspender(e);}}
+    async function recuperar(){try{const anterior=cache?.head??null,x=await adquirir();const relacion=!anterior?'inicial':ALM.sameHead(anterior,x.head)?'igual':x.s.cuts[anterior.count]===anterior.cutHash?'extension':'sustitucion';cache={head:x.head,s:x.s};bloqueada=null;return {anterior,head:{...x.head},relacion};}catch(e){throw suspender(e);}}
+    async function completo(seleccion=-1){guard();try{const x=await adquirir(null,seleccion);if(cache)need(x.s.cuts[cache.head.count]===cache.head.cutHash,'Historia sustituida');return x;}catch(e){throw suspender(e);}}
+    async function historico(corte){guard();need(corte&&Number.isSafeInteger(corte.count)&&corte.count>=0&&/^[0-9a-f]{64}$/.test(corte.cutHash),'Corte histórico inválido');const x=await completo(corte.count);need(x.s.cuts[corte.count]===corte.cutHash,'Corte histórico no reconocido');const s=x.elegido;if(corte.size!==undefined)need(corte.size===s.size,'Tamaño histórico inválido');return {head:headDe(s),s,anexos:x.annexes.slice(0,corte.count)};}
+    async function escribir(planificar, origen, intencion, mixto=false) {
+      need(typeof origen === 'string' && /^[A-Za-z0-9_.:-]{1,100}$/.test(origen), 'Origen inválido');
+      const huella = await sha(ENC.encode(JSON.stringify(stable(intencion))));
+      for (let k = 0; k < 20; k++) { const { head, s } = await estado(), viejo = s.receipts.get(origen);
+        if (viejo) { need(viejo.huella === hex(huella), 'Mismo origen con otra intención'); return { ...viejo, repetido: true }; }
+        const recs = await planificar(s, k), o = ENC.encode(origen);let tipo=TIPO,b;
+        if(mixto){tipo=RECURSIVO;b=await escribirMixto(s,recs,validar);}else{b=codificar(s,recs);if(recs.some((r,i)=>i>=2&&r.op==='asignar'&&recs.slice(i-2,i).every(x=>x.op==='asignar'&&x.t===r.t&&x.d===r.d))){const c=codificar(s,recs,true);if(c.length+9<b.length){tipo=RECURSIVO;b=cat(u32(1),Uint8Array.of(0),blob(c));}}}
+        const anexo = await Qipu.K5B.seal(tipo, cat(Uint8Array.of(o.length), o, huella, b));
+        const next = await extender(s, anexo, validar), nh = headDe(next);
+        if (await store.commit(head, [anexo], nh)) { cache = { head: nh, s: next }; return { ...next.receipts.get(origen), repetido: false }; } }
+      throw Error('Conflicto de escritura persistente'); }
+    const uuid = () => (globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9-]/g, '');
+    // El adaptador traduce la transacción expresiva; el núcleo valida todos los hijos antes del CAS exterior.
+    const transaccion=(ops,origen=uuid())=>enCola(async()=>{const copia=structuredClone(ops),intencion=[];for(const o of copia){if(o.op==='local'||o.op==='geo')intencion.push({op:o.op,ruta:o.ruta,asignaciones:o.asignaciones});else if(o.op==='montar'||o.op==='abrirGeo')intencion.push(o);else if(o.op==='anexar'){const hs=[];for(const a of o.anexos)hs.push(hex(await sha(new Uint8Array(a))));intencion.push({op:o.op,nombre:o.nombre,expected:o.expected,next:o.next,huellas:hs});}else throw Error('Operación mixta desconocida');}return escribir(()=>copia.map(o=>o.op==='local'||o.op==='geo'?{...o,plan:asignaciones(o.asignaciones)}:o),origen,{transaccion:intencion},true);});
+    return { enCola, estado, escribir, uuid, transaccion,
+      recuperar:()=>enCola(recuperar), historico:c=>enCola(()=>historico(c)),
+      asignar: (lista, origen = uuid()) => enCola(() => escribir(asignaciones(lista), origen, { asignar: lista })),
+      preguntar: q => enCola(async () => { const r = preguntarBase((q.corte?await historico(q.corte):await estado()).s, q); need(r !== undefined, 'Pregunta que requiere un ambiente: ' + q.op); return structuredClone(r); }),
+      exportar: (corte=null) => enCola(async () => {guard();try{const x=corte?await historico(corte):await completo();return ALM.concatAnnexes(x.anexos??x.annexes);}catch(e){if(corte||e.code==='RECOVERY_REQUIRED')throw e;throw suspender(e);}}) }; }
+
+  async function restaurar(store, raw, validar) { raw = new Uint8Array(raw); const annexes = []; let p = 0, s = cero();
+    while (p < raw.length) { const f = await Qipu.K5B.read(raw, p); const a = raw.slice(p, f.end); s = await extender(s, a, validar); annexes.push(a); p = f.end; }
+    need(annexes.length > 0, 'Trayectoria vacía');
+    need(await store.commit(ALM.emptyHead(), annexes, { count: s.batches, size: raw.length, cutHash: s.cuts.at(-1) }), 'Destino no vacío'); }
+
+  return { api, recorrer, restaurar, escritasDesde, memoria: ALM.memory, abrir: ALM.open, CLASES, DIM, TIPO, RECURSIVO,
+    interno: { tabla, vector, posicion, almacenado, fila, filas, mostrar, preguntarBase, planAsignar, emisor, asignaciones, clonar, declaradas, need, safe, headDe, hijo, geo } };
+})();
+
+;
+'use strict';
+// Kipu · Ambiente «kipu-js-2» 1.0.0
+// RECONSTRUYE y EJECUTA lo que la trayectoria constituye. El núcleo conserva; este ambiente interpreta.
+// Una trayectoria declara el ambiente que necesita (§Ambiente). Si no es compatible, su geometría sigue
+// legible, pero la aplicación no se reconstruye: la autocontención es RELATIVA a un ambiente.
+// Garantías, no lenguajes:
+//   · evaluación declarativa     → expresiones parciales y composición: validación y planificación
+//   · determinista por contrato  → derivados JavaScript puros (sin reloj, azar ni E/S): lectura
+//   · libre                      → componentes JavaScript: solo planificación; quedan sus efectos
+const Ambiente = (() => {
+  const PERFIL = 'kipu-js-2', LEGADO = 'kipu-js-1', LENGUAJE = 'ECMAScript', ABI = 'consultar-v1';
+  const META = { AMB: '§Ambiente', DER: '§Derivado', RES: '§Restriccion', CON: '§Contrato', ARG: '§Argumento', VAR: '§Variable', GUA: '§Guarda', EFE: '§Efecto', COM: '§Componente', APP: '§Aplicacion', FUN: '§Funcion', SRC: '§Fuente', BIB:'§Biblioteca', DEP:'§Dependencia' };
+  let K = null; const I = () => K.interno;
+
+  // ───────── Expresiones ─────────
+  const OPS = { texto: ['T'], nat: ['n'], bool: ['b'], ent: ['i'], nulo: [], arg: ['T'], dim: ['T'], var: ['T'], celda: ['T', 'N', 'T'],
+    si: ['N', 'N', 'N'], suma: ['N', 'N'], resta: ['N', 'N'], mult: ['N', 'N'], div: ['N', 'N'], menor: ['N', 'N'], menorIgual: ['N', 'N'],
+    igual: ['N', 'N'], y: ['N', 'N'], o: ['N', 'N'], no: ['N'], existe: ['N'], coalesce: ['N', 'N'], concat: ['N', 'N'], sumaDe: ['T', 'N', 'N'],
+    contar: ['T', 'N'], entidad: [], yo: [], externo: ['N'], existeEntidad: ['T', 'N'], posicion: ['T', 'N'] };
+  const ENCODER = new TextEncoder();
+  const huellaFuente = async codigo => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', ENCODER.encode(codigo))), x=>x.toString(16).padStart(2,'0')).join('');
+  const need = (c, m) => { if (!c) throw Error(m); };
+  function compilar(x) {
+    if (x === null) return ['nulo']; if (typeof x === 'boolean') return ['bool', x]; if (typeof x === 'string') return ['texto', x];
+    if (typeof x === 'number') { need(Number.isSafeInteger(x), 'Número no entero'); return x >= 0 ? ['nat', x] : ['ent', x]; }
+    if (Array.isArray(x) && x[0] === 'llamar') { need(typeof x[1] === 'string' && x[1], 'Nombre de función requerido'); return ['llamar', x[1], ...x.slice(2).map(compilar)]; }
+    need(Array.isArray(x) && Object.hasOwn(OPS, x[0]), 'Expresión inválida: ' + JSON.stringify(x));
+    const [op, ...a] = x, sig = OPS[op];
+    if (op === 'y' || op === 'o') { need(a.length >= 2, op + ' requiere 2 o más operandos'); return a.map(compilar).reduce((p, q) => [op, p, q]); }
+    need(a.length === sig.length, `Aridad de ${op}: ${sig.length}`);
+    return [op, ...sig.map((k, j) => k === 'N' ? compilar(a[j]) : (need(typeof a[j] === 'string' && a[j], `${op} espera un nombre`), a[j]))]; }
+  function descompilar(n){const [op,...a]=n;if(['texto','nat','ent','bool'].includes(op))return a[0];if(op==='nulo')return null;if(op==='llamar')return [op,a[0],...a.slice(1).map(descompilar)];const sig=OPS[op];need(sig,'Operación desconocida');return [op,...a.map((x,i)=>sig[i]==='N'?descompilar(x):x)];}
+  function nombresLlamados(n,out){if(!Array.isArray(n))return;if(n[0]==='llamar')out.add(n[1]);for(const a of n.slice(1))nombresLlamados(a,out);}
+  function extraerFunciones(g,nombres){exigirCompatible(g);const M=motor(g),out=Object.create(null),vistos=new Set();function visitar(n){if(Object.hasOwn(ESCALAR,n)||vistos.has(n))return;vistos.add(n);const f=M.functions.get(n);need(f,'Función no constituida: '+n);const def={argumentos:f.argumentos};if(f.expresion){const deps=new Set();nombresLlamados(f.expresion,deps);for(const d of deps)visitar(d);def.expresion=descompilar(f.expresion);}else{def.codigo=codigoDe(g,f);for(const d of f.depende??[])visitar(d);def.depende=f.depende??[];}out[n]=def;}for(const n of nombres)visitar(n);return structuredClone(out);}
+  const verdad = v => v === true;
+  // Una sola realización de las operaciones escalares, compartida por árboles y JavaScript.
+  const arit = (op,a,b) => { if (a === null || b === null) return null; need(Number.isSafeInteger(a)&&Number.isSafeInteger(b),'Aritmética sobre no enteros'); return op==='div' ? (b===0?null:Math.floor(a/b)) : I().safe(op==='suma'?a+b:op==='resta'?a-b:a*b); };
+  const comparar = (op,a,b) => { if(a===null||b===null)return null; need(typeof a===typeof b,'Comparación de clases distintas'); return op==='menor'?a<b:a<=b; };
+  const ESCALAR = Object.freeze({ min:(a,b)=>a===null||b===null?null:I().safe(Math.min(I().safe(a),I().safe(b))), max:(a,b)=>a===null||b===null?null:I().safe(Math.max(I().safe(a),I().safe(b))), abs:a=>a===null?null:I().safe(Math.abs(I().safe(a))), ...Object.fromEntries(['suma','resta','mult','div'].map(op=>[op,(a,b)=>arit(op,a,b)])), ...Object.fromEntries(['menor','menorIgual'].map(op=>[op,(a,b)=>comparar(op,a,b)])), igual:(a,b)=>a===b, existe:a=>a!==null, coalesce:(a,b)=>a===null?b:a, no:a=>!verdad(a), concat:(a,b)=>a===null||b===null?null:String(a)+String(b) });
+  const marcaTabla = (env,t) => env.L?.add(t);
+  const marcaFila = (env,t,i) => env.L?.add(i<0?t:t+'\0'+i);
+  const algebra = (g,env) => Object.freeze({...ESCALAR, llamar:(nombre,args=[])=>llamar(g,nombre,args,env), consultar:q=>structuredClone(preguntar(g,q,env))});
+  function llamar(g,nombre,args,env={}) {
+    if(Object.hasOwn(ESCALAR,nombre)){need(Array.isArray(args)&&args.length===ESCALAR[nombre].length,'Aridad de función: '+nombre);return ESCALAR[nombre](...args);}
+    const f=motor(g).functions.get(nombre); need(f,'Función no constituida: '+nombre); need(Array.isArray(args)&&args.length===f.argumentos.length,'Aridad de función: '+nombre);
+    const stack=env.funcStack??new Set(); need(!stack.has(nombre),'Ciclo entre funciones: '+nombre); stack.add(nombre);
+    const e={...env, args:Object.fromEntries(f.argumentos.map((a,i)=>[a,args[i]])),funcStack:stack};
+    try { if(f.expresion)return evaluar(g,f.expresion,e); need(!env.soloDeclarativo,'Invariante no puede depender de JavaScript');
+      const resultado=funcionPura(codigoDe(g,f))(structuredClone(args),q=>structuredClone(preguntar(g,q,e)),algebra(g,e),MATH,...PROHIBIDOS);
+      need(resultado===null||typeof resultado==='string'||typeof resultado==='boolean'||Number.isSafeInteger(resultado),'Resultado de función fuera de clase'); return resultado;
+    } finally { stack.delete(nombre); }
+  }
+  function evaluar(g, node, env) {
+    const [op, ...p] = node, E = n => evaluar(g, n, env), { posicion, tabla, safe } = I();
+    switch (op) {
+      case 'texto': case 'nat': case 'bool': case 'ent': return p[0];
+      case 'nulo': return null;
+      case 'arg': return env.args && Object.hasOwn(env.args, p[0]) && env.args[p[0]] !== undefined ? env.args[p[0]] : null;
+      case 'var': need(env.vars && Object.hasOwn(env.vars, p[0]), 'Variable no definida: ' + p[0]); return env.vars[p[0]];
+      case 'dim': need(env.self, 'dim() sin fila'); return celda(g, env.self.t, env.self.i, p[0], env);
+      case 'celda': { const i = posicion(g, p[0], E(p[1])); marcaFila(env,p[0],i); return i < 0 ? null : celda(g, p[0], i, p[2], env); }
+      case 'llamar': return llamar(g,p[0],p.slice(1).map(E),env);
+      case 'si': return verdad(E(p[0])) ? E(p[1]) : E(p[2]);
+      case 'suma': case 'resta': case 'mult': case 'div': return ESCALAR[op](E(p[0]), E(p[1]));
+      case 'menor': case 'menorIgual': return ESCALAR[op](E(p[0]), E(p[1]));
+      case 'igual': return ESCALAR.igual(E(p[0]),E(p[1]));
+      case 'y': return verdad(E(p[0])) && verdad(E(p[1]));
+      case 'o': return verdad(E(p[0])) || verdad(E(p[1]));
+      case 'no': return ESCALAR.no(E(p[0]));
+      case 'existe': return ESCALAR.existe(E(p[0]));
+      case 'coalesce': { const a = E(p[0]); return a !== null ? a : E(p[1]); }
+      case 'concat': return ESCALAR.concat(E(p[0]),E(p[1]));
+      case 'sumaDe': case 'contar': { marcaTabla(env,p[0]); const t = tabla(g, p[0]); let acc = 0; if (!t) return 0; const outer = [...(env.outer ?? []), env.self];
+        for (let i = 0; i < t.ents.length; i++) { const e2 = { ...env, self: { t: p[0], i }, outer };
+          if (!verdad(evaluar(g, op === 'contar' ? p[1] : p[2], e2))) continue; if (op === 'contar') acc++; else { const v = evaluar(g, p[1], e2); if (v !== null) acc = ESCALAR.suma(acc,v); } }
+        return acc; }
+      case 'entidad': need(env.self, 'entidad() sin fila'); return tabla(g, env.self.t).ents[env.self.i];
+      case 'yo': need(env.self, 'yo() sin fila'); return env.self.i;
+      case 'externo': { const o = env.outer ?? []; need(o.length && o.at(-1), 'externo() sin fila exterior'); return evaluar(g, p[0], { ...env, self: o.at(-1), outer: o.slice(0, -1) }); }
+      case 'existeEntidad': { const i=posicion(g,p[0],E(p[1])); marcaFila(env,p[0],i); return i>=0; }
+      case 'posicion': { const i = posicion(g, p[0], E(p[1])); marcaFila(env,p[0],i); return i < 0 ? null : i; }
+    }
+    throw Error('Operación no evaluable: ' + op); }
+
+  // ───────── Derivados JavaScript: deterministas por contrato ─────────
+  // Sin reloj, azar, E/S ni acceso al almacén; reciben la fila y una lectura de celdas. Sin escritura posible.
+  const MATH = Object.freeze(Object.fromEntries(Object.getOwnPropertyNames(Math).filter(k => k !== 'random').map(k => [k, Math[k]])));
+  const compilados = new Map(), NO_DET = ['Date', 'performance', 'crypto', 'setTimeout', 'setInterval', 'fetch', 'indexedDB', 'XMLHttpRequest'];
+  const prohibido = n => new Proxy(function () {}, { get: () => { throw Error(`Derivado no determinista: ${n} no está disponible`); },
+    apply: () => { throw Error(`Derivado no determinista: ${n} no está disponible`); }, construct: () => { throw Error(`Derivado no determinista: ${n} no está disponible`); } });
+  const PROHIBIDOS = NO_DET.map(prohibido);
+  function funcionPura(codigo) { if (!compilados.has(codigo)) compilados.set(codigo, new Function('fila', 'celda', 'algebra', '__M', ...NO_DET,
+    '"use strict";const Math=__M,globalThis=undefined,window=undefined,self=undefined,Nucleo=undefined,Ambiente=undefined,AlmacenTrayectoria=undefined,Qipu=undefined;' +
+    'return (\n' + codigo + '\n)(fila, celda, algebra);')); return compilados.get(codigo); }
+  function celda(g, tn, i, dim, env = {}) {
+    marcaFila(env,tn,i); const der = motor(g).derived.get(tn + '\0' + dim);
+    if (!der) return I().almacenado(g, tn, i, dim);
+    const key = tn + '\0' + dim + '\0' + i, stack = env.stack ?? new Set(); need(!stack.has(key), 'Ciclo entre derivados: ' + dim); stack.add(key);
+    try {
+      if (der.expresion) return evaluar(g, der.expresion, { ...env, self: { t: tn, i }, stack });
+      need(!env.soloDeclarativo,'Invariante no puede depender de JavaScript');
+      const leer = (t, e, d) => { const j = I().posicion(g, t, e); marcaFila(env,t,j); return j < 0 ? null : structuredClone(celda(g, t, j, d, { ...env, stack })); };
+      const v = funcionPura(codigoDe(g,der))(Object.freeze(structuredClone(I().mostrar(g, tn, i))), leer, algebra(g,{...env,stack}), MATH, ...PROHIBIDOS);
+      need(v === null || v === undefined || typeof v === 'string' || typeof v === 'boolean' || Number.isSafeInteger(v), `Derivado ${dim}: resultado fuera de clase`);
+      return v ?? null;
+    } finally { stack.delete(key); } }
+
+  // ───────── Motor de la aplicación: proyección de sus tablas reflexivas ─────────
+  function definicion(v) { if(v.modo==='fuente')return {...v, expresion:undefined}; if(v.modo==='directo')return {...v,expresion:undefined,fuente:undefined}; if(v.modo==='expresion')return {...v,codigo:undefined,fuente:undefined}; return v; }
+  function codigoDe(g,def) { if(!def.fuente)return def.codigo; need(/^[0-9a-f]{64}$/.test(def.fuente)&&Number.isSafeInteger(def.partes)&&def.partes>0,'Referencia a fuente inválida'); const parts=[];
+    for(let i=0;i<def.partes;i++){const pos=I().posicion(g,META.SRC,def.fuente+'.'+i); need(pos>=0,'Fuente incompleta'); const c=I().almacenado(g,META.SRC,pos,'codigo'); need(typeof c==='string','Fuente incompleta'); parts.push(c); } return parts.join(''); }
+  const cacheMotor = new WeakMap();
+  function motor(g) {
+    const c = cacheMotor.get(g); if (c && c.count === g.count) return c.M; const { filas } = I();
+    const M = { derived: new Map(), constraints: new Map(), contracts: new Map(), components: new Map(), functions: new Map(), ambiente: null };
+    M.ambiente = filas(g, META.AMB).find(r => r.e === 'principal')?.v ?? null;
+    for (const { v } of filas(g, META.DER)) if (v.tabla && v.nombre && (v.expresion || v.codigo || v.fuente)) M.derived.set(v.tabla + '\0' + v.nombre, definicion(v));
+    for (const { v } of filas(g, META.RES)) if (v.condicion && v.activo !== false) { if (!M.constraints.has(v.tabla)) M.constraints.set(v.tabla, []); M.constraints.get(v.tabla).push({ cond: v.condicion, msg: v.mensaje ?? 'Restricción' }); }
+    for (const { e, v } of filas(g, META.CON)) M.contracts.set(e, { nombre: e, descripcion: v.descripcion ?? '', args: [], vars: [], guards: [], effects: [] });
+    const add = (tn, key) => { for (const { v } of filas(g, tn)) { const C = M.contracts.get(v.contrato); if (C && v.activo !== false) C[key].push(v); } };
+    add(META.ARG, 'args'); add(META.VAR, 'vars'); add(META.GUA, 'guards'); add(META.EFE, 'effects');
+    for (const C of M.contracts.values()) for (const k of ['args', 'vars', 'guards', 'effects']) C[k].sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
+    for (const { e, v } of filas(g, META.COM)) if (v.codigo || v.fuente) M.components.set(e, definicion(v));
+    for (const {e,v} of filas(g,META.FUN)) M.functions.set(e,definicion(v));
+    cacheMotor.set(g, { count: g.count, M }); return M; }
+  const compatible = g => { const a = motor(g).ambiente; return !!a && (a.perfil === PERFIL || a.perfil === LEGADO) && a.lenguaje === LENGUAJE && a.abi === ABI; };
+  const exigirCompatible = g => { const a = motor(g).ambiente;
+    need(a, 'La trayectoria no declara su ambiente (§Ambiente): se puede leer, no reconstruir');
+    need(compatible(g), `Ambiente incompatible: la trayectoria pide «${a.perfil}/${a.lenguaje}/${a.abi}», este ambiente es «${PERFIL}/${LENGUAJE}/${ABI}»`); };
+
+  // Validación del ambiente: invariantes sobre el estado candidato completo, sin JS particular.
+  async function validar(g, filasTocadas, anterior) {
+    if(filasTocadas.has(META.SRC)) for(const i of filasTocadas.get(META.SRC)) { const e=I().tabla(g,META.SRC).ents[i]; const j=anterior?I().posicion(anterior,META.SRC,e):-1; if(j>=0)need(I().almacenado(anterior,META.SRC,j,'codigo')===I().almacenado(g,META.SRC,i,'codigo'),'Fuente inmutable'); }
+    if (!compatible(g)) return;
+    const M=motor(g);
+    for(const [tn,map] of [[META.COM,M.components],[META.DER,M.derived],[META.FUN,M.functions]]) if(filasTocadas.has(tn)||filasTocadas.has(META.AMB)) for(const def of map.values()) if(def.fuente) need(await huellaFuente(codigoDe(g,def))===def.fuente,'Huella de fuente no coincide');
+    for(const [tn,cs] of M.constraints) { const t=I().tabla(g,tn); for(let i=0;i<(t?.ents.length??0);i++) for(const c of cs) need(verdad(evaluar(g,c.cond,{self:{t:tn,i},soloDeclarativo:true})),c.msg); }
+  }
+
+  // ───────── Planificación de contratos ─────────
+  function validarArgumento(def, x) { if (x === undefined || x === null) { need(def.requerido !== true, 'Argumento requerido: ' + def.nombre); return; }
+    const ok = { entidad: typeof x === 'string' && x.length > 0, texto: typeof x === 'string' && x.length > 0, natural: Number.isSafeInteger(x) && x >= 0, entero: Number.isSafeInteger(x), booleano: typeof x === 'boolean' }[def.clase];
+    need(ok, `Argumento ${def.nombre}: se espera ${def.clase}`); }
+  function invocarUno(E, call) { const g = E.g; need(call && typeof call.contrato === 'string', 'Invocación inválida');
+    const C = motor(g).contracts.get(call.contrato); need(C, 'Contrato no constituido en esta trayectoria: ' + call.contrato); const args = call.args ?? {};
+    for (const k of Object.keys(args)) need(C.args.some(a => a.nombre === k), `Argumento desconocido en ${C.nombre}: ${k}`);
+    for (const a of C.args) validarArgumento(a, args[a.nombre]);
+    const env = { args, vars: {} }; for (const v of C.vars) env.vars[v.nombre] = evaluar(g, v.expresion, env);
+    for (const q of C.guards) need(verdad(evaluar(g, q.condicion, env)), q.mensaje ?? 'Guarda no satisfecha');
+    for (const ef of C.effects) { const val = evaluar(g, ef.valor, env); if (val === null) continue; const e = evaluar(g, ef.entidad, env); need(e !== null, 'Efecto sin entidad');
+      if (ef.tipo === 'asignar') I().planAsignar(g, E.emit, ef.tabla, e, ef.dimension, val);
+      else if (ef.tipo === 'sumar') { need(Number.isSafeInteger(val), 'Sumar requiere entero'); if (val !== 0) E.emit({ op: 'sumar', t: ef.tabla, e: I().posicion(g, ef.tabla, e), d: ef.dimension, v: val }); }
+      else throw Error('Tipo de efecto desconocido: ' + ef.tipo); } }
+  const planInvocar = llamadas => s => { exigirCompatible(s); const E = I().emisor(s); for (const c of llamadas) invocarUno(E, c); return E.recs; };
+
+  // ───────── Declaraciones: JSON externo → filas reflexivas (el JSON no entra en la trayectoria) ─────────
+  function declarar(app) { const out = [], put = (t, e, vals) => { for (const [d, v] of Object.entries(vals)) if (v !== undefined && v !== null) out.push({ tabla: t, entidad: e, dimension: d, valor: v }); };
+    const fuente=(t,e,x)=>{ if(x.fuente)put(t,e,{modo:'fuente',fuente:x.fuente,partes:x.partes}); else {put(t,e,{modo:'directo'}); out.push({tabla:t,entidad:e,dimension:'codigo',valor:x.codigo,clase:'codigo'});} };
+    if (app.ambiente) put(META.AMB, 'principal', { perfil: app.ambiente.perfil, lenguaje: app.ambiente.lenguaje, abi: app.ambiente.abi });
+    if (app.aplicacion) put(META.APP, 'aplicacion', app.aplicacion);
+    for(const [id,v] of Object.entries(app.bibliotecas??{}))put(META.BIB,id,v);
+    for(const [id,v] of Object.entries(app.dependencias??{}))put(META.DEP,id,v);
+    for (const [t, dims] of Object.entries(app.dimensiones ?? {})) for (const [d, spec] of Object.entries(dims)) { const s = typeof spec === 'string' ? { clase: spec } : spec;
+      put(K.DIM, `${t}.${d}`, { tabla: t, nombre: d, clase: s.clase === 'expresion' ? 'arbol' : s.clase, algebra: s.algebra ?? 'asignacion', destino: s.destino }); }
+    for (const [t, ders] of Object.entries(app.derivados ?? {})) for (const [d, x] of Object.entries(ders)) {
+      if (x && typeof x === 'object' && !Array.isArray(x) && (x.codigo || x.fuente)) { put(META.DER, `${t}.${d}`, { tabla: t, nombre: d, lee: x.lee }); fuente(META.DER,`${t}.${d}`,x); }
+      else put(META.DER, `${t}.${d}`, { tabla: t, nombre: d, modo:'expresion', expresion: compilar(x) }); }
+    for (const [t, rs] of Object.entries(app.restricciones ?? {})) rs.forEach((r, k) => put(META.RES, `${t}.${r.nombre ?? k}`, { tabla: t, condicion: compilar(r.condicion), mensaje: r.mensaje }));
+    for (const [c, C] of Object.entries(app.contratos ?? {})) { put(META.CON, c, { nombre: c, descripcion: C.descripcion });
+      Object.entries(C.argumentos ?? {}).forEach(([a, spec], k) => { const s = typeof spec === 'string' ? { clase: spec } : spec; put(META.ARG, `${c}.${a}`, { contrato: c, nombre: a, clase: s.clase, requerido: !!s.requerido, orden: k }); });
+      Object.entries(C.variables ?? {}).forEach(([v, x], k) => put(META.VAR, `${c}.${v}`, { contrato: c, nombre: v, expresion: compilar(x), orden: k }));
+      (C.guardas ?? []).forEach((q, k) => put(META.GUA, `${c}.${q.nombre ?? 'g' + k}`, { contrato: c, condicion: compilar(q.condicion), mensaje: q.mensaje, orden: q.orden ?? k }));
+      (C.efectos ?? []).forEach((ef, k) => put(META.EFE, `${c}.${ef.nombre ?? 'e' + k}`, { contrato: c, orden: ef.orden ?? k, tipo: ef.tipo, tabla: ef.tabla, dimension: ef.dimension, entidad: compilar(ef.entidad), valor: compilar(ef.valor) })); }
+    for (const [n, C] of Object.entries(app.componentes ?? {})) { put(META.COM, n, { descripcion: C.descripcion,reintento:C.reintento }); fuente(META.COM,n,C); }
+    for(const [n,f] of Object.entries(app.funciones??{})) { need(!Object.hasOwn(ESCALAR,n),'Nombre de función nativa reservado'); need(Array.isArray(f.argumentos)&&f.argumentos.every(a=>typeof a==='string'&&a)&&new Set(f.argumentos).size===f.argumentos.length,'Argumentos de función inválidos'); put(META.FUN,n,{argumentos:f.argumentos,descripcion:f.descripcion,depende:f.depende}); if(f.codigo||f.fuente)fuente(META.FUN,n,f); else put(META.FUN,n,{modo:'expresion',expresion:compilar(f.expresion)}); }
+    return out; }
+
+  // ───────── Conjuntos de lectura (para componentes) ─────────
+  // Las lecturas efectivas se propagan por expresiones, derivados y funciones.
+  // Las definiciones vigentes forman parte del contexto: conservador por tabla reflexiva.
+  function lecturasIniciales(){return new Set([...Object.values(META).filter(t=>t!==META.SRC),K.DIM]);}
+  function intersecan(escritas, L) { if (L.has('*')) return escritas.size > 0;
+    for (const c of escritas) { const [t, i] = c.split('\0'); if (L.has(t) || L.has(t + '\0' + i)) return true; } return false; }
+
+  // ───────── Preguntas que requieren interpretación ─────────
+  function filaCompleta(g, tn, i,env={}) { marcaFila(env,tn,i); const o = I().mostrar(g, tn, i); if (compatible(g)) for (const k of motor(g).derived.keys()) { const [t, d] = k.split('\0'); if (t === tn) o[d] = celda(g, tn, i, d,env); } return o; }
+  function preguntar(g, q,env={}) { const { tabla, posicion, preguntarBase } = I(), M = motor(g);
+    switch (q.op) {
+      case 'filas': { marcaTabla(env,q.tabla); const t = tabla(g, q.tabla); return t ? t.ents.map((_, i) => filaCompleta(g, q.tabla, i,env)) : []; }
+      case 'fila': { const i = posicion(g, q.tabla, q.entidad); marcaFila(env,q.tabla,i); return i < 0 ? null : q.derivados===false?I().mostrar(g,q.tabla,i):filaCompleta(g, q.tabla, i,env); }
+      case 'celda': { const i=posicion(g,q.tabla,q.entidad); marcaFila(env,q.tabla,i); return i<0?null:q.derivados===false?I().almacenado(g,q.tabla,i,q.dimension):celda(g,q.tabla,i,q.dimension,env); }
+      case 'fuente': { exigirCompatible(g); const def=q.tipo==='componente'?M.components.get(q.nombre):q.tipo==='derivado'?M.derived.get(q.tabla+'\0'+q.nombre):M.functions.get(q.nombre); need(def&&!def.expresion,'Fuente de JavaScript no disponible'); return {codigo:codigoDe(g,def),huella:def.fuente??null,partes:def.partes??1}; }
+      case 'funciones': return { nativas:Object.keys(ESCALAR), constituidas:[...M.functions.keys()] };
+      case 'contratos': return [...M.contracts.values()].map(C => ({ nombre: C.nombre, descripcion: C.descripcion, argumentos: C.args.map(a => ({ nombre: a.nombre, clase: a.clase, requerido: !!a.requerido })) }));
+      case 'esquema': { const out = {}; for (const [k, d] of I().declaradas(g)) { const [t, n] = k.split('\0'); (out[t] ??= {})[n] = { clase: K.CLASES[d.clase], algebra: d.algebra ? 'contador' : 'asignacion', destino: d.destino ?? undefined }; }
+        for (const [k, d] of M.derived) { const [t, n] = k.split('\0'); (out[t] ??= {})[n] = { clase: 'derivado', forma: d.expresion ? 'expresion' : 'javascript' }; } return out; }
+      case 'componentes': return [...M.components.keys()];
+      case 'ambiente': return { declarado: M.ambiente, este: { perfil: PERFIL, lenguaje: LENGUAJE, abi: ABI }, compatible: compatible(g) };
+      case 'evaluar': exigirCompatible(g); return evaluar(g, compilar(q.expresion), { ...env,args: q.args ?? {} });
+    }
+    if(q.op==='vector')marcaTabla(env,q.tabla); else env.L?.add('*'); return preguntarBase(g, q); }
+
+  // Ejecutor de componentes (planificación): frontera de contrato, no de seguridad (aislamiento real: Worker/SES).
+  function ejecutorPorDefecto(codigo, entrada, consultar, algebra) {
+    return new Function('entrada', 'consultar', 'algebra', '"use strict";const globalThis=undefined,window=undefined,self=undefined,indexedDB=undefined,fetch=undefined,' +
+      'XMLHttpRequest=undefined,Nucleo=undefined,Ambiente=undefined,AlmacenTrayectoria=undefined,Qipu=undefined;return (\n' + codigo + '\n)(entrada, consultar, algebra);')(entrada, consultar, algebra); }
+
+  // ───────── API completa sobre el núcleo ─────────
+  function conectar(nucleo, store, opciones = {}) {
+    K = nucleo; const core = K.api(store, { validar }), ejecutor = opciones.ejecutor ?? ejecutorPorDefecto, metricas = { ejecuciones: 0, reejecuciones: 0 };
+    // Para fuentes extensas: partes UTF-8 sin dividir puntos de código, anexos independientes y activación final.
+    async function prepararFuentes(app){
+      const a=structuredClone(app), incorporadas=[], vistas=new Set(); let bytesInline=0;
+      const defs=[...Object.values(a.componentes??{}),...Object.values(a.funciones??{}),...Object.values(a.derivados??{}).flatMap(x=>Object.values(x))];
+      for(const d of defs) if(d&&typeof d==='object'&&typeof d.codigo==='string'){
+        const codigo=d.codigo, bytes=ENCODER.encode(codigo); need(codigo.length>0,'Código vacío'); need(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)===codigo,'Unicode no válido');
+        const h=await huellaFuente(codigo), partes=[];let trozo='',n=0;
+        for(const c of codigo){const k=c.codePointAt(0),b=k<128?1:k<2048?2:k<65536?3:4;if(n+b>131072){partes.push(trozo);trozo='';n=0;}trozo+=c;n+=b;}if(trozo)partes.push(trozo);
+        if(!vistas.has(h)) { vistas.add(h); const registros=partes.map((valor,i)=>({tabla:META.SRC,entidad:h+'.'+i,dimension:'codigo',valor,clase:'codigo'}));
+          if(partes.length===1&&bytesInline+bytes.length<=262144){incorporadas.push(...registros);bytesInline+=bytes.length;}
+          else for(let i=0;i<registros.length;i++){const lista=[registros[i]]; await core.escribir(I().asignaciones(lista),'src-'+h+'-'+i,{asignar:lista});}
+        } delete d.codigo;d.fuente=h;d.partes=partes.length;
+      }
+      // El perfil nuevo declara las capacidades añadidas; el anterior se sigue leyendo.
+      const anterior=motor((await core.estado()).s).ambiente; const solicitado=a.ambiente??anterior;
+      if(solicitado?.perfil===LEGADO&&solicitado.lenguaje===LENGUAJE&&solicitado.abi===ABI&&(defs.length||Object.keys(a.funciones??{}).length)) a.ambiente={...solicitado,perfil:PERFIL};
+      return {a,incorporadas};
+    }
+    const llamadas = x => Array.isArray(x) ? x : [x];
+    return {
+      importar: (app, origen = core.uuid()) => core.enCola(async () => { const {a,incorporadas}=await prepararFuentes(app); return core.escribir(I().asignaciones([...incorporadas,...declarar(a)]), origen, { importar: app }); }),
+      asignar: core.asignar,
+      invocar: (x, origen = core.uuid()) => core.enCola(() => core.escribir(planInvocar(llamadas(x)), origen, { invocar: llamadas(x) })),
+      preview: x => core.enCola(async () => planInvocar(llamadas(x))((await core.estado()).s).map(r => ({ efecto: r.op, tabla: r.t, entidad: r.e, dimension: r.d, valor: r.v }))),
+      // Componente: se ejecuta sobre un estado observado; si al consolidar la historia avanzó y lo escrito
+      // toca lo que el componente LEYÓ, se vuelve a ejecutar sobre el estado nuevo; si no, sus invocaciones valen.
+      ejecutar: (componente, entrada, origen = core.uuid()) => core.enCola(async () => {
+        let base = null, lecturas = null, salida = null, ejec = 0, estricto=false;
+        const plan = async s => { exigirCompatible(s);
+          let rehacer = !base; if (!rehacer) { need(!estricto||base.cuts.at(-1)===s.cuts.at(-1),'Contexto cambió: componente sin reintento'); rehacer = intersecan(K.escritasDesde(base, s), lecturas)||(lecturas.has('*')&&base.batches!==s.batches); if (rehacer) metricas.reejecuciones++; }
+          if (rehacer) { const C = motor(s).components.get(componente); need(C, 'Componente no constituido: ' + componente); estricto=C.reintento==='estricto'; need(++ejec <= 5, 'El componente no converge');
+            base = s; lecturas = lecturasIniciales(); metricas.ejecuciones++;
+            const env={L:lecturas}; const consultar = q => structuredClone(preguntar(s, q,env));
+            salida = await ejecutor(codigoDe(s,C), structuredClone(entrada), consultar, algebra(s,env)); need(Array.isArray(salida), 'Un componente devuelve una lista de invocaciones'); }
+          return planInvocar(salida)(s); };
+        const r = await core.escribir(plan, origen, { componente, entrada }); return { ...r, ejecucionesComponente: ejec, lecturas: lecturas ? [...lecturas].map(x => x.replace('\0', '#')) : [] }; }),
+      calcular: (nombre,args=[],corte=null)=>{const f=({s})=>{exigirCompatible(s);return structuredClone(llamar(s,nombre,args));};return corte?core.historico(corte).then(f):core.enCola(async()=>f(await core.estado()));},
+      extraerFunciones: (nombres,corte)=>core.historico(corte).then(({s})=>extraerFunciones(s,nombres)),
+      preguntar: q => q.corte?core.historico(q.corte).then(x=>structuredClone(preguntar(x.s,q))):core.enCola(async () => structuredClone(preguntar((await core.estado()).s, q))),
+      recuperar: core.recuperar,
+      historico: core.historico,
+      exportar: core.exportar,
+      metricas: () => ({ ...metricas }) }; }
+
+  const usar = nucleo => { K = nucleo; return validar; };
+  return { conectar, usar, validar, compilar, PERFIL, LENGUAJE, ABI, evaluarEn: (nucleo, s, x) => { K = nucleo; exigirCompatible(s); return evaluar(s, compilar(x), {}); } };
+})();
+
+;
+'use strict';
+// Composición de trayectorias. No interpreta código ni reglas de aplicación.
+const Recursivo = (()=>{
+  const {need}=Qipu.K2P, ALM=AlmacenTrayectoria;
+  const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  const huella=async x=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x)))));
+  function conectar(N,A,store,opciones={}){
+    const validar=A?A.usar(N):undefined;
+    function amb(st){return A?A.conectar(N,st,opciones):N.api(st);}
+    function ambito(st,ruta=[]){
+      const core=N.api(st,{validar}),api=amb(st), I=N.interno;
+      const estado=()=>core.enCola(()=>core.estado());
+      const head=async()=>({... (await estado()).head});
+      const snapshot=async corte=>corte?core.historico(corte):estado();
+      function almacenHijo(nombre){
+        const get=async()=>{const h=I.hijo((await estado()).s,nombre);need(h,'Interior inexistente: '+nombre);return h;};
+        return {
+          async readAfter(from=ALM.emptyHead()) { const h=await get(),next=I.headDe(h.s);ALM.checkHead(from);need(h.s.cuts[from.count]===from.cutHash,'Historia interior sustituida o retrocedió');const anexos=h.anexos.slice(from.count).map(a=>a.slice());ALM.checkSuffix(from,next,anexos);return {head:next,annexes:anexos};},
+          async commit(expected,anexos,next){need(anexos.length>0,'Anexo vacío');ALM.checkSuffix(expected,next,anexos);const origen='interior-'+await huella([nombre,expected,next]);try{await core.transaccion([{op:'anexar',nombre,expected,next,anexos}],origen);return true;}catch(e){if(e.code==='CHILD_CONFLICT')return false;throw e;}}
+        };
+      }
+      const abrir=nombre=>ambito(almacenHijo(nombre),[...ruta,nombre]);
+      // Simular en un almacén privado, devolver solamente un sufijo con ambas cabezas.
+      async function preparar(nombre,fn){const dest=almacenHijo(nombre),snap=await dest.readAfter(),temp=N.memoria();if(snap.annexes.length)need(await temp.commit(ALM.emptyHead(),snap.annexes,snap.head),'Preparación inválida');const h=ambito(temp,[...ruta,nombre]);await fn(h);const {head:next,annexes}=await temp.readAfter(snap.head);need(annexes.length,'No hay extensión preparada');return {op:'anexar',nombre,expected:snap.head,next,anexos:annexes};}
+      async function consultaRuta({trayectorias=[],geometrias=[],pregunta,corte}){const {s}=await snapshot(corte);let g=s;for(const n of trayectorias){const h=I.hijo(g,n);need(h,'Interior inexistente: '+n);g=h.s;}g=I.geo(g,geometrias);if(geometrias.length)need(!['cabeza','cortes','recibos','interiores'].includes(pregunta.op),'Geometría interior no tiene historia propia');const r=I.preguntarBase(g,pregunta);need(r!==undefined,'Pregunta estructural desconocida');return structuredClone(r);}
+      return {ruta:ruta.slice(),api,core,head,abrir,preparar,consultaRuta,
+        montar:(nombre,origen)=>core.transaccion([{op:'montar',nombre}],origen),
+        transaccion:core.transaccion,
+        recuperar:async()=>{const estructural=await core.recuperar(),ambiente=await api.recuperar();return {estructural,ambiente};},
+        exportar:core.exportar,
+        async importarBiblioteca(origenId,fuente,corte,nombres,origen){need(A&&typeof origenId==='string'&&origenId,'Biblioteca requiere ambiente e identidad');const exacto=await fuente.corteHistorico(corte),funciones=await fuente.api.extraerFunciones(nombres,exacto);return api.importar({funciones,bibliotecas:{[origenId]:{id:origenId,...exacto}}},origen);},
+        async extraer(nombre,corte){const h=I.hijo((await snapshot(corte)).s,nombre);need(h,'Interior inexistente');return ALM.concatAnnexes(h.anexos);},
+        async corteHistorico(corte){return {...(await core.historico(corte)).head};}
+      };
+    }
+    return ambito(store);
+  }
+  // Puerto de Kernel: read debe entregar el prefijo fijado por head, no la actualidad implícita.
+  function adaptarKernel(puerto,id){need(puerto&&['head','read','appendCAS'].every(k=>typeof puerto[k]==='function'),'Puerto de continuidad incompleto');return {
+    async readAfter(from=ALM.emptyHead()){const head=ALM.checkHead(await puerto.head(id));need(from.count<=head.count,'Historia retrocedió');const xs=await puerto.read(id,{desde:from,corte:head});const annexes=xs.map(a=>new Uint8Array(a));ALM.checkSuffix(from,head,annexes);return {head,annexes};},
+    async commit(expected,anexos,next){need(anexos.length>0,'Anexo vacío');ALM.checkSuffix(expected,next,anexos);const r=await puerto.appendCAS(id,{expected,anexos:anexos.map(a=>a.slice()),next});need(typeof r==='boolean','CAS remoto inválido');return r;}
+  };}
+  // Cada nodo es un corte exacto de una historia nombrada. No fusionar por cantidad.
+  async function cortes(solicitados,resolver,modo='closure'){
+    need(['closure','exact'].includes(modo),'Modo de cortes inválido');const key=x=>JSON.stringify([x.id,x.cutHash,x.count,x.size]),pedido=new Map(solicitados.map(x=>[key(x),x])),hechos=new Map(),activos=new Set(),faltan=[];
+    async function visitar(x){need(typeof x.id==='string'&&x.id,'Identidad de trayectoria requerida');ALM.checkHead(x);const k=key(x);if(hechos.has(k))return;need(!activos.has(k),'Ciclo de dependencias');activos.add(k);const h=await resolver(x.id);need(h,'Trayectoria no disponible: '+x.id);await h.corteHistorico(x);const deps=await h.api.preguntar({op:'filas',tabla:'§Dependencia',corte:x});for(const d of deps){const y={id:d.id,count:d.count,size:d.size,cutHash:d.cutHash};if(modo==='exact'&&!pedido.has(key(y)))faltan.push(y);await visitar(y);}activos.delete(k);hechos.set(k,{id:x.id,count:x.count,size:x.size,cutHash:x.cutHash});}
+    for(const x of solicitados)await visitar(x);return {completo:!faltan.length,faltan:[...new Map(faltan.map(x=>[key(x),x])).values()],orden:[...hechos.values()]};
+  }
+  return {conectar,adaptarKernel,cortes};
+})();
+
+;
+'use strict';
+// Kipu Topología Posicional: adaptador de preguntas, no un núcleo ni un almacén.
+const TopologiaPosicional=(()=>{
+ const need=(ok,msg)=>{if(!ok)throw Error(msg);},nat=x=>Number.isSafeInteger(x)&&x>=0;
+ const own=(o,k)=>Object.hasOwn(o,k);
+ function direccion(a){need(Array.isArray(a)&&(a.length===3||a.length===4)&&Array.isArray(a[0])&&a[0].every(nat)&&a.slice(1).every(nat),'Coordenada inválida');return a;}
+ function seleccionar(pares,s){need(Array.isArray(pares),'Vector inválido');let prev=-1;for(const p of pares){need(Array.isArray(p)&&p.length===2&&nat(p[0])&&p[0]>prev,'Posiciones no ordenadas o repetidas');prev=p[0];}
+   if(s==='all')return pares.slice();if(s==='first'||s==='last'){need(pares.length,'Vector vacío: extremo indefinido');return [s==='first'?pares[0]:pares.at(-1)];}
+   const ps=typeof s==='number'?[s]:s;need(Array.isArray(ps)&&ps.every(nat),'Selector inválido');const index=new Map(pares);return ps.map(i=>{need(index.has(i),'Posición ausente: '+i);return [i,index.get(i)];});}
+ function descriptor(x){need(x&&typeof x==='object'&&!Array.isArray(x),'Descriptor inválido');const k=Object.keys(x);if(own(x,'q')){const a=direccion(x.q);need(k.every(y=>y==='q'||y==='s')&&(a.length===4?!own(x,'s'):own(x,'s')),'Pregunta inválida');if(a.length===3)need(['first','last','all'].includes(x.s)||nat(x.s)||Array.isArray(x.s)&&x.s.every(nat),'Selector inválido');return x;}if(own(x,'emit')){need(k.length===1&&/^[a-f0-9]{64}$/.test(x.emit),'EMIT inválido');return x;}if(own(x,'trajectory')){need(k.every(y=>y==='trajectory'||y==='cut')&&typeof x.trajectory==='string'&&x.trajectory.length>0,'Trayectoria inválida');if(own(x,'cut')){const c=x.cut;need(c&&nat(c.count)&&nat(c.size)&&/^[a-f0-9]{64}$/.test(c.cutHash),'Corte externo inválido');}return x;}throw Error('Descriptor desconocido');}
+ const codificar=x=>JSON.stringify(descriptor(x));const decodificar=x=>{need(typeof x==='string','Celda no es descriptor');return descriptor(JSON.parse(x));};
+ async function abrir(root,corte){const fixed=corte?await root.corteHistorico(corte):await root.head();const cache=new Map();
+   async function ask(g,pregunta){return root.consultaRuta({geometrias:g,pregunta,corte:fixed});}
+   async function ruta(nums){const g=[];for(const p of nums){const h=(await ask(g,{op:'geometrias'})).find(x=>x.posicion===p);need(h,'Geometría ausente: '+p);g.push(h.nombre);}return g;}
+   async function vector(a){direccion(a);const key=JSON.stringify(a.slice(0,3));if(cache.has(key))return cache.get(key);const g=await ruta(a[0]),ts=await ask(g,{op:'tablas'}),t=ts[a[1]],v=t?.dimensiones[a[2]];need(v,'Tabla o vector ausente');const p=await ask(g,{op:'vector',tabla:t.tabla,dimension:v.nombre});cache.set(key,p);return p;}
+   async function resolver(q,{maxPasos=10000,maxProfundidad=128}={}){let pasos=0;const active=new Set(),out=[];
+     async function visit(x,path,depth){descriptor(x);need(++pasos<=maxPasos&&depth<=maxProfundidad,'Límite de recorrido');if(!own(x,'q')){out.push({objeto:x,ruta:path});return;}
+       const a=x.q,p=await vector(a),sel=seleccionar(p,a.length===4?a[3]:x.s);
+       for(const [i,raw] of sel){const cell=[...a.slice(0,3),i],k=JSON.stringify(cell);need(!active.has(k),'Ciclo en '+k);active.add(k);try{await visit(decodificar(raw),[...path,cell],depth+1);}finally{active.delete(k);}}
+     }await visit(q,[],0);return {corte:fixed,resultados:out,pasos};}
+   return {corte:fixed,vector,resolver};
+ }return {seleccionar,direccion,codificar,decodificar,abrir};
+})();if(typeof module!=='undefined')module.exports=TopologiaPosicional;
+
+
+const BASE='https://raw.githubusercontent.com/jricardoduran/kipu-lab/main/education-topology/';
+const status=t=>document.getElementById('status').textContent=t;
+const get=async p=>{const r=await fetch(BASE+p,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return r.text()};
+const bytes=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('education-topology-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function local(write,v){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('local',write?'readwrite':'readonly'),s=t.objectStore('local'),r=write?s.put(v,'active'):s.get('active');t.oncomplete=()=>{d.close();ok(r.result)};t.onabort=()=>{d.close();no(t.error)}})}
+async function recognize(raw){const st=Nucleo.memoria();await Nucleo.restaurar(st,raw);const root=Recursivo.conectar(Nucleo,null,st),top=await TopologiaPosicional.abrir(root),r=await top.resolver({q:[[],0,0,0]});if(r.resultados.length!==1||!r.resultados[0].objeto.emit)throw Error('Entrada inválida');return {hash:r.resultados[0].objeto.emit,head:await root.head()}}
+async function open(){let old=await local(false),v=old;try{const raw=bytes(await get('topologia.k5b.b64'));if(old&&!old.raw.every((x,i)=>raw[i]===x))throw Error('Continuidad divergente');const t=await recognize(raw);const html=old?.hash===t.hash?old.html:await get('materiales/'+t.hash);if(await digest(html)!==t.hash)throw Error('Material inválido');v={raw,html,hash:t.hash,head:t.head};await local(true,v)}catch(e){if(!old)throw e;status('Local copy: '+e.message)}const t=await recognize(v.raw);if(t.hash!==v.hash||await digest(v.html)!==v.hash)throw Error('Local material invalid');const f=document.createElement('iframe');f.title='Kobalt Education';f.style='width:100%;height:100vh;border:0;display:block';f.srcdoc=v.html.replace(/<head>/i,'<head><base href="https://jricardoduran.github.io/kipu-lab/education-local/">');document.body.replaceChildren(f);document.title='Kobalt Education';}
+open().catch(e=>status(e.message));
+</script><script>
+(function(){
+"use strict";
+var $=id=>document.getElementById(id);
+var didactic={
+ biblioteca:{title:"Biblioteca del aula",desc:"Esta pregunta organiza los recursos que están disponibles. No genera una historia distinta por cada tarjeta.",items:[["El ciclo del agua","Ciencias"],["Condensación","Experimento"],["El clima local","Entorno"]]},
+ progreso:{title:"Historial de exploraciones",desc:"La proyección deriva una vista de actividad desde las dos exploraciones ficticias. No mide comprensión ni dominio.",items:[["Ciclo del agua","Explorado"],["Condensación","Explorado"],["El clima local","Sin registro"]]},
+ busqueda:{title:"Coincidencias con «agua»",desc:"Una búsqueda puede filtrar la biblioteca sin escribir otra copia. Esta demostración filtra texto; no ejecuta IA.",items:[["El ciclo del agua","Coincide"],["Condensación","No coincide"],["El clima local","No coincide"]]}
+};
+function showView(id){
+ var data=didactic[id];if(!data)return;
+ $("view-title").textContent=data.title;$("view-desc").textContent=data.desc;
+ var target=$("view-items");target.replaceChildren();
+ for(var record of data.items){var x=document.createElement("div");x.className="outitem";var a=document.createElement("strong");a.textContent=record[0];var b=document.createElement("em");b.textContent=record[1];x.append(a,b);target.append(x);}
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===id)));
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+showView("biblioteca");
+function scrollProgress(){var d=document.documentElement,w=Math.max(1,d.scrollHeight-window.innerHeight);$("progress").style.width=Math.max(0,Math.min(100,(window.scrollY/w)*100))+"%";}
+window.addEventListener("scroll",scrollProgress,{passive:true});scrollProgress();
+
+var root=null,busy=false,stage=0,lastKnownPrefix=null;
+var treePath=[["biblioteca"],["biblioteca","cursos"],["biblioteca","recursos"],["aula"],["aula","evidencias"]];
+var fid="observacion-agua";
+var uuid=()=>crypto.randomUUID().replace(/[^a-zA-Z0-9-]/g,"");
+function say(message,error){$("lab-output").textContent=message;$("lab-output").dataset.error=String(!!error);}
+function assignments(table,id,obj){return Object.entries(obj).map(([dimension,valor])=>({tabla:table,entidad:id,dimension,valor}));}
+function child(parent,name){return parent.abrir(name);}
+async function ensure(parent,name,origin){
+ var entries=await parent.api.preguntar({op:"interiores"});
+ if(!entries.some(x=>x.nombre===name))await parent.montar(name,origin);
+ return child(parent,name);
+}
+async function rows(path,table,cut){return root.consultaRuta({trayectorias:path,pregunta:{op:"filas",tabla:table},corte:cut});}
+async function facts(){
+ const names=await root.api.preguntar({op:"interiores"});
+ const library=names.some(x=>x.nombre==="biblioteca"),aula=names.some(x=>x.nombre==="aula");
+ const courses=library?await (async()=>{try{return await rows(["biblioteca","cursos"],"Curso")}catch(e){return[]}})():[];
+ const materials=library?await (async()=>{try{return await rows(["biblioteca","recursos"],"Recurso")}catch(e){return[]}})():[];
+ const evidence=aula?await (async()=>{try{return await rows(["aula","evidencias"],"Evidencia")}catch(e){return[]}})():[];
+ return {names,library,aula,courses,materials,evidence};
+}
+async function addStep(n){
+ if(n===1){await ensure(root,"biblioteca","edu-v4-crear-biblioteca");await ensure(root,"aula","edu-v4-crear-aula");}
+ if(n===2){
+  var lib=await ensure(root,"biblioteca","edu-v4-crear-biblioteca");
+  var c=await ensure(lib,"cursos","edu-v4-crear-cursos");
+  await c.api.asignar(assignments("Curso","ciclo-agua",{titulo:"Explorar el agua",area:"Ciencias naturales",objetivo:"Observar y revisar hipótesis"}),"edu-v4-curso");
+ }
+ if(n===3){
+  var l=child(root,"biblioteca");var r=await ensure(l,"recursos","edu-v4-crear-recursos");
+  await r.api.asignar(assignments("Recurso","condensacion",{titulo:"Experimento sobre condensación",curso:"ciclo-agua",tipo:"Experimento",contenido:"Observar cómo se transforma el agua"}),"edu-v4-recurso");
+ }
+ if(n===4){
+  var aula=child(root,"aula");var e=await ensure(aula,"evidencias","edu-v4-crear-evidencias");
+  await e.api.asignar(assignments("Evidencia",fid,{curso:"ciclo-agua",observacion:"Al principio pensé que el agua desaparecía.",revision:1}),"edu-v4-evidencia");
+ }
+}
+function descHead(h){return h.count+" anexos · "+h.size+" bytes · "+h.cutHash.slice(0,12);}
+async function refresh(){
+ if(!root)return;
+ var f=await facts(),h=await root.head();
+ stage=f.evidence.length?4:f.materials.length?3:f.courses.length?2:f.library?1:0;
+ for(var i=1;i<=4;i++)$("s"+i).dataset.done=String(stage>=i);
+ $("metric-count").textContent=h.count.toLocaleString("es-CO");
+ $("metric-size").textContent=h.size.toLocaleString("es-CO");
+ $("metric-entities").textContent=(f.courses.length+f.materials.length+f.evidence.length).toLocaleString("es-CO");
+ var lines=["◈ raíz · "+h.count+" anexos"];
+ if(f.library){
+  lines.push("  ├── biblioteca");
+  var ll=child(root,"biblioteca"),ins=await ll.api.preguntar({op:"interiores"});
+  for(var entry of ins){
+   lines.push("  │   ├── "+entry.nombre);
+   if(entry.nombre==="cursos"&&f.courses[0])lines.push("  │   │   └── "+f.courses[0].entidad);
+   if(entry.nombre==="recursos"&&f.materials[0])lines.push("  │   │   └── "+f.materials[0].entidad);
+  }
+ }
+ if(f.aula){lines.push("  └── aula");var al=child(root,"aula"),a=await al.api.preguntar({op:"interiores"});
+  for(var e of a){lines.push("      └── "+e.nombre);if(e.nombre==="evidencias"&&f.evidence[0])lines.push("          └── "+f.evidence[0].entidad)}
+ }
+ if(stage===0)lines.push("  · ningún ámbito constituido");
+ $("topology-tree").textContent=lines.join("\n");
+ $("lab-state").textContent="Motor listo · K5B local";
+}
+function lock(on){busy=on;for(var id of ["try-all","next","revise","history","verify","export"])$(id).disabled=on||!root;}
+async function work(fn){if(busy)return;lock(true);try{await fn();await refresh();}catch(e){say("No fue posible completar la operación: "+e.message,true);}finally{lock(false);}}
+async function writeStep(n){
+ var b=await root.exportar();
+ await addStep(n);
+ var a=await root.exportar();
+ if(a.length<b.length||!b.every((v,i)=>a[i]===v))throw Error("Se perdió el prefijo constitutivo");
+ lastKnownPrefix=b;
+ return a.length-b.length;
+}
+async function all(){await refresh();var deltas=[];for(var n=1;n<=4;n++)deltas.push(await writeStep(n));
+ var check=await verifyAll();say("✓ Ejemplos constituidos con la API real.\n\n"
+   +"4 etapas: biblioteca → curso → recurso → evidencia.\n"
+   +"Deltas de extensión por etapa: "+deltas.map(n=>"+"+n+" B").join(" · ")+"\n"
+   +"Restauración exacta: "+check.restored+"\n"
+   +"Prefijo preservado: "+check.prefix+"\n"
+   +"Cabeza reconocida: "+descHead(check.head)+"\n\n"
+   +"Prueba una revisión; la entidad mantendrá su posición aunque cambie la observación.",false);
+}
+async function verifyAll(){
+ var binary=await root.exportar(),head=await root.head();
+ var st=Nucleo.memoria();
+ if(!binary.length)throw Error("La trayectoria está vacía");
+ await Nucleo.restaurar(st,binary,Ambiente.usar(Nucleo));
+ var restored=Recursivo.conectar(Nucleo,Ambiente,st),other=await restored.head();
+ var valid=other.count===head.count&&other.size===head.size&&other.cutHash===head.cutHash;
+ if(!valid)throw Error("La restauración no reconstruyó la misma cabeza");
+ var cuts=await root.api.preguntar({op:"cortes"});
+ if(cuts.length!==head.count+1||cuts[head.count]!==head.cutHash)throw Error("Lista de cortes incoherente");
+ var prefix=lastKnownPrefix?binary.length>=lastKnownPrefix.length&&lastKnownPrefix.every((x,i)=>x===binary[i]):"sin comparación incremental previa";
+ if(prefix===false)throw Error("El prefijo anterior no coincide");
+ return {restored:valid,prefix,head,cuts};
+}
+$("try-all").onclick=()=>work(all);
+$("next").onclick=()=>work(async()=>{
+ await refresh();
+ if(stage===4){say("Los cuatro pasos ya existen. Puedes registrar una nueva revisión o explorar un corte anterior.");return}
+ var n=stage+1,delta=await writeStep(n);
+ say("✓ Paso "+n+" de 4 constituido mediante Kipu. Extensión de "+delta+" bytes. El prefijo previo sigue intacto.");
+});
+$("revise").onclick=()=>work(async()=>{
+ await refresh();if(stage<4)throw Error("Completa primero las cuatro etapas con «Probar todos».");
+ var value=$("observation").value.trim();if(!value)throw Error("Escribe una observación ficticia");
+ var e=child(child(root,"aula"),"evidencias"),cur=await e.api.preguntar({op:"fila",tabla:"Evidencia",entidad:fid});
+ var before=await root.exportar(),beforeHead=await root.head();
+ await e.api.asignar(assignments("Evidencia",fid,{observacion:value,revision:Number(cur.revision)+1}),"edu-v4-revision-"+uuid());
+ var after=await root.exportar();
+ if(after.length<=before.length||!before.every((x,i)=>x===after[i]))throw Error("No hay extensión exacta");
+ lastKnownPrefix=before;
+ var older=await rows(["aula","evidencias"],"Evidencia",beforeHead);
+ var current=await e.api.preguntar({op:"fila",tabla:"Evidencia",entidad:fid});
+ if(current.posicion!==cur.posicion)throw Error("La posición de la evidencia cambió");
+ say("✓ Nueva revisión registrada.\n"
+  +"Identidad: "+fid+" · posición "+current.posicion+"\n"
+  +"Corte anterior: «"+older[0].observacion+"»\n"
+  +"Corte actual: «"+current.observacion+"»\n"
+  +"+ "+(after.length-before.length)+" bytes, sin reescribir el pasado.");
+});
+$("verify").onclick=()=>work(async()=>{
+ var r=await verifyAll();say("✓ Material K5B restaurado y verificado.\n"
+  +"Cabeza: "+descHead(r.head)+"\n"
+  +"Prefijo: "+String(r.prefix)+"\n"
+  +"Corte anterior disponible: "+(r.head.count>0?String(r.head.count-1):"—")+"\n"
+  +"El kernel reconoció la misma historia, no una copia inventada.");
+});
+$("history").onclick=()=>work(async()=>{
+ var f=await facts();if(!f.evidence.length)throw Error("Primero constituye los ejemplos");
+ var head=await root.head(),cuts=await root.api.preguntar({op:"cortes"});
+ var before=null;
+ for(var n=head.count-1;n>=0;n--){
+  try{var a=await rows(["aula","evidencias"],"Evidencia",{count:n,cutHash:cuts[n]});if(a.length){before={cut:n,record:a[0]};break}}catch(e){}
+ }
+ var current=(await rows(["aula","evidencias"],"Evidencia"))[0];
+ say("Historial reconocido\n"
+  +(before?"Corte "+before.cut+": "+before.record.observacion:"Sin evidencia en cortes anteriores")+"\n"
+  +"Corte "+head.count+": "+current.observacion+"\n"
+  +"Identidad común: "+current.entidad+" · posición "+current.posicion+"\n\n"
+  +"El contenido puede cambiar sin que la identidad tenga que cambiar.");
+});
+$("export").onclick=()=>work(async()=>{
+ var bytes=await root.exportar();if(!bytes.length)throw Error("Primero constituye datos");
+ var url=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"})),a=document.createElement("a");
+ a.href=url;a.download="kobalt-education-trayectoria-local.k5b";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2500);
+ say("Exportación de "+bytes.length+" bytes K5B iniciada. Este binario corresponde a tu laboratorio local, no a datos de estudiantes reales.");
+});
+async function init(){
+ try{
+  if(!globalThis.crypto?.subtle||!window.indexedDB)throw Error("Se requiere HTTPS con Web Crypto e IndexedDB");
+  var store=await Nucleo.abrir("education-guide-explainer-v4");
+  root=Recursivo.conectar(Nucleo,Ambiente,store);
+  await refresh();lock(false);
+  say("✓ Motor Kipu listo. La trayectoria personal de este laboratorio se guarda en IndexedDB; no se enviará a un servidor.",false);
+ }catch(e){$("lab-state").textContent="Modo informativo";say("La explicación funciona sin el laboratorio, pero la API local no pudo iniciarse: "+e.message,true);}
+}
+lock(true);
+init();
+})();
+</script></body></html>
