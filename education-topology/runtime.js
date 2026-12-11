@@ -655,15 +655,3 @@ const TopologiaPosicional=(()=>{
    return {corte:fixed,vector,resolver};
  }return {seleccionar,direccion,codificar,decodificar,abrir};
 })();if(typeof module!=='undefined')module.exports=TopologiaPosicional;
-
-
-const BASE='https://raw.githubusercontent.com/jricardoduran/kipu-lab/main/education-topology/';
-const status=t=>document.getElementById('status').textContent=t;
-const get=async p=>{const r=await fetch(BASE+p,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return r.text()};
-const bytes=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
-const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
-const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('education-topology-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('local');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-async function local(write,v){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('local',write?'readwrite':'readonly'),s=t.objectStore('local'),r=write?s.put(v,'active'):s.get('active');t.oncomplete=()=>{d.close();ok(r.result)};t.onabort=()=>{d.close();no(t.error)}})}
-async function recognize(raw){const st=Nucleo.memoria();await Nucleo.restaurar(st,raw);const root=Recursivo.conectar(Nucleo,null,st),top=await TopologiaPosicional.abrir(root),r=await top.resolver({q:[[],0,0,0]});if(r.resultados.length!==1||!r.resultados[0].objeto.emit)throw Error('Entrada inválida');return {hash:r.resultados[0].objeto.emit,head:await root.head()}}
-async function open(){let old=await local(false),v=old;try{const raw=bytes(await get('topologia.k5b.b64'));if(old&&!old.raw.every((x,i)=>raw[i]===x))throw Error('Continuidad divergente');const t=await recognize(raw);const html=old?.hash===t.hash?old.html:await get('materiales/'+t.hash);if(await digest(html)!==t.hash)throw Error('Material inválido');v={raw,html,hash:t.hash,head:t.head};await local(true,v)}catch(e){if(!old)throw e;status('Local copy: '+e.message)}const t=await recognize(v.raw);if(t.hash!==v.hash||await digest(v.html)!==v.hash)throw Error('Local material invalid');const f=document.createElement('iframe');f.title='Kobalt Education';f.style='width:100%;height:100vh;border:0;display:block';f.srcdoc=v.html.replace(/<head>/i,'<head><base href="https://jricardoduran.github.io/kipu-lab/education-local/">');document.body.replaceChildren(f);document.title='Kobalt Education';}
-open().catch(e=>status(e.message));
