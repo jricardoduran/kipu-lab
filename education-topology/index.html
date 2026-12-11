@@ -832,9 +832,10 @@ async function boot(){
   renderOnce(latest);
   status("Guardado en IndexedDB. Las siguientes visitas usan la copia local.");
  }catch(e){
-  if(!cached)throw e;
+  if(!cached||cached.head.count<MIN_SUPPORTED_CUT)
+   throw Error("Esta copia local es anterior a la corrección del cargador. Se necesita conexión para adquirir el corte "+MIN_SUPPORTED_CUT+". "+e.message);
   renderOnce(cached);
-  status("Se muestra la copia anterior · "+e.message,true);
+  status("Se muestra la copia compatible anterior · "+e.message,true);
  }
 }
 $("check-update").onclick=checkUpdate;
