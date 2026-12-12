@@ -1,4 +1,4 @@
-# Shared cooperation capabilities
+# Cooperation through applied capabilities
 11 December 2026. Independent public proposal, not partner endorsement.
 
 Real K5B using public Synthesis 1.0.0. Read index.html via HTTPS or localhost; it pins SHA-256 and Kipu cut, stores/rereads material and projections in IndexedDB, restores using Nucleo.restaurar and queries root.api.preguntar({op:'filas',tabla:'Registro'}). No generation in UI. No service worker or verified offline shell reload yet. Node 22: node generar.cjs verifies published binary; --write only for fresh local experiment, never to extend recognized history. To extend, restore current cut, append via API, verify prefix and concurrency. See ../PROTOCOLO.md and ../DOCUMENTACION-API.md. Initial cut {"count":13,"size":4563,"cutHash":"aee0599088439e5c9eb55c243ff389e4cd1d675537ec2f9c851b2509655c6c96"}, SHA256 2230c02946075945666d067b3609b7ddc8b466e8c31d2e1c404bc44a661c763f. Prefix, restoration, row values and replay passed in isolated V8 with SHA256/UTF8/clone adapters; real browser tests pending.

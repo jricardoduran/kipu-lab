@@ -1,0 +1,17 @@
+{
+  "head": {
+    "count": 13,
+    "size": 4479,
+    "cutHash": "e580b867607f19acbf22ae43ef5c23de174f65cff04e641dc9c1faec62f303a9"
+  },
+  "sha256": "a8904533dc655992fec31ea0564fb567c5b876625f6d5f22a0c8b502a1412b55",
+  "rows": 13,
+  "checks": [
+    "SHA256 known vector",
+    "prefix",
+    "restore",
+    "row values",
+    "byte replay"
+  ],
+  "environment": "isolated V8 adapters; browser not tested"
+}

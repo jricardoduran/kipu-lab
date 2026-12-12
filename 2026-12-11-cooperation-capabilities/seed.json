@@ -1,0 +1,92 @@
+[
+  [
+    "Principle",
+    "Public benefit first",
+    "Prefer nonprofits, free software and free-access social tools where third parties genuinely benefit. Favorable pricing is not discounted replacement of commercial employees.",
+    "Policy",
+    "https://kobaltsoftware.co/"
+  ],
+  [
+    "Origin",
+    "Research from Colombia",
+    "Connectivity and dedicated infrastructure costs motivated local computation and selective acquisition. Do not generalize all Colombian communities.",
+    "Research context",
+    "../2026-12-10-kolibri-offline-ai/conceptual-foundations.md"
+  ],
+  [
+    "Capability",
+    "Local-first native web",
+    "Compute and persist locally. Separate local intent from remote admission. Offline restart needs cached assets and verified device storage.",
+    "Bounded experiments",
+    "../PROTOCOLO.md"
+  ],
+  [
+    "Capability",
+    "Incremental transfer",
+    "Extend a recognized prefix by a verified suffix. Range Lab reported a 321-byte suffix on a 21,473-byte task history; no universal bandwidth guarantee.",
+    "Prior reported test",
+    "../2026-11-29_Kipu_Range_Lab.md"
+  ],
+  [
+    "Capability",
+    "Historical cuts and positional identity",
+    "Scope-relative identity, historical queries, recursive composition and reproducible derived views under explicit contracts.",
+    "Native Kipu Synthesis 1.0.0 fixture",
+    "../01-sintesis-recursiva/README.md"
+  ],
+  [
+    "Capability",
+    "Catalogs and resources",
+    "Store experiment reported 504 records, 1650 distinct WebP files and 2004 references. Selective resources; historical inventory only.",
+    "Prior reported import and browser checks",
+    "../2026-11-28_2334_Kipu_Bulk.md"
+  ],
+  [
+    "Capability",
+    "Topology and composable views",
+    "Distinguish exact material, longitudinal reference, traversal and history. Reuse components without one global writer.",
+    "Experimental kernel profiles",
+    "https://github.com/jricardoduran/kobalt-research/tree/main/kernel-10"
+  ],
+  [
+    "Capability",
+    "Adaptive intelligence",
+    "Personal explicit observations can support calibration, uncertainty and adaptive interaction. Real camera and clinical benefit not validated.",
+    "Research hypothesis",
+    "../2026-12-11-kipu-assist/README.md"
+  ],
+  [
+    "Capability",
+    "Offline AI discovery",
+    "Earlier semantic discovery demo used synthetic vectors. Real CPU-only inference is a separate benchmark.",
+    "Synthetic fixture",
+    "../2026-12-10-kolibri-offline-ai/README.md"
+  ],
+  [
+    "Capability",
+    "CRM and field workflows",
+    "Local capture, operational projections, queued intentions and reconciliation. Authorization, privacy and conflict rules must be designed per partner.",
+    "Proposed per partner",
+    "../03-gestor-tareas/kanban.html"
+  ],
+  [
+    "Delivery",
+    "Applied capabilities, not a framework pitch",
+    "We study, implement, integrate, test and document a specific solution. Partner need not learn Kipu or change its stack. Reuse appropriate languages.",
+    "Cooperation policy",
+    "https://github.com/jricardoduran/kobalt-research"
+  ],
+  [
+    "Delivery",
+    "Independent 30/60/90-day milestones",
+    "Free preliminary analysis, no advance, exclusivity or obligation to continue. Agree acceptance and payment before each stage; pay after acceptance, including early delivery if agreed. Indicative USD 2,000–3,000 per milestone.",
+    "Non-binding proposal"
+  ],
+  [
+    "Validation",
+    "Evidence before promises",
+    "Compare existing baselines, measure bytes, latency, correctness, memory and offline restart on modest devices. Report limitations. No outreach or PR until approved.",
+    "Required",
+    "../PROTOCOLO.md"
+  ]
+]

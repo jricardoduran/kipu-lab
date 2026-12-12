@@ -1,0 +1,90 @@
+[
+  [
+    "Context",
+    "Learning Equality",
+    "Kolibri already serves disconnected learners. Complement its open ecosystem; independent proposal, no endorsement.",
+    "Documented",
+    "https://github.com/learningequality/kolibri"
+  ],
+  [
+    "Need",
+    "Offline AI roadmap",
+    "Issue 51 discusses distribution of models and precomputed embeddings, local indexes and model-serving options. Distinguish prototypes from shipped features.",
+    "Public roadmap",
+    "https://github.com/learningequality/kolibri-ecosystem/issues/51"
+  ],
+  [
+    "Need",
+    "Search contract",
+    "Issue 15567 distinguishes keyword, vector and LM modes, requires matching query and content embedding versions. Preserve existing API and fallback.",
+    "Public proposal",
+    "https://github.com/learningequality/kolibri/issues/15567"
+  ],
+  [
+    "Experiment",
+    "CPU only",
+    "Test quantized MiniLM and multilingual E5 small using Transformers.js WASM, one thread, no GPU provider. Pin revisions and compare against lexical baseline. Candidate models, not assumed compatible with Kolibri.",
+    "Real inference unmeasured",
+    "https://huggingface.co/docs/transformers.js/index"
+  ],
+  [
+    "Experiment",
+    "Incremental index",
+    "For fixed embedding version and metric, apply additions, updates and tombstones by stable identity. Compare top-k and bytes against full rebuild; model changes invalidate incompatible vectors.",
+    "Hypothesis",
+    "https://github.com/learningequality/kolibri/issues/15268"
+  ],
+  [
+    "Experiment",
+    "Offline restart",
+    "Package model, tokenizer, WASM and JS assets, then test disconnected restart on 2/4 GB targets. Record device, cold and warm time, memory where available, transfer and quality.",
+    "Targets not measured",
+    "https://huggingface.co/docs/transformers.js/custom_usage"
+  ],
+  [
+    "Milestone",
+    "Day 30",
+    "CPU-only model and lexical benchmarks on licensed multilingual fixtures; delta vs full rebuild equivalence and measurements; source and report.",
+    "Acceptance: reproducible report"
+  ],
+  [
+    "Milestone",
+    "Day 60",
+    "Agree integration boundary, optional local adapter, pinned versions, idempotent delta and interruption tests. Preserve existing keyword and server pathways.",
+    "Acceptance: agreed integration tests"
+  ],
+  [
+    "Milestone",
+    "Day 90",
+    "Validate on representative modest hardware, offline restart and accessibility; source, documentation and handover, upstream patch only by agreement.",
+    "Acceptance: agreed test matrix"
+  ],
+  [
+    "Scope",
+    "Limits and cost",
+    "USD 2,000–3,000 per accepted milestone indicative; no advance or ongoing obligation. No full ZIM parser, production integration or guaranteed speedup in baseline.",
+    "Nonbinding",
+    "../2026-12-11-cooperation-capabilities/"
+  ],
+  [
+    "Evidence",
+    "Earlier experiments",
+    "Real Kipu byte acquisition, archive identity, language projections and synthetic vector discovery; no real embedding inference claimed.",
+    "Prior bounded fixtures",
+    "../2026-12-10-kolibri-offline-ai/README.md"
+  ],
+  [
+    "Contact",
+    "Decision roles",
+    "Technical, executive and program leadership can assess a pilot; respect existing conversation. Contact details in private radar. No outreach.",
+    "Research only",
+    "https://learningequality.org/about/team/"
+  ],
+  [
+    "Reference",
+    "Shared capability cut",
+    "aee0599088439e5c9eb55c243ff389e4cd1d675537ec2f9c851b2509655c6c96",
+    "Explicit pinned reference; no native cross-history admission",
+    "../2026-12-11-cooperation-capabilities/"
+  ]
+]
