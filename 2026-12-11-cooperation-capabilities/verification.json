@@ -1,16 +1,27 @@
 {
   "head": {
-    "count": 13,
-    "size": 4563,
-    "cutHash": "aee0599088439e5c9eb55c243ff389e4cd1d675537ec2f9c851b2509655c6c96"
+    "count": 19,
+    "size": 7362,
+    "cutHash": "81116bb46ec8c41620350166eb3855022dd3caaa5e41f21e925cf62e30e4fc23"
   },
-  "sha256": "2230c02946075945666d067b3609b7ddc8b466e8c31d2e1c404bc44a661c763f",
-  "rows": 13,
+  "sha256": "ece9929149c7e9e859b3abf65b24810710279b6a3a7480d82e49b68be56de4b4",
+  "rows": 19,
+  "previous": {
+    "head": {
+      "count": 13,
+      "size": 4563,
+      "cutHash": "aee0599088439e5c9eb55c243ff389e4cd1d675537ec2f9c851b2509655c6c96"
+    },
+    "sha256": "2230c02946075945666d067b3609b7ddc8b466e8c31d2e1c404bc44a661c763f",
+    "rows": 13
+  },
+  "suffixBytes": 2799,
   "checks": [
-    "SHA256 known vector",
-    "prefix",
+    "previous hash and cut recognized",
+    "native append API",
+    "entire prior byte prefix preserved",
     "restore",
-    "row values",
+    "all row values",
     "byte replay"
   ],
   "environment": "isolated V8 adapters; browser not tested"

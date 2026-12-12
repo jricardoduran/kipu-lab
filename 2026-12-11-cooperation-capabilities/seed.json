@@ -88,5 +88,47 @@
     "Compare existing baselines, measure bytes, latency, correctness, memory and offline restart on modest devices. Report limitations. No outreach or PR until approved.",
     "Required",
     "../PROTOCOLO.md"
+  ],
+  [
+    "Capability",
+    "Constitutive longitudinal deltas",
+    "Each admitted record is itself the increment of a preserved append-only trajectory. A recognized earlier cut plus its continuation constitutes the later cut. No need to infer the relationship from optimized snapshots.",
+    "Conceptual solution; prior verified suffix reconstruction",
+    "../2026-12-12-continuidad-constitutiva.md"
+  ],
+  [
+    "Capability",
+    "Recursive topological deltas",
+    "A collection organized by its own trajectory preserves reference, membership and cut changes as constitutive increments. Apply the same acquisition principle to topology and to individual histories.",
+    "Conceptual solution; application-specific integration remains",
+    "../2026-12-12-continuidad-constitutiva.md"
+  ],
+  [
+    "Capability",
+    "Local derived optimizations",
+    "Preserve constitutive history; derive current state, indices, caches and exports locally. Incremental projection must equal replay for the same cut and interpreter; retain sufficient auxiliary state or rebuild.",
+    "Conceptual solution; verify each projection",
+    "../2026-12-12-continuidad-constitutiva.md"
+  ],
+  [
+    "Capability",
+    "Selective hierarchical acquisition",
+    "Acquire recognized topology continuation, derive which resources changed, and retrieve only missing continuations of selected scopes and required dependencies. Completeness is relative to a scope and cut.",
+    "Conceptual mechanism; verify transport and dependency closure",
+    "../2026-12-12-continuidad-constitutiva.md"
+  ],
+  [
+    "Capability",
+    "History and state without mandatory duplication",
+    "A complete trajectory contains genesis and admitted transformations needed to derive historical and current states. Current state need not be a separately authoritative copy. Retention and compression costs remain measurable.",
+    "Conceptual solution; compare real storage and CPU costs",
+    "../2026-12-12-continuidad-constitutiva.md"
+  ],
+  [
+    "Capability",
+    "Compression independent of logical continuity",
+    "Losslessly encode complete K5B records in immutable independently compressed frames, preserving logical recognition. Physical suffix acquisition requires stable frame boundaries or equivalent range mapping.",
+    "Experimental K5Z prototype; browser and production integration pending",
+    "../2026-12-11-k5z-compression/README.md"
   ]
 ]
