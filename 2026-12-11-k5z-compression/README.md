@@ -24,3 +24,6 @@ A: baseline byte-level delta (zsync/rsync, with metadata cost). B: immutable bas
 
 ## Status
 First local experimental implementation and report exist; browser execution, large archives, authenticated manifests, real ZIM parsing, zsync comparison and integration with Kipu synthesis remain unverified. This note is shared for feedback, not a claim of endorsement or an offer requiring commitment.
+
+## Continuity-first refinement (12 December 2026)
+The logical trajectory, not the optimized current view, is the retained constitutive material. Each admitted record is itself a longitudinal increment; a topology can itself be a trajectory of references and recognized cuts, so topological and longitudinal acquisition share the same principle. Compression frames are physical representations and must not redefine logical identity. See [conceptual note in Spanish](../2026-12-12-continuidad-constitutiva.md). This is a research clarification, not a new implemented protocol or a verified ZIM integration.
