@@ -5,7 +5,7 @@
 "use strict";
 const BUNDLE_URL="https://raw.githubusercontent.com/jricardoduran/kipu-lab/f98c6c1a455924d60ffda9bc04e5996b072d3489/cooperation/universal-sync.js";
 const BUNDLE_SHA="13d020ff7956dfd3df3235fa4f3d0955d31fb276367a11805c5192d6ac0007a8";
-const pathMatch=/^(.*\/cooperation)(?:\/|$)/.exec(location.pathname);
+const pathMatch=/^(.*?\/cooperation)(?:\/|$)/.exec(location.pathname);
 window.KobaltCooperationBase=pathMatch?pathMatch[1]+"/":"/cooperation/";
 const $=id=>document.getElementById(id);
 async function sha(b){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),v=>v.toString(16).padStart(2,"0")).join("")}
