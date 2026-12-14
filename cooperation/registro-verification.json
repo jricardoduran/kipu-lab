@@ -1,0 +1,45 @@
+{
+  "head": {
+    "count": 1,
+    "size": 262,
+    "cutHash": "10a053fa546b04bedf747222e2509fa15535250c0e255750be5c8f80ecefd9f2"
+  },
+  "registrySha256": "85c4bdc8c50a10cc2d310b4f04f2ce46f6f7c4e8ab0ef71159a6cc65af01b737",
+  "entry": {
+    "ruta": "learning-equality/topologia.k5b",
+    "ancla": "99b9fd420c4db8a52724477743ae1f8d0112690f28d93bdcbe4e956331b37da9",
+    "longitud": 257
+  },
+  "tests": [
+    {
+      "name": "Real proposal recognized",
+      "pass": true
+    },
+    {
+      "name": "Registry row recognized",
+      "pass": true
+    },
+    {
+      "name": "Alias position stable",
+      "pass": true
+    },
+    {
+      "name": "Add alias preserves prefix",
+      "pass": true
+    },
+    {
+      "name": "Old cut has one alias",
+      "pass": true
+    },
+    {
+      "name": "New cut has two aliases",
+      "pass": true
+    }
+  ],
+  "runtime": {
+    "path": "education-topology/runtime.js",
+    "ref": "4df0821c1d4c6c37a88e3691253391be2a313e3e",
+    "sha256": "3daf67a8664b73aa74b7796c14450db7b82348d734017b72666c8fd5e69ce854"
+  },
+  "host": "Isolated ECMAScript with UTF8, SHA256 and clone adapters; actual Kipu runtime; test alias not published."
+}
