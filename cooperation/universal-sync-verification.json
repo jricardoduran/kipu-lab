@@ -45,9 +45,10 @@
       "pass": true
     }
   ],
-  "engineBytes": 10918,
-  "bundleBytes": 90564,
-  "bundleSha256": "ddd2318d1c73ffb22fe5e28e136437edd332113a52d5a4a1940fceeb99cc3c56",
+  "engineBytes": 11194,
+  "bundleBytes": 90840,
+  "bundleSha256": "13d020ff7956dfd3df3235fa4f3d0955d31fb276367a11805c5192d6ac0007a8",
   "runtime": "education-topology/runtime.js unchanged; pinned 4df0821c1d4c6c37a88e3691253391be2a313e3e",
-  "limits": "Transport unit tests with simulated HTTP and URL adapter, not browser/network tests."
+  "limits": "Transport unit tests with simulated HTTP and URL adapter, not browser/network tests.",
+  "notes": "Registry recognizer now validates every historical cut against immutable alias mapping. Browser execution still pending."
 }
