@@ -1,0 +1,53 @@
+{
+  "tests": [
+    {
+      "name": "Pretty route",
+      "pass": true
+    },
+    {
+      "name": "Query route",
+      "pass": true
+    },
+    {
+      "name": "Root route",
+      "pass": true
+    },
+    {
+      "name": "Reject nested and ambiguous paths",
+      "pass": true
+    },
+    {
+      "name": "Registry accepts correct alias",
+      "pass": true
+    },
+    {
+      "name": "Root reassignment rejected",
+      "pass": true
+    },
+    {
+      "name": "Unchanged: no full body",
+      "pass": true
+    },
+    {
+      "name": "Range suffix reconstructs exact bytes",
+      "pass": true
+    },
+    {
+      "name": "Range ignored: full body accepted",
+      "pass": true
+    },
+    {
+      "name": "Invalid range falls back to full",
+      "pass": true
+    },
+    {
+      "name": "Divergent prefix rejected",
+      "pass": true
+    }
+  ],
+  "engineBytes": 10918,
+  "bundleBytes": 90564,
+  "bundleSha256": "ddd2318d1c73ffb22fe5e28e136437edd332113a52d5a4a1940fceeb99cc3c56",
+  "runtime": "education-topology/runtime.js unchanged; pinned 4df0821c1d4c6c37a88e3691253391be2a313e3e",
+  "limits": "Transport unit tests with simulated HTTP and URL adapter, not browser/network tests."
+}
