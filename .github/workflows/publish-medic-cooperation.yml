@@ -1,0 +1,34 @@
+name: Publish Medic cooperation trajectory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cooperation/medic/proposal-source.html'
+      - 'cooperation/scripts/publish-medic.cjs'
+      - '.github/workflows/publish-medic-cooperation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: medic-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Constitute K5B topology and append to shared registry
+        run: node cooperation/scripts/publish-medic.cjs
+      - name: Commit verified material and trajectory
+        run: |
+          git config user.name "Kobalt cooperation bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add cooperation/medic/materiales cooperation/medic/topologia.k5b cooperation/medic/topologia.k5b.corte.json cooperation/medic/verification.json cooperation/registro.k5b cooperation/registro.k5b.corte.json
+          if ! git diff --cached --quiet; then
+            git commit -m "cooperation(medic): append verified K5B proposal"
+            git push origin HEAD:main
+          fi
