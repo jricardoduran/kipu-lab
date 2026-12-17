@@ -1,0 +1,20 @@
+{
+  "alias": "medic",
+  "materialSha256": "23e4d6ff0591695195f0ef5e69987a32460b5ea6b4660d21ccdba9efde7a0db3",
+  "materialBytes": 12262,
+  "newMaterial": true,
+  "topology": {
+    "count": 1,
+    "size": 233,
+    "cutHash": "3350fd7645ed7b1f5c30a241649b32654c34a5f4d81a1ec4c4736358b221e810",
+    "sha256": "fc4abd0805b9ef0f424b151205391d2bd2defc888ba9634d451b1bef8da574c2"
+  },
+  "registry": {
+    "count": 2,
+    "size": 494,
+    "cutHash": "351308a1e3bd4080453d81b8ad580473f1ed2e138dc2647a901dd7038510e358",
+    "sha256": "a59aa1e18c9d4415b2a318c9d45b56f78073b5175f3f2e4bf3e2b8efbac3c0f0"
+  },
+  "prefixPreserved": true,
+  "questionResolved": true
+}
